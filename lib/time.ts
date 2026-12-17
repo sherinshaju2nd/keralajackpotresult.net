@@ -115,3 +115,12 @@ export const getDrawPhase = (now: Date = new Date(), startMinutes: number = DRAW
 
 /** First month with published results in the database. */
 export const FIRST_MONTH = "2025-11";
+
+const two = (value: number): string => String(value).padStart(2, "0");
+
+/** "2027-02-01T14:00:00+05:30": a draw's start as an ISO timestamp in India time. */
+export const drawStartIso = (date: string, startMinutes: number): string =>
+  `${date}T${two(Math.floor(startMinutes / 60))}:${two(startMinutes % 60)}:00+05:30`;
+
+/** Epoch milliseconds of a draw's start. */
+export const drawStartTimestamp = (date: string, startMinutes: number): number => Date.parse(drawStartIso(date, startMinutes));

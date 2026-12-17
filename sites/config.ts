@@ -28,6 +28,10 @@ export interface SiteConfig {
     lotteryDescription: string;
     drawTitle: string;
     drawDescription: string;
+    /** Before the draw. Also takes "{weekday}", "{time}" and "{jackpot}". */
+    upcomingTitle: string;
+    upcomingDescription: string;
+    upcomingLead: string;
   };
   home: {
     heading: string;
@@ -62,6 +66,11 @@ export const site: SiteConfig = {
     drawTitle: "{lottery} {code} Jackpot Result – {date}",
     drawDescription:
       "{lottery} {code} result for {date}: first prize ticket number, consolation prizes and every lower prize tier.",
+    upcomingTitle: "{lottery} {code} Jackpot Result {date} – Draw Time and 1st Prize",
+    upcomingDescription:
+      "{lottery} {code} draw is on {weekday}, {date} at {time}. First prize {jackpot}. Countdown, prize structure and the jackpot ticket number as soon as it is drawn.",
+    upcomingLead:
+      "The {lottery} {code} jackpot of {jackpot} is drawn on {weekday}, {date} at {time}. The first prize ticket number appears here the moment it is announced.",
   },
   home: {
     heading: "Kerala jackpot result today",

@@ -5,7 +5,7 @@ import StatusBadge, { describePostponed, postponedLabel } from "@/components/Sta
 import { getDrawTitle, type Draw } from "@/lib/draws";
 import type { HomeData } from "@/lib/home";
 import { lotteryPath, site } from "@/lib/site";
-import { DRAW_START_MINUTES, DRAW_TIME_LABEL, formatDate, formatDrawTime, formatWeekday } from "@/lib/time";
+import { formatDate, formatDrawTime, formatWeekday } from "@/lib/time";
 
 /** "Karunya Plus KN-123, Thursday 17 December 2026". */
 export const DrawLine = ({ draw }: { draw: Draw }) => (
@@ -19,19 +19,11 @@ export const DrawLine = ({ draw }: { draw: Draw }) => (
 
 /**
  * Today's draw at a glance: a holiday or postponed notice, the live / complete status once the
- * draw has started, or the lottery name with a countdown before it. A bumper drawn the same day
- * gets its own line.
+ * draw has started, or the lottery name with a countdown before it. On a bumper day the bumper
+ * is today's draw (2 PM) and takes the place of the weekly lottery.
  */
 export const TodayStatus = ({ data }: { data: HomeData }) => {
-  const { today, todayLottery, todayDraw, postponed, status, bumper, complete } = data;
-  const bumperPending = bumper && !bumper.draw ? bumper : null;
-  const bumperLine = bumper ? (
-    <p className="status-extra">
-      Bumper today:{" "}
-      <Link href={bumper.draw ? lotteryPath(bumper.code, today) : lotteryPath(bumper.code)}>{bumper.name}</Link>, drawn
-      at {formatDrawTime(bumper.startMinutes)}.{bumper.draw ? " The result is published." : ""}
-    </p>
-  ) : null;
+  const { today, todayLottery, todayDraw, postponed, status, complete, isBumperDay, startMinutes } = data;
 
   if (postponed && !todayDraw) {
     return (
@@ -39,7 +31,6 @@ export const TodayStatus = ({ data }: { data: HomeData }) => {
         <div className="status-body">
           <StatusBadge kind="postponed" label={postponedLabel(postponed)} />
           <p className="status-text">{describePostponed(postponed, todayLottery.name)}</p>
-          {bumperLine}
         </div>
       </div>
     );
@@ -56,7 +47,9 @@ export const TodayStatus = ({ data }: { data: HomeData }) => {
               ? `Today's ${todayLottery.name} result is complete.`
               : `Today's ${todayLottery.name} draw is being announced. New numbers appear here within seconds.`}
           </p>
-          {bumperLine}
+          <Link className="status-link" href={lotteryPath(todayLottery.code, today)}>
+            {finished ? `See the complete ${todayLottery.name} result` : `Follow the ${todayLottery.name} draw live`}
+          </Link>
         </div>
       </div>
     );
@@ -67,11 +60,18 @@ export const TodayStatus = ({ data }: { data: HomeData }) => {
       <div className="status-body">
         <p className="status-text">
           Today, {formatWeekday(today)}: <Link href={lotteryPath(todayLottery.code)}>{todayLottery.name}</Link> is drawn at{" "}
-          {DRAW_TIME_LABEL}.
+          {formatDrawTime(startMinutes)}.
         </p>
-        {bumperLine}
+        <Link className="status-link" href={lotteryPath(todayLottery.code, today)}>
+          Today&apos;s {todayLottery.name} draw: timer, prize structure and result
+        </Link>
+        {isBumperDay ? (
+          <p className="status-extra">
+            Bumper day: first prize {todayLottery.jackpot}. The weekly lottery is not drawn today.
+          </p>
+        ) : null}
       </div>
-      <Countdown startMinutes={Math.min(bumperPending?.startMinutes ?? DRAW_START_MINUTES, DRAW_START_MINUTES)} />
+      <Countdown startMinutes={startMinutes} />
     </div>
   );
 };

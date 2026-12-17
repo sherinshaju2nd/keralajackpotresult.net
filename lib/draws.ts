@@ -63,7 +63,7 @@ const mapRow = (row: DrawRow): Draw => ({
 });
 
 /** Runs one PostgREST query. Returns [] (and logs) on any failure so a page still renders. */
-const query = async <T>(
+export const query = async <T>(
   label: string,
   params: Record<string, string> | URLSearchParams,
   revalidate: number,
@@ -221,24 +221,33 @@ export const getPostponedDraw = async (date: string, lotteryCode: string): Promi
 export interface ScheduledBumper {
   code: string;
   name: string;
+  /** Announced draw date, YYYY-MM-DD. */
+  date: string;
   /** Draw start, minutes since midnight IST. */
   startMinutes: number;
 }
 
-/** The bumper lottery scheduled for a date, if any. */
-export const getBumperForDate = async (date: string): Promise<ScheduledBumper | null> => {
-  const rows = await query<{ code: string; name: string; draw_time?: string | null }>(
+/**
+ * Bumper draw dates announced by the department, as entered in the main site's admin
+ * (`lotteries.draw_date`). Each bumper keeps its latest announced date, past or upcoming.
+ */
+export const getScheduledBumpers = async (): Promise<ScheduledBumper[]> => {
+  const rows = await query<{ code: string; name: string; draw_date: string; draw_time?: string | null }>(
     "bumper schedule",
-    { select: "code,name,draw_time", is_bumper: "eq.true", draw_date: `eq.${date}`, limit: "1" },
+    { select: "code,name,draw_date,draw_time", is_bumper: "eq.true", draw_date: "not.is.null", order: "draw_date.asc" },
     HOURLY,
     "lotteries",
   );
-  const [bumper] = rows;
-  return bumper
-    ? {
-        code: (bumper.code ?? "").toUpperCase(),
-        name: getLotteryByCode(bumper.code)?.name ?? bumper.name,
-        startMinutes: parseDrawTime(bumper.draw_time, BUMPER_START_MINUTES),
-      }
-    : null;
+  return rows
+    .filter(({ code, draw_date }) => Boolean(code && draw_date))
+    .map(({ code, name, draw_date, draw_time }) => ({
+      code: code.toUpperCase(),
+      name: getLotteryByCode(code)?.name ?? name,
+      date: draw_date,
+      startMinutes: parseDrawTime(draw_time, BUMPER_START_MINUTES),
+    }));
 };
+
+/** The bumper scheduled for a date, if any. On such a day it is drawn instead of the weekly lottery. */
+export const getBumperForDate = async (date: string): Promise<ScheduledBumper | null> =>
+  (await getScheduledBumpers()).find((bumper) => bumper.date === date) ?? null;

@@ -1,4 +1,5 @@
 import { FirstPrize, PrizeTiers } from "@/components/DrawResult";
+import NextBumper from "@/components/NextBumper";
 import ResultList from "@/components/ResultList";
 import TicketForm from "@/components/TicketForm";
 import type { HomeData } from "@/lib/home";
@@ -20,6 +21,7 @@ const JackpotHome = ({ data }: { data: HomeData }) => (
           <NoResults />
         )}
         <TodayStatus data={data} />
+        <NextBumper bumper={data.nextBumper} />
       </div>
     </section>
     <div className="wrap stack">
