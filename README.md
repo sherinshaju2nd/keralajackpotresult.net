@@ -29,6 +29,7 @@ To preview another day locally: `PREVIEW_DATE=2026-10-02 npm run dev` (ignored i
 
 1. Create a Vercel project with this folder as the root directory (framework: Next.js).
 2. Add the two Supabase variables. Optional: `CONTACT_EMAIL`, `GOOGLE_SITE_VERIFICATION`.
-3. Add the domain keralajackpotresult.net and make the bare domain primary (or set `SITE_URL` for `www`).
+   Canonical URLs use the `www` host; set `SITE_URL` only if the site is served from another origin.
+3. Add the domain keralajackpotresult.net with `www.keralajackpotresult.net` as primary (the bare domain should redirect to it).
 4. Submit `/sitemap.xml` in Google Search Console.
 "# keralajackpotresult.net" 

@@ -20,10 +20,12 @@ export interface SiteConfig {
   monogram: string;
   seo: {
     homeTitle: string;
+    /** Opens the daily homepage title: "<phrase> 17.12.2026: Karunya Plus KN-654 Live". */
+    homePhrase: string;
     homeDescription: string;
     titleSuffix: string;
     keywords: string[];
-    /** "{lottery}" and "{date}" are replaced. */
+    /** "{lottery}", "{code}", "{date}" and "{numeric}" (16.12.2026) are replaced. */
     lotteryTitle: string;
     lotteryDescription: string;
     drawTitle: string;
@@ -32,6 +34,15 @@ export interface SiteConfig {
     upcomingTitle: string;
     upcomingDescription: string;
     upcomingLead: string;
+    /** Takes "{date}", "{numeric}" (16.12.2026) and "{weekday}". */
+    yesterdayTitle: string;
+    yesterdayDescription: string;
+    /** Takes "{month}". */
+    chartTitle: string;
+    chartDescription: string;
+    /** Takes "{year}". */
+    bumperTitle: string;
+    bumperDescription: string;
   };
   home: {
     heading: string;
@@ -55,22 +66,35 @@ export const site: SiteConfig = {
   colors: { brand: "#0F3D2E", brandDark: "#0A2A20", accent: "#E8B33A", paper: "#F3EFE2", ink: "#12211B" },
   monogram: "KJ",
   seo: {
-    homeTitle: "Kerala Jackpot Result Today – 1st Prize Winning Number",
+    homeTitle: "Kerala Jackpot Result Today Live – 1st Prize Number",
+    homePhrase: "Kerala Jackpot Result Today",
     homeDescription:
-      "Today's Kerala lottery jackpot result: the first prize ticket number, where it was sold, and the full prize list for every 3 PM draw.",
+      "Kerala jackpot result today, live from 3 PM: the first prize ticket number, where it was sold, yesterday's jackpot result and the full prize list.",
     titleSuffix: "Kerala Jackpot Result",
-    keywords: ["kerala jackpot result", "kerala lottery jackpot result today", "kerala lottery first prize", "kerala lottery 1st prize winning number"],
-    lotteryTitle: "{lottery} Jackpot Result – Latest 1st Prize Number",
+    keywords: ["kerala jackpot result","kerala jackpot result today","kerala jackpot result yesterday","kerala jackpot result chart","kerala lottery jackpot result","kerala lottery jackpot result number","kerala jackpot result live"],
+    lotteryTitle: "{lottery} Jackpot Result Today – 1st Prize Number",
     lotteryDescription:
       "{lottery} lottery jackpot result: the latest first prize ticket, the place it was sold and past {lottery} winning numbers.",
-    drawTitle: "{lottery} {code} Jackpot Result – {date}",
+    drawTitle: "{lottery} {code} Jackpot Result {date}",
     drawDescription:
-      "{lottery} {code} result for {date}: first prize ticket number, consolation prizes and every lower prize tier.",
-    upcomingTitle: "{lottery} {code} Jackpot Result {date} – Draw Time and 1st Prize",
+      "{lottery} {code} jackpot result for {date} ({numeric}): first prize ticket number, consolation prizes and every lower prize tier.",
+    upcomingTitle: "{lottery} {code} Jackpot Result {date} – Draw Time",
     upcomingDescription:
       "{lottery} {code} draw is on {weekday}, {date} at {time}. First prize {jackpot}. Countdown, prize structure and the jackpot ticket number as soon as it is drawn.",
     upcomingLead:
       "The {lottery} {code} jackpot of {jackpot} is drawn on {weekday}, {date} at {time}. The first prize ticket number appears here the moment it is announced.",
+    yesterdayTitle:
+      "Kerala Jackpot Result Yesterday – {date}",
+    yesterdayDescription:
+      "Kerala jackpot result yesterday, {date} ({numeric}): the first prize ticket number, where it was sold and the full prize list of yesterday's draw.",
+    chartTitle:
+      "Kerala Jackpot Result Chart {month} – 1st Prize Numbers",
+    chartDescription:
+      "Kerala jackpot result chart for {month}: every draw of the month with its first prize ticket number. Open any draw for the full list.",
+    bumperTitle:
+      "Kerala Bumper Lottery {year}: Next Date, Prize, Results",
+    bumperDescription:
+      "Kerala bumper lottery {year}: next draw date, first prize of each bumper, ticket price list and every bumper jackpot result.",
   },
   home: {
     heading: "Kerala jackpot result today",

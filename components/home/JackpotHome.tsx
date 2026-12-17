@@ -4,7 +4,7 @@ import ResultList from "@/components/ResultList";
 import TicketForm from "@/components/TicketForm";
 import type { HomeData } from "@/lib/home";
 import { site } from "@/lib/site";
-import { AboutBlock, DrawLine, HomeFaq, NoResults, TodayStatus } from "./blocks";
+import { AboutBlock, DrawLine, HomeFaq, NoResults, TodayStatus, PreviousResult } from "./blocks";
 
 /** Jackpot site: the first prize ticket is the hero, printed like a ticket stub. */
 const JackpotHome = ({ data }: { data: HomeData }) => (
@@ -18,7 +18,7 @@ const JackpotHome = ({ data }: { data: HomeData }) => (
             <FirstPrize draw={data.featured} />
           </>
         ) : (
-          <NoResults />
+          <NoResults data={data} />
         )}
         <TodayStatus data={data} />
         <NextBumper bumper={data.nextBumper} />
@@ -40,6 +40,7 @@ const JackpotHome = ({ data }: { data: HomeData }) => (
         <h2 id="check-heading">Check your own ticket</h2>
         <TicketForm />
       </section>
+      <PreviousResult data={data} />
       <AboutBlock />
       <HomeFaq />
     </div>
