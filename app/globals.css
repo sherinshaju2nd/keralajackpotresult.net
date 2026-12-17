@@ -863,3 +863,68 @@ thead th {
 .sheet thead th:nth-child(2) {
   width: 8rem;
 }
+
+/* Live status ------------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0.75rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: #ffffff;
+  font-family: var(--body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge-live {
+  color: #b42318;
+}
+
+.badge-live .badge-dot {
+  animation: badge-pulse 1.6s ease-in-out infinite;
+}
+
+.badge-completed {
+  color: #17663a;
+}
+
+.badge-postponed {
+  color: #8a5a00;
+}
+
+@keyframes badge-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-live .badge-dot {
+    animation: none;
+  }
+}
+
+.status-body > * + * {
+  margin-top: 0.5rem;
+}
+
+.status-extra {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+.page-head .badge {
+  margin-top: 0.75rem;
+}

@@ -18,8 +18,11 @@ const istSeconds = (): number => {
 
 const pad = (value: number): string => String(value).padStart(2, "0");
 
-/** Time left until today's 3 PM draw. Shows a live label during the draw, nothing after it. */
-const Countdown = () => {
+/**
+ * Time left until today's draw starts (3 PM, or 2 PM on a bumper day).
+ * Shows a live label during the draw and a finished label after it.
+ */
+const Countdown = ({ startMinutes = DRAW_START_MINUTES }: { startMinutes?: number }) => {
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
@@ -30,7 +33,7 @@ const Countdown = () => {
   }, []);
 
   if (now === null) return <span className="countdown" aria-hidden="true">--:--:--</span>;
-  const left = DRAW_START_MINUTES * 60 - now;
+  const left = startMinutes * 60 - now;
   if (left <= 0) {
     return now < DRAW_END_MINUTES * 60 ? (
       <span className="countdown is-live">Draw in progress</span>
@@ -39,7 +42,7 @@ const Countdown = () => {
     );
   }
   return (
-    <span className="countdown" role="timer" aria-label="Time until the 3 PM draw">
+    <span className="countdown" role="timer" aria-label="Time until the draw starts">
       {pad(Math.floor(left / 3600))}:{pad(Math.floor((left % 3600) / 60))}:{pad(left % 60)}
     </span>
   );

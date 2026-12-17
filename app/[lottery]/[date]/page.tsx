@@ -3,14 +3,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { FirstPrize, PrizeTiers } from "@/components/DrawResult";
+import LiveRefresh from "@/components/LiveRefresh";
+import StatusBadge, { describePostponed, postponedLabel } from "@/components/StatusBadge";
 import TicketForm from "@/components/TicketForm";
-import { getDraw, getLotteryHistory, hasFirstPrize, type Draw } from "@/lib/draws";
+import { getDraw, getDrawStatus, getLotteryHistory, getPostponedDraw, hasFirstPrize, type Draw } from "@/lib/draws";
+import { looksComplete } from "@/lib/home";
 import { getPrizeTiers } from "@/lib/prizes";
 import { fillTemplate, lotteryFromSegment, lotteryPath, pageMetadata, site } from "@/lib/site";
 import { plural, titleCase } from "@/lib/text";
 import { formatDate, formatWeekday, getISTDate, isValidDate } from "@/lib/time";
 
-export const revalidate = 300;
+export const revalidate = 20;
 
 // Nothing is pre-built; each page is rendered on first visit and then cached (ISR).
 export const generateStaticParams = (): { lottery: string; date: string }[] => [];
@@ -58,9 +61,18 @@ const DrawPage = async ({ params }: DrawPageProps) => {
   if (!resolved) notFound();
   const { lottery, date } = resolved;
 
-  const [draw, history] = await Promise.all([getDraw(lottery.code, date), getLotteryHistory(lottery.code, 40)]);
   const today = getISTDate();
-  if (!draw && date !== today) notFound();
+  const isToday = date === today;
+  const [draw, history, status] = await Promise.all([
+    getDraw(lottery.code, date),
+    getLotteryHistory(lottery.code, 40),
+    isToday ? getDrawStatus(date, lottery.code) : null,
+  ]);
+  // Only looked up when there is no result: a holiday or postponed day gets a notice, not a 404.
+  const postponed = draw ? null : await getPostponedDraw(date, lottery.code);
+  if (!draw && !isToday && !postponed) notFound();
+  const complete = status === "completed" || (status !== "live" && looksComplete(draw)) || Boolean(postponed);
+  const badge = postponed ? "postponed" : !isToday || (!draw && !status) ? null : complete ? "completed" : "live";
 
   const index = history.findIndex(({ draw_date }) => draw_date === date);
   const newer = index > 0 ? history[index - 1] : undefined;
@@ -83,6 +95,7 @@ const DrawPage = async ({ params }: DrawPageProps) => {
             {formatWeekday(date)}, {formatDate(date)}
           </time>
         </p>
+        {badge ? <StatusBadge kind={badge} label={postponed ? postponedLabel(postponed) : undefined} /> : null}
       </header>
       {draw ? (
         <>
@@ -100,6 +113,8 @@ const DrawPage = async ({ params }: DrawPageProps) => {
             </p>
           </section>
         </>
+      ) : postponed ? (
+        <p className="empty">{describePostponed(postponed, lottery.name)}</p>
       ) : (
         <p className="empty">
           The {lottery.name} result for today has not been published yet. The draw starts at 3:00 PM and this page
@@ -126,6 +141,7 @@ const DrawPage = async ({ params }: DrawPageProps) => {
           <span />
         )}
       </nav>
+      {isToday ? <LiveRefresh renderedDate={today} complete={complete} /> : null}
     </div>
   );
 };
