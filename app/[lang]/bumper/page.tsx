@@ -3,14 +3,14 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import Link from "@/components/Link";
-import NextBumper from "@/components/NextBumper";
+import Countdown from "@/components/Countdown";
 import ResultList from "@/components/ResultList";
 import { getBumperSummaries, hasFirstPrize } from "@/lib/draws";
-import { formatDate } from "@/lib/i18n/format";
+import { formatDate, formatWeekday } from "@/lib/i18n/format";
 import { initLocale } from "@/lib/i18n/locale";
 import { t } from "@/lib/i18n/t";
 import { BUMPER_LOTTERIES } from "@/lib/lotteries";
-import { getUpcomingBumpers } from "@/lib/schedule";
+import { getDayDraw, getUpcomingBumpers, type DatedDraw } from "@/lib/schedule";
 import { fillTemplate, lotteryPath, pageMetadata, site, webPageSchema } from "@/lib/site";
 import { BUMPER_START_MINUTES, formatDrawTime, getISTDate } from "@/lib/time";
 import type { FaqItem } from "@/sites/config";
@@ -41,7 +41,9 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
 const BumperPage = async ({ params }: PageProps) => {
   await initLocale(params);
   const today = getISTDate();
-  const [upcoming, results] = await Promise.all([getUpcomingBumpers(today), getBumperSummaries()]);
+  const [later, results, todayDraw] = await Promise.all([getUpcomingBumpers(today), getBumperSummaries(), getDayDraw(today)]);
+  // On a bumper's draw day that bumper stays the featured one all day (countdown, then live).
+  const upcoming: DatedDraw[] = todayDraw.isBumper ? [{ date: today, ...todayDraw }, ...later] : later;
   const next = upcoming[0] ?? null;
   const { title, description } = titles(next?.date);
   const biggest = BUMPER_LOTTERIES.find(({ code }) => code === "TH") ?? BUMPER_LOTTERIES[0];
@@ -87,68 +89,111 @@ const BumperPage = async ({ params }: PageProps) => {
   ];
 
   return (
-    <div className="wrap stack">
-      <Breadcrumbs items={[{ label: t("Bumper lotteries"), path: PATH }]} />
-      <header className="page-head">
-        <h1>{title.split(/ – |: /)[0]}</h1>
-        <p className="lead">
-          {t(
-            "Kerala runs six bumper lotteries a year. This page lists the next draw date, first prize and ticket price of each one, with every bumper result published here.",
+    <>
+      <section className="bumper-hero" aria-labelledby="bumper-title">
+        <div className="wrap">
+          <Breadcrumbs items={[{ label: t("Bumper lotteries"), path: PATH }]} />
+          <p className="bh-eyebrow">{t("Kerala State bumper lotteries")}</p>
+          <h1 id="bumper-title">{title.split(/ – |: /)[0]}</h1>
+          <p className="bh-lead">
+            {t(
+              "Kerala runs six bumper lotteries a year. This page lists the next draw date, first prize and ticket price of each one, with every bumper result published here.",
+            )}
+          </p>
+
+          {next ? (
+            <article className="bh-feature" aria-labelledby="next-bumper-name">
+              <div className="bh-main">
+                <span className="bh-tag">{t("Next bumper draw")}</span>
+                <h2 id="next-bumper-name">{t(next.lottery.name)}</h2>
+                <p className="bh-prize-label">{t("First prize")}</p>
+                <p className="bh-prize">{t(next.lottery.jackpot)}</p>
+                <dl className="bh-facts">
+                  <div>
+                    <dt>{t("Draw date")}</dt>
+                    <dd>
+                      <time dateTime={next.date}>
+                        {formatWeekday(next.date)}, {formatDate(next.date)}
+                      </time>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{t("Draw time")}</dt>
+                    <dd>{formatDrawTime(next.startMinutes)} IST</dd>
+                  </div>
+                  <div>
+                    <dt>{t("Ticket price")}</dt>
+                    <dd>{next.lottery.ticketPrice}</dd>
+                  </div>
+                </dl>
+              </div>
+              <div className="bh-clock">
+                <p className="bh-clock-label">{t("Draw starts in")}</p>
+                <Countdown date={next.date} startMinutes={next.startMinutes} />
+                <Link className="bh-cta" href={lotteryPath(next.lottery.code, next.date)}>
+                  {t("{lottery} draw details", { lottery: next.lottery.name })}
+                </Link>
+              </div>
+            </article>
+          ) : (
+            <p className="bh-none">{t("No bumper draw date is announced at the moment. The date is added here as soon as the department publishes it.")}</p>
           )}
-        </p>
-      </header>
-
-      <NextBumper bumper={next} />
-
-      <section aria-labelledby="list-heading">
-        <h2 id="list-heading">{t("Kerala bumper lottery dates and ticket price list")}</h2>
-        <div className="sheet-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{t("Bumper")}</th>
-                <th scope="col">{t("Usual month")}</th>
-                <th scope="col">{t("First prize")}</th>
-                <th scope="col">{t("Ticket price")}</th>
-                <th scope="col">{t("Next draw date")}</th>
-                <th scope="col">{t("Last result")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {BUMPER_LOTTERIES.map(({ code, name, day, jackpot, ticketPrice }) => {
-                const announced = upcoming.find(({ lottery }) => lottery.code === code);
-                const last = results.find((draw) => draw.lottery_code === code && hasFirstPrize(draw));
-                return (
-                  <tr key={code}>
-                    <th scope="row">
-                      <Link href={lotteryPath(code)}>{t(name)}</Link>
-                    </th>
-                    <td>{t(day)}</td>
-                    <td>{t(jackpot)}</td>
-                    <td>{ticketPrice}</td>
-                    <td>
-                      {announced ? (
-                        <Link href={lotteryPath(code, announced.date)}>{formatDate(announced.date)}</Link>
-                      ) : (
-                        t("Not announced yet")
-                      )}
-                    </td>
-                    <td>
-                      {last ? (
-                        <Link href={lotteryPath(code, last.draw_date)}>
-                          {last.draw_code}: {last.first.ticket}
-                        </Link>
-                      ) : (
-                        "–"
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
         </div>
       </section>
+
+      <div className="wrap stack">
+        <section aria-labelledby="list-heading">
+          <h2 id="list-heading">{t("Kerala bumper lottery dates and ticket price list")}</h2>
+          <p className="lead">{t("All six bumpers of the year, with the first prize, the ticket price, the next draw date once it is announced and the last winning ticket.")}</p>
+          <ul className="bumper-grid">
+            {BUMPER_LOTTERIES.map(({ code, name, day, jackpot, ticketPrice }) => {
+              const announced = upcoming.find(({ lottery }) => lottery.code === code);
+              const last = results.find((draw) => draw.lottery_code === code && hasFirstPrize(draw));
+              const isNext = next?.lottery.code === code;
+              return (
+                <li key={code} className={isNext ? "bumper-card is-next" : "bumper-card"}>
+                  {isNext ? <span className="bc-ribbon">{t("Next bumper")}</span> : null}
+                  <p className="bc-season">{t(day)}</p>
+                  <h3 className="bc-name">
+                    <Link href={lotteryPath(code)}>{t(name)}</Link>
+                  </h3>
+                  <p className="bc-prize">
+                    <span>{t("First prize")}</span>
+                    {t(jackpot)}
+                  </p>
+                  <dl className="bc-facts">
+                    <div>
+                      <dt>{t("Ticket price")}</dt>
+                      <dd>{ticketPrice}</dd>
+                    </div>
+                    <div>
+                      <dt>{t("Next draw")}</dt>
+                      <dd>
+                        {announced ? (
+                          <Link href={lotteryPath(code, announced.date)}>{formatDate(announced.date)}</Link>
+                        ) : (
+                          t("Not announced yet")
+                        )}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>{t("Last result")}</dt>
+                      <dd>
+                        {last ? (
+                          <Link href={lotteryPath(code, last.draw_date)}>
+                            {last.draw_code}: {last.first.ticket}
+                          </Link>
+                        ) : (
+                          "–"
+                        )}
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
 
       <section aria-labelledby="results-heading">
         <h2 id="results-heading">{t("Kerala bumper lottery result chart")}</h2>
@@ -172,7 +217,8 @@ const BumperPage = async ({ params }: PageProps) => {
           ],
         }}
       />
-    </div>
+      </div>
+    </>
   );
 };
 

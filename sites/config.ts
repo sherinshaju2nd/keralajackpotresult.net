@@ -119,23 +119,53 @@ export const site: SiteConfig = {
       "The draw starts at 3:00 PM at Gorky Bhavan in Thiruvananthapuram. The first prize is usually announced within the first few minutes, and the lower tiers are read out over the next hour.",
       "This page shows the first prize number as soon as it is published, along with the district where the ticket was sold. Always compare your ticket with the result published in the Kerala Government Gazette before you claim.",
     ],
-    faqHeading: "Jackpot questions",
+    faqHeading: "Frequently Asked Questions About the Kerala Jackpot Result",
+    // {lottery}, {code}, {weekday}, {date} and {time} are today's draw (see getHomeFaq).
+    // "Jackpot" here only ever means the first prize of a Kerala State Lottery draw.
     faq: [
       {
-        q: "How much is the Kerala lottery jackpot?",
-        a: "The seven weekly lotteries each have a first prize of ₹1 crore. Bumper lotteries are larger: from ₹10 crore for the Summer and Monsoon bumpers up to ₹30 crore for the Thiruvonam bumper.",
+        q: "What is the Kerala jackpot result today?",
+        a: "Today's draw is the {lottery} {code} lottery, held on {weekday}, {date}. The winning numbers appear in the table at the top of this page after the official result is published.",
+      },
+      {
+        q: "What time is the Kerala lottery draw?",
+        a: "Today's draw time is {time}. Results appear here after the official publication.",
+      },
+      {
+        q: "Where can I watch the Kerala lottery result today live?",
+        a: "The department conducts draws in public and may stream them. Check its official announcements, and use this page for the written result.",
+      },
+      {
+        q: "Is there a government lottery called Kerala Jackpot?",
+        a: "No. On this website \"jackpot\" only means the first prize of a Kerala State Lottery draw. The lotteries themselves, such as {lottery}, are run by the Government of Kerala. Kerala Jackpot Result is a private, independent website. It is not the government, and it does not sell tickets.",
+      },
+      {
+        q: "Can I buy Kerala lottery tickets online?",
+        a: "No. There is no official online sale, and this website does not sell tickets.",
+      },
+      {
+        q: "How long do I have to claim a prize?",
+        a: "The usual period is 30 days from the draw date. Confirm it with the department.",
+      },
+      {
+        q: "Is there a trick to win the first prize jackpot of a Kerala lottery?",
+        a: "No. Draws are random, and anyone who sells a guaranteed number is misleading you.",
       },
       {
         q: "How much of the first prize does the winner receive?",
         a: "The agent's commission of 10% is taken from the prize first. Income tax of 30% plus surcharge and cess is then deducted from the rest, so a ₹1 crore winner receives a little under ₹63 lakh.",
       },
       {
-        q: "Where do I claim a first prize?",
-        a: "First prize tickets are submitted to the Directorate of Kerala State Lotteries in Thiruvananthapuram, either in person, by registered post, or through a nationalised or scheduled bank. Sign the back of the ticket and keep a photocopy.",
+        q: "When and by whom was the Kerala State Lottery started?",
+        a: "The Kerala State Lotteries Department was set up on 1 September 1967 on the idea of the then Finance Minister, P. K. Kunju Sahib, and sold its first ticket on 1 November 1967.",
       },
       {
-        q: "What is the consolation prize?",
-        a: "If your six digits match the first prize number but your series letters are different, you win the consolation prize. It is listed directly under the first prize on every result.",
+        q: "Which bumper lotteries does Kerala hold every year?",
+        a: "Six: Christmas-New Year, Summer, Vishu, Monsoon, Thiruvonam (Onam) and Pooja. See the bumper calendar above for the usual draw months.",
+      },
+      {
+        q: "Is Kerala Jackpot Result an official website?",
+        a: "No. Kerala Jackpot Result is an independent results website. The official result is published by the Kerala State Lotteries Department and the Kerala Government Gazette, and we link to it so you can confirm your ticket.",
       },
     ],
   },

@@ -936,6 +936,11 @@ thead th {
   color: var(--muted);
 }
 
+/* Keeps a date or draw code (19-12-2026, KR-780) from breaking at its hyphen. */
+.nowrap {
+  white-space: nowrap;
+}
+
 /* Upcoming draws ---------------------------------------------------------- */
 
 .status-link {
@@ -1005,6 +1010,29 @@ thead th {
 .lottery-cards .is-next a {
   border-color: var(--accent);
   border-width: 2px;
+}
+
+/* "Today" / "Tomorrow" / "Next bumper" label on a highlighted lottery. */
+.lc-tag {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.1rem 0.55rem;
+  background: var(--accent);
+  color: var(--ink);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+tr.is-next {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+tr.is-next .lc-tag {
+  display: table;
+  margin: 0.35rem 0 0;
 }
 
 .lc-next {
@@ -1619,4 +1647,549 @@ a.sched-date {
 
 .to-top {
   border-color: #e8b33a;
+}
+
+/* ==========================================================================
+   Bumper page: deep green and gold, the next bumper as a feature card
+   ========================================================================== */
+
+.bumper-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 1.75rem 3.5rem;
+  color: #f3efe2;
+  background:
+    radial-gradient(60rem 28rem at 85% -10%, rgba(232, 179, 58, 0.22), transparent 60%),
+    radial-gradient(40rem 24rem at 0% 110%, rgba(29, 107, 79, 0.55), transparent 65%),
+    linear-gradient(160deg, #13503b 0%, #0f3d2e 45%, #0a2a20 100%);
+  border-bottom: 3px solid #e8b33a;
+}
+
+/* A fine gold guilloche-like line pattern, barely visible. */
+.bumper-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, rgba(232, 179, 58, 0.06) 0 1px, transparent 1px 14px);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  pointer-events: none;
+}
+
+.bumper-hero > .wrap {
+  position: relative;
+}
+
+.bumper-hero .crumbs ol,
+.bumper-hero .crumbs a {
+  color: #c9d6c8;
+}
+
+.bh-eyebrow {
+  margin: 1.75rem 0 0.5rem;
+  color: #e8b33a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.bumper-hero h1 {
+  margin-bottom: 0.4em;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  letter-spacing: -0.01em;
+}
+
+.bh-lead {
+  max-width: 44rem;
+  color: #c9d6c8;
+  font-size: 1.05rem;
+}
+
+.bh-none {
+  margin-top: 1.5rem;
+  color: #f3efe2;
+}
+
+.bh-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  margin-top: 2.25rem;
+  overflow: hidden;
+  color: #12211b;
+  background: linear-gradient(150deg, #fdf9ec 0%, #f3e8c6 100%);
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px rgba(232, 179, 58, 0.7),
+    0 2px 0 6px rgba(232, 179, 58, 0.12),
+    0 40px 80px -30px rgba(0, 0, 0, 0.65);
+}
+
+.bh-main {
+  padding: 2rem 2.25rem 2.1rem;
+}
+
+.bh-tag {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background: #0f3d2e;
+  color: #e8b33a;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bh-main h2 {
+  margin: 0.9rem 0 1.1rem;
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  color: #0f3d2e;
+}
+
+.bh-prize-label {
+  margin: 0;
+  color: #6b6a55;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bh-prize {
+  margin: 0 0 1.3rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 8vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #c8901c 0%, #9a6a0b 55%, #6e4a05 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bh-facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0.5rem 2rem;
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 1px dashed #c9b98a;
+}
+
+.bh-facts dt {
+  color: #6b6a55;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bh-facts dd {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+}
+
+/* The countdown side: a dark panel with a perforated edge, like a ticket's counterfoil. */
+.bh-clock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: #f3efe2;
+  background: linear-gradient(170deg, #13503b, #0a2a20);
+}
+
+.bh-clock::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 2px;
+  background: repeating-linear-gradient(180deg, #f3e8c6 0 8px, transparent 8px 16px);
+}
+
+.bh-clock-label {
+  margin: 0;
+  color: #c9d6c8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.bh-clock .countdown {
+  color: #e8b33a;
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+  white-space: nowrap;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.bh-cta {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  background: #e8b33a;
+  color: #12211b;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -10px rgba(232, 179, 58, 0.8);
+}
+
+.bh-cta:hover,
+.bh-cta:focus-visible {
+  background: #f2c656;
+}
+
+/* The six bumpers */
+.bumper-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bumper-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.4rem 1.3rem;
+  background: #fbf8ee;
+  border: 1px solid #e2d9bd;
+  border-radius: 16px;
+  box-shadow: 0 1px 0 rgba(18, 33, 27, 0.04), 0 18px 36px -28px rgba(18, 33, 27, 0.45);
+}
+
+.bumper-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #9a6a0b, #e8b33a, #9a6a0b);
+}
+
+.bc-season {
+  margin: 0;
+  color: #6b6a55;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bc-name {
+  margin: 0.35rem 0 0.9rem;
+  font-size: 1.3rem;
+}
+
+.bc-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bc-name a:hover {
+  text-decoration: underline;
+}
+
+.bc-prize {
+  margin: 0 0 1rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2.1rem;
+  line-height: 1;
+  color: #0f3d2e;
+}
+
+.bc-prize span {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b6a55;
+}
+
+.bc-facts {
+  margin: 0;
+  border-top: 1px solid #e2d9bd;
+}
+
+.bc-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #e2d9bd;
+  font-size: 0.92rem;
+}
+
+.bc-facts div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.bc-facts dt {
+  color: #6b6a55;
+}
+
+.bc-facts dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.bumper-card.is-next {
+  color: #f3efe2;
+  background: linear-gradient(160deg, #13503b, #0a2a20);
+  border-color: #e8b33a;
+  box-shadow: 0 0 0 1px #e8b33a, 0 26px 50px -26px rgba(10, 42, 32, 0.9);
+}
+
+.bumper-card.is-next .bc-season,
+.bumper-card.is-next .bc-prize span,
+.bumper-card.is-next .bc-facts dt {
+  color: #c9d6c8;
+}
+
+.bumper-card.is-next .bc-prize {
+  color: #e8b33a;
+}
+
+.bumper-card.is-next .bc-facts,
+.bumper-card.is-next .bc-facts div {
+  border-color: rgba(201, 214, 200, 0.22);
+}
+
+.bumper-card.is-next a {
+  color: #f3efe2;
+}
+
+/* Room for the ribbon beside the month. */
+.bumper-card.is-next .bc-season {
+  padding-right: 7.5rem;
+}
+
+.bc-ribbon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.25rem 0.7rem;
+  background: #e8b33a;
+  color: #12211b;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bumper-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .bumper-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 1px 0 rgba(18, 33, 27, 0.04), 0 26px 44px -26px rgba(18, 33, 27, 0.55);
+  }
+}
+
+@media (max-width: 44rem) {
+  .bh-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .bh-main {
+    padding: 1.5rem 1.4rem;
+  }
+
+  .bh-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bh-clock::before {
+    inset: -1px 0 auto;
+    width: auto;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, #f3e8c6 0 8px, transparent 8px 16px);
+  }
+}
+
+/* ==========================================================================
+   Homepage banner: today's draw card, then yesterday's result
+   ========================================================================== */
+
+.today-card {
+  position: relative;
+  max-width: 34rem;
+  margin: 1.5rem auto 0;
+  padding: 1.4rem 1.6rem 1.5rem;
+  text-align: center;
+  color: #f3efe2;
+  background:
+    radial-gradient(28rem 12rem at 50% -30%, rgba(232, 179, 58, 0.2), transparent 70%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(232, 179, 58, 0.65);
+  border-radius: 18px;
+  box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.tc-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tc-tag {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  background: #e8b33a;
+  color: #12211b;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tc-name {
+  margin: 0.85rem 0 0.3rem;
+  font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+  color: #f3efe2;
+}
+
+.tc-meta {
+  margin: 0;
+  color: #c9d6c8;
+  font-size: 0.95rem;
+}
+
+.tc-clock {
+  width: fit-content;
+  min-width: min(16rem, 100%);
+  max-width: 100%;
+  margin: 1.1rem auto 0;
+  padding: 0.9rem 1.4rem 1rem;
+  background: rgba(10, 42, 32, 0.55);
+  border: 1px dashed rgba(232, 179, 58, 0.45);
+  border-radius: 14px;
+}
+
+.tc-clock-label {
+  margin: 0 0 0.2rem;
+  color: #c9d6c8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.today-card .countdown {
+  display: block;
+  color: #e8b33a;
+  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.tc-note {
+  max-width: 30rem;
+  margin: 1rem auto 0;
+  color: #e4eadf;
+}
+
+.tc-cta {
+  display: inline-block;
+  margin-top: 1.1rem;
+  padding: 0.65rem 1.2rem;
+  background: #e8b33a;
+  color: #12211b;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -12px rgba(232, 179, 58, 0.9);
+}
+
+.hero .tc-cta {
+  color: #12211b;
+}
+
+.tc-cta:hover,
+.tc-cta:focus-visible {
+  background: #f2c656;
+}
+
+.today-card.is-live {
+  border-color: rgba(229, 72, 77, 0.75);
+}
+
+.today-card.is-off {
+  border-color: rgba(201, 214, 200, 0.45);
+}
+
+/* "Yesterday's result" divider above the earlier ticket. */
+.last-result {
+  margin-top: 2.25rem;
+}
+
+.last-label {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 34rem;
+  margin: 0 auto 0.6rem;
+  color: #e8b33a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.last-label::before,
+.last-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 179, 58, 0.6), transparent);
+}
+
+.last-result .first {
+  margin-top: 0.9rem;
+}
+
+/* Once the timer has reached zero it shows "Draw in progress" / "Draw finished": drop the
+   "Result in" / "Draw starts in" caption above it, even before the page has refreshed. */
+.tc-clock:has(.countdown.is-live, .countdown.is-done) .tc-clock-label,
+.bh-clock:has(.countdown.is-live, .countdown.is-done) .bh-clock-label {
+  display: none;
+}
+
+.today-card .countdown.is-live,
+.today-card .countdown.is-done,
+.bh-clock .countdown.is-live,
+.bh-clock .countdown.is-done {
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+}
+
+.tc-bumper {
+  max-width: 30rem;
+  margin: 0.75rem auto 0;
+  padding: 0.5rem 0.8rem;
+  color: #12211b;
+  background: rgba(232, 179, 58, 0.9);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
