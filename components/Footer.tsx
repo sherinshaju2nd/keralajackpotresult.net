@@ -5,6 +5,7 @@ import { WEEKLY_LOTTERIES } from "@/lib/lotteries";
 import { lotteryPath, site } from "@/lib/site";
 
 const LEGAL_LINKS = [
+  { href: "/blog", label: "Guides" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy-policy", label: "Privacy policy" },

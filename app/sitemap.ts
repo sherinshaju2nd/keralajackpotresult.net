@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BLOG_PATH, BLOG_POSTS, blogPath, latestBlogUpdate } from "@/lib/blog";
 import { getAllDrawKeys } from "@/lib/draws";
 import { ALL_LOTTERIES, getLotteryByCode } from "@/lib/lotteries";
 import { getUpcomingDraws } from "@/lib/schedule";
@@ -28,6 +29,13 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
   const entries: Entry[] = [
     { path: "/", lastModified: today, changeFrequency: "daily", priority: 1 },
     ...STATIC_PATHS.map((path) => ({ path, changeFrequency: "monthly" as const, priority: 0.5 })),
+    { path: BLOG_PATH, lastModified: latestBlogUpdate(), changeFrequency: "weekly", priority: 0.6 },
+    ...BLOG_POSTS.map(({ slug, updated }) => ({
+      path: blogPath(slug),
+      lastModified: updated,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     ...ALL_LOTTERIES.map(({ code }) => ({ path: lotteryPath(code), changeFrequency: "weekly" as const, priority: 0.8 })),
     ...listMonths(FIRST_MONTH, today.slice(0, 7)).map((month) => ({
       path: `/results/${month}`,

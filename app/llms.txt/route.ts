@@ -1,3 +1,4 @@
+import { BLOG_POSTS, blogPath } from "@/lib/blog";
 import { ALL_LOTTERIES } from "@/lib/lotteries";
 import { absoluteUrl, lotteryPath, site } from "@/lib/site";
 
@@ -26,6 +27,10 @@ export const GET = (): Response => {
     "",
     "## Lotteries",
     ...ALL_LOTTERIES.map(({ code, name, day, jackpot }) => `- [${name}](${absoluteUrl(lotteryPath(code))}): ${day}, first prize ${jackpot}`),
+    "",
+    "## Guides",
+    `- [All guides](${absoluteUrl("/blog")})`,
+    ...BLOG_POSTS.map(({ slug, title, description }) => `- [${title}](${absoluteUrl(blogPath(slug))}): ${description}`),
     "",
     "## Draw pages",
     `Each draw has one page at ${absoluteUrl(lotteryPath("KR"))}/YYYY-MM-DD with the first prize ticket and all prize tiers.`,

@@ -15,6 +15,7 @@ export const NAV_LINKS = [
   { href: "/schedule", label: site.nav.schedule },
   { href: "/lotteries", label: site.nav.lotteries },
   { href: "/bumper", label: "Bumper" },
+  { href: "/blog", label: "Guides" },
 ];
 
 /** Id of the menu, so the phone menu button can name what it opens. */
