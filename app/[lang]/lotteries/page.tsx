@@ -6,18 +6,20 @@ import Link from "@/components/Link";
 import { formatDate, formatWeekday } from "@/lib/i18n/format";
 import { initLocale } from "@/lib/i18n/locale";
 import { t } from "@/lib/i18n/t";
-import { WEEKLY_LOTTERIES, getWeeklyLotteryForDate } from "@/lib/lotteries";
-import { getPreDraws, type DatedDraw } from "@/lib/schedule";
-import { lotteryPath, pageMetadata, site, webPageSchema } from "@/lib/site";
-import { DRAW_START_MINUTES, formatDrawTime, getISTDate } from "@/lib/time";
+import { getBumperSummaries, getRecentSummaries, hasFirstPrize } from "@/lib/draws";
+import { BUMPER_LOTTERIES, WEEKLY_LOTTERIES, getWeeklyLotteryForDate } from "@/lib/lotteries";
+import { WEEKLY_PAGES } from "@/lib/lotteryPages";
+import { getPreDraws, getUpcomingBumpers, type DatedDraw } from "@/lib/schedule";
+import { absoluteUrl, lotteryPath, pageMetadata, site, webPageSchema } from "@/lib/site";
+import { DRAW_START_MINUTES, formatDrawTime, formatNumericDate, getISTDate } from "@/lib/time";
 import type { FaqItem } from "@/sites/config";
 
 const PATH = "/lotteries";
 
 const titles = () => ({
-  title: t("Kerala weekly lotteries: draw days, first prize and results"),
+  title: t("Kerala lotteries: weekly and bumper draws with latest results"),
   description: t(
-    "The seven weekly Kerala lotteries, each with its draw day, first prize, ticket price and a link to its latest result. Today's and tomorrow's draws are marked.",
+    "All Kerala State lotteries: the seven weekly draws and six bumpers, each with its draw day, latest first prize ticket, main prizes, ticket price and a link to its full result.",
   ),
 });
 
@@ -105,15 +107,37 @@ interface DrawMark {
   startMinutes: number;
 }
 
+/** "₹25,00,000" → "₹25 lakh", "₹1,00,00,000 (1 Crore)" → "₹1 crore". Anything else is returned as it is. */
+const shortAmount = (amount: string): string => {
+  const crore = amount.match(/([\d.]+)\s*crore/i);
+  const rupees = crore ? Number(crore[1]) * 10_000_000 : Number(amount.replace(/\(.*\)/, "").replace(/[^\d]/g, ""));
+  if (!Number.isFinite(rupees) || rupees <= 0) return amount;
+  if (rupees >= 10_000_000) return `₹${rupees / 10_000_000} crore`;
+  if (rupees >= 100_000) return `₹${rupees / 100_000} lakh`;
+  return `₹${new Intl.NumberFormat("en-IN").format(rupees)}`;
+};
+
+/** Amount of a prize in a lottery's page brief ("2nd prize" → "₹25,00,000"). */
+const briefAmount = (code: string, prize: string): string =>
+  WEEKLY_PAGES[code]?.structure.find(([label]) => label.startsWith(prize))?.[1] ?? "";
+
+const dashed = (date: string): string => formatNumericDate(date).replace(/\./g, "-");
+
 /**
- * The seven weekly lotteries only (bumpers have their own page, /bumper). The lotteries drawn
- * today and tomorrow are highlighted and link straight to that draw's page.
+ * Every Kerala lottery in one place: the seven weekly lotteries, starting with today's, then the
+ * six bumpers. Each card is a summary that sends the reader to the lottery's own page, which
+ * holds the full prize table, claim steps and FAQ.
  */
 const LotteriesPage = async ({ params }: PageProps) => {
   await initLocale(params);
   const today = getISTDate();
   // On a bumper day the weekly lottery is not drawn, so it is not marked.
-  const days = await getPreDraws(today);
+  const [days, recent, bumperDraws, upcomingBumpers] = await Promise.all([
+    getPreDraws(today),
+    getRecentSummaries(21),
+    getBumperSummaries(),
+    getUpcomingBumpers(today),
+  ]);
   const faq = buildFaq(days, today);
   const marks: Record<string, DrawMark> = Object.fromEntries(
     days
@@ -123,16 +147,27 @@ const LotteriesPage = async ({ params }: PageProps) => {
         { label: date === today ? "Today" : "Tomorrow", date, startMinutes },
       ]),
   );
+  // The week starts with today's lottery, so the next draws come first.
+  const startIndex = WEEKLY_LOTTERIES.findIndex(({ code }) => code === getWeeklyLotteryForDate(today).code);
+  const weekly = [...WEEKLY_LOTTERIES.slice(startIndex), ...WEEKLY_LOTTERIES.slice(0, startIndex)];
+  const latestOf = (code: string) => recent.find((draw) => draw.lottery_code === code && hasFirstPrize(draw));
+  const lastBumper = (code: string) => bumperDraws.find((draw) => draw.lottery_code === code);
+  const nextBumper = (code: string) => upcomingBumpers.find(({ lottery }) => lottery.code === code);
+  const time = formatDrawTime(DRAW_START_MINUTES);
+
   return (
-    <div className="wrap stack">
+    <div className="wrap stack lotteries-page">
       <Breadcrumbs items={[{ label: t(site.nav.lotteries), path: PATH }]} />
       <header className="page-head">
-        <h1>{t("Kerala weekly lotteries")}</h1>
+        <h1>{t("Kerala lotteries: every draw and its latest result")}</h1>
         <p className="lead">
-          {t("Choose a lottery to see its latest result and earlier draws. Bumper lotteries are on the")}{" "}
-          <Link href="/bumper">{t("bumper page")}</Link>.
+          {t(
+            "Seven weekly lotteries, one for each day at {time}, and six bumper lotteries a year. Each card shows the latest first prize ticket and the main prizes. Open a lottery for its full result, earlier draws and claim steps.",
+            { time },
+          )}
         </p>
       </header>
+
       {days
         .filter(({ isBumper }) => isBumper)
         .map(({ lottery, date, startMinutes }) => (
@@ -147,41 +182,159 @@ const LotteriesPage = async ({ params }: PageProps) => {
             <Link href={lotteryPath(lottery.code, date)}>{t("{lottery} draw details", { lottery: lottery.name })}</Link>
           </p>
         ))}
-      <ul className="lottery-cards">
-        {WEEKLY_LOTTERIES.map(({ code, name, nameMl, day, jackpot, ticketPrice }) => {
-          const mark = marks[code];
-          return (
-            <li key={code} className={mark ? "is-next" : undefined}>
-              <Link href={mark ? lotteryPath(code, mark.date) : lotteryPath(code)}>
-                {mark ? <span className="lc-tag">{t(mark.label)}</span> : null}
-                <span className="lc-name">{t(name)}</span>
-                {/* The Malayalam name under the English one. */}
-                <span className="lc-ml" lang="ml">
-                  {nameMl}
-                </span>
-                <span className="lc-meta">
-                  {t("{day}, first prize {jackpot}, ticket {price}", { day, jackpot, price: ticketPrice })}
-                </span>
-                {mark ? (
-                  <span className="lc-next">
-                    {t("{label}, {date} at {time}", {
-                      label: t(mark.label),
-                      date: formatDate(mark.date),
-                      time: formatDrawTime(mark.startMinutes),
-                    })}
+
+      <section aria-labelledby="weekly-heading">
+        <h2 id="weekly-heading">{t("Weekly lotteries")}</h2>
+        <ul className="lot-grid">
+          {weekly.map(({ code, name, nameMl, day, jackpot, ticketPrice }) => {
+            const mark = marks[code];
+            const latest = latestOf(code);
+            return (
+              <li key={code} className={`lot-card${mark ? " is-next" : ""}`}>
+                <div className="lot-top">
+                  <span className="lot-code" title={t("Series code")}>
+                    {code}
                   </span>
-                ) : null}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+                  {mark ? <span className="lc-tag">{t(mark.label)}</span> : null}
+                </div>
+                <h3 className="lot-name">
+                  <Link href={lotteryPath(code)}>{t(name)}</Link>
+                </h3>
+                <p className="lot-ml" lang="ml">
+                  {nameMl}
+                </p>
+                <p className="lot-when">
+                  {mark
+                    ? t("{label}, {date} at {time}", { label: t(mark.label), date: formatDate(mark.date), time: formatDrawTime(mark.startMinutes) })
+                    : t("Every {day} at {time}", { day, time })}
+                </p>
+                <div className="lot-latest">
+                  {latest ? (
+                    <>
+                      <span className="lot-latest-label">
+                        {t("Last first prize: {code}, {date}", { code: latest.draw_code, date: dashed(latest.draw_date) })}
+                      </span>
+                      <span className="lot-ticket">{latest.first.ticket}</span>
+                    </>
+                  ) : (
+                    <span className="lot-latest-label">{t("No result published here yet.")}</span>
+                  )}
+                </div>
+                <dl className="lot-prizes">
+                  <div>
+                    <dt>{t("1st prize")}</dt>
+                    <dd>{shortAmount(jackpot)}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("2nd prize")}</dt>
+                    <dd>{shortAmount(briefAmount(code, "2nd"))}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("3rd prize")}</dt>
+                    <dd>{shortAmount(briefAmount(code, "3rd"))}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("Ticket")}</dt>
+                    <dd>{ticketPrice}</dd>
+                  </div>
+                </dl>
+                <p className="lot-actions">
+                  <Link className="lot-primary" href={lotteryPath(code)}>
+                    {t("View {lottery} result", { lottery: name })}
+                  </Link>
+                  {mark ? (
+                    <Link className="lot-secondary" href={lotteryPath(code, mark.date)}>
+                      {t("Draw details and countdown")}
+                    </Link>
+                  ) : null}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section aria-labelledby="bumper-list-heading">
+        <h2 id="bumper-list-heading">{t("Bumper lotteries")}</h2>
+        <p>
+          {t("Six bumpers a year, each tied to a festival or season, with a much larger first prize than a weekly draw.")}{" "}
+          <Link href="/bumper">{t("Bumper dates and results")}</Link>
+        </p>
+        <ul className="lot-grid lot-grid-bumper">
+          {BUMPER_LOTTERIES.map(({ code, name, nameMl, day, jackpot, ticketPrice }) => {
+            const next = nextBumper(code);
+            const last = lastBumper(code);
+            return (
+              <li key={code} className={`lot-card lot-bumper${next ? " is-next" : ""}`}>
+                <div className="lot-top">
+                  <span className="lot-code">{t("Bumper")}</span>
+                  {next ? <span className="lc-tag">{t("Next draw")}</span> : null}
+                </div>
+                <h3 className="lot-name">
+                  <Link href={lotteryPath(code)}>{t(name)}</Link>
+                </h3>
+                <p className="lot-ml" lang="ml">
+                  {nameMl}
+                </p>
+                <p className="lot-when">
+                  {next
+                    ? t("{date} at {time}", { date: formatDate(next.date), time: formatDrawTime(next.startMinutes) })
+                    : t("Usually drawn in {month}", { month: day })}
+                </p>
+                <div className="lot-latest">
+                  {last ? (
+                    <>
+                      <span className="lot-latest-label">
+                        {t("Last first prize: {code}, {date}", { code: last.draw_code, date: dashed(last.draw_date) })}
+                      </span>
+                      <span className="lot-ticket">{hasFirstPrize(last) ? last.first.ticket : "–"}</span>
+                    </>
+                  ) : (
+                    <span className="lot-latest-label">{t("No result published here yet.")}</span>
+                  )}
+                </div>
+                <dl className="lot-prizes">
+                  <div>
+                    <dt>{t("1st prize")}</dt>
+                    <dd>{shortAmount(jackpot)}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("Ticket")}</dt>
+                    <dd>{ticketPrice}</dd>
+                  </div>
+                </dl>
+                <p className="lot-actions">
+                  <Link className="lot-primary" href={lotteryPath(code)}>
+                    {t("View {lottery} result", { lottery: name })}
+                  </Link>
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="legal-note">
+          {t(
+            "Prize amounts are the ones listed in recent draws and the latest bumper editions, before tax and agent commission. The department can revise them, so check the notification of the draw you hold.",
+          )}
+        </p>
+      </section>
+
       <Faq heading={t("Kerala weekly lottery questions")} items={faq} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@graph": [
             webPageSchema({ path: PATH, ...titles(), date: today })["@graph"][0],
+            {
+              "@type": "ItemList",
+              name: t("Kerala State lotteries"),
+              itemListElement: [...weekly, ...BUMPER_LOTTERIES].map(({ code, name }, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: t(name),
+                url: absoluteUrl(lotteryPath(code)),
+              })),
+            },
             {
               "@type": "FAQPage",
               mainEntity: faq.map(({ q, a }) => ({
