@@ -80,13 +80,13 @@ export const site: SiteConfig = {
   layout: { tiers: "blocks", weekStrip: false, sidebar: false, bottomNav: false, notice: false },
   monogram: "KJ",
   seo: {
-    homeTitle: "Kerala Jackpot Result Today Live – 1st Prize Number",
+    homeTitle: "LIVE Kerala Jackpot Result Today – 1st Prize Number",
     homePhrase: "Kerala Jackpot Result Today",
     homeDescription:
       "Kerala jackpot result today, live from 3 PM: the first prize ticket number, where it was sold, yesterday's jackpot result and the full prize list.",
     titleSuffix: "Kerala Jackpot Result",
-    keywords: ["kerala jackpot result","kerala jackpot result today","kerala jackpot result yesterday","kerala jackpot result chart","kerala lottery jackpot result","kerala lottery jackpot result number","kerala jackpot result live"],
-    lotteryTitle: "{lottery} Jackpot Result Today – 1st Prize Number",
+    keywords: ["kerala jackpot","kerala jackpot result","kerala jackpot result today","kerala jackpot result live","kerala jackpot live","jackpot result today","kl jackpot","kl jackpot result","kl jackpot result today","kerala jackpot number","kerala lottery jackpot","kerala lottery jackpot result","kerala jackpot result yesterday","kerala jackpot result chart","kerala lottery jackpot result number"],
+    lotteryTitle: "{lottery} Jackpot Result Today Live – 1st Prize Number",
     lotteryDescription:
       "{lottery} lottery jackpot result: the latest first prize ticket, the place it was sold and past {lottery} winning numbers.",
     drawTitle: "{lottery} {code} Jackpot Result {date}",

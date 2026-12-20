@@ -41,7 +41,8 @@ const briefMeta = (lottery: Lottery, view: LotteryView): { title: string; descri
   if (!content) return null;
   const values = viewValues(view);
   return {
-    title: t("{lottery} Lottery Result Today {dashed} | {code}", { ...values, lottery: lottery.name }),
+    // "LIVE" in front, as on the homepage; outside t() so the translated text keeps its key.
+    title: `LIVE ${t("{lottery} Lottery Result Today {dashed} | {code}", { ...values, lottery: lottery.name })}`,
     description: t(content.metaDescription, values),
   };
 };

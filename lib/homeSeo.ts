@@ -42,7 +42,7 @@ export const getHomeSeo = async (data: HomeData): Promise<HomeSeo> => {
     // "LIVE" leads in every language (people search "kerala jackpot result live"); not on no-draw days.
     title: `LIVE ${t("{phrase} {dashed} | {name}", values)}`,
     description: t(
-      "Kerala jackpot result today {numeric} {weekday}: {name} winning numbers, prize list, draw time and claim guide. Independent info site.",
+      "Kerala jackpot result today {numeric} {weekday}: {name} live winning numbers, KL jackpot 1st prize, prize list and draw time. Independent info site.",
       values,
     ),
     event: {
