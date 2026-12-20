@@ -36,19 +36,25 @@ export const absoluteUrl = (path = "/", locale: Locale = getLocale()): string =>
   return `${SITE_URL}${localized === "/" ? "" : localized}`;
 };
 
+/** URL segment of a lottery: "karunya-jackpot-result", or its own segment where it has one. */
+export const lotterySegment = (lottery: Pick<Lottery, "slug" | "segment">): string =>
+  lottery.segment ?? `${lottery.slug}${site.slugSuffix}`;
+
 /** "/karunya-jackpot-result" (and "/karunya-jackpot-result/2026-12-16" with a date). */
 export const lotteryPath = (code: string, date?: string): string => {
   const lottery = getLotteryByCode(code);
-  const base = `/${lottery?.slug ?? code.toLowerCase()}${site.slugSuffix}`;
+  const base = `/${lottery ? lotterySegment(lottery) : `${code.toLowerCase()}${site.slugSuffix}`}`;
   return date ? `${base}/${date}` : base;
 };
 
-/** Resolves a URL segment back to its lottery. Only this site's own URL pattern is accepted. */
+/** Resolves a URL segment back to its lottery. Only this site's own URL patterns are accepted. */
 export const lotteryFromSegment = (segment: string): Lottery | undefined => {
   const value = decodeURIComponent(segment).toLowerCase();
+  const own = ALL_LOTTERIES.find((lottery) => lottery.segment === value);
+  if (own) return own;
   if (!value.endsWith(site.slugSuffix)) return undefined;
   const slug = value.slice(0, value.length - site.slugSuffix.length);
-  return ALL_LOTTERIES.find((lottery) => lottery.slug === slug);
+  return ALL_LOTTERIES.find((lottery) => lottery.slug === slug && !lottery.segment);
 };
 
 /** Fills a wording template from sites/config.ts ({placeholders} are filled). */

@@ -6,10 +6,10 @@ import { lotteryPath, site } from "@/lib/site";
 
 const LEGAL_LINKS = [
   { href: "/blog", label: "Guides" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/about-us", label: "About us" },
+  { href: "/contact-us", label: "Contact us" },
   { href: "/privacy-policy", label: "Privacy policy" },
-  { href: "/terms", label: "Terms and conditions" },
+  { href: "/terms-and-conditions", label: "Terms and conditions" },
   { href: "/disclaimer", label: "Disclaimer" },
 ];
 

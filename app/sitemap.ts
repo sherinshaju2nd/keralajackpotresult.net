@@ -8,7 +8,7 @@ import { FIRST_MONTH, getISTDate, isBeyondIndexWindow, listMonths } from "@/lib/
 
 export const revalidate = 3600;
 
-const STATIC_PATHS = ["/yesterday", "/bumper", "/results", "/check-ticket", "/schedule", "/lotteries", "/about", "/contact", "/privacy-policy", "/terms", "/disclaimer"];
+const STATIC_PATHS = ["/yesterday", "/bumper", "/results", "/check-ticket", "/schedule", "/lotteries", "/about-us", "/contact-us", "/privacy-policy", "/terms-and-conditions", "/disclaimer"];
 
 type Entry = Omit<MetadataRoute.Sitemap[number], "url"> & { path: string };
 

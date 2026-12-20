@@ -29,8 +29,8 @@ export const linkedPosts = (body: string): string[] => [
 
 const INLINE = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|\{contact-email\}/g;
 
-/** Inline text: **bold**, [links](target) and {contact-email}. */
-const renderInline = (text: string): ReactNode[] => {
+/** Inline text: **bold**, [links](target) and {contact-email}. Also used by the information pages. */
+export const renderInline = (text: string): ReactNode[] => {
   const nodes: ReactNode[] = [];
   let last = 0;
   for (const match of text.matchAll(INLINE)) {

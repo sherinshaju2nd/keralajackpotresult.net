@@ -65,7 +65,7 @@ const firstPrizeAmount = (published: string, jackpot: string): string =>
   !published || rupees(published) === rupees(jackpot) ? describeJackpot(jackpot) : published;
 
 /** "19 December 2026, 10:42 AM IST": when this copy of the page was built. */
-const formatUpdated = (now: Date): string => {
+export const formatUpdated = (now: Date): string => {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",
     day: "numeric",
@@ -184,7 +184,7 @@ export const JackpotIntro = ({ data }: { data: HomeData }) => {
         </strong>
         .{" "}
         {t(
-          "Searching for the Kerala jackpot, jackpot Kerala or jackpot KL result? Here \"jackpot\" means the first prize of the Kerala State Lottery draw: there is no separate lottery called Kerala Jackpot. This page gives you the latest",
+          "Find the Kerala jackpot, jackpot Kerala and jackpot KL results here: this page gives you the latest",
         )}{" "}
         <strong>{t("Kerala jackpot today")}</strong>{" "}
         {t("result in one clear table, as soon as the official result is published.")}
@@ -275,7 +275,7 @@ const JackpotGuide = ({ data }: { data: HomeData }) => {
       <Section id="official-heading" heading={t("Official {name} Result ({date}): Kerala State Lotteries Department", { name, date: numeric })}>
         <p>
           {t(
-            "The official result of this draw is published by the Kerala State Lotteries Department. Match your ticket with the table above first, then confirm it on the official result. If the two ever differ, the official result is the one that counts.",
+            "Below is the official result of this draw as published by the Kerala State Lotteries Department. Match your ticket with the table above first, then confirm it here. If the two ever differ, the official result is the one that counts.",
           )}
         </p>
         <ul>
@@ -286,7 +286,7 @@ const JackpotGuide = ({ data }: { data: HomeData }) => {
             </a>
           </li>
           <li>
-            <strong>{t("Published:")}</strong>{" "}
+            <strong>{t("Published on:")}</strong>{" "}
             {todayDraw
               ? t("the official result sheet usually follows about an hour after the {time} draw.", { time })
               : t("after the {time} draw, usually within about an hour.", { time })}
@@ -439,7 +439,7 @@ const JackpotGuide = ({ data }: { data: HomeData }) => {
         </ul>
       </Section>
 
-      <Section id="online-heading" heading={t("Kerala Jackpot Online Purchase: Can You Buy Kerala Lottery Tickets Online?")}>
+      <Section id="online-heading" heading={t("Kerala Jackpot Online Purchase: Is It Possible?")}>
         <p>
           {t("Many visitors search for")} <strong>{t("Kerala jackpot online purchase")}</strong>
           {". "}
@@ -449,7 +449,7 @@ const JackpotGuide = ({ data }: { data: HomeData }) => {
         </p>
       </Section>
 
-      <Section id="weekly-heading" heading={t("Kerala Lottery Weekly Schedule: Which Jackpot Draw Is Today?")} className="sched">
+      <Section id="weekly-heading" heading={t("Kerala Jackpot Lottery Weekly Schedule: Which Draw Is Today?")} className="sched">
         <p>
           {t("The")} <strong>{t("Kerala lottery jackpot today")}</strong>{" "}
           {t("depends on the weekday. Each day has one lottery with its own series code, and every draw has its own first prize, the jackpot.")}
@@ -585,7 +585,7 @@ const JackpotGuide = ({ data }: { data: HomeData }) => {
           {t(
             "Kerala Jackpot Result is an independent results website for people who have bought a Kerala State Lottery ticket and want to check it online. After every draw we copy the winning numbers from the official result of the Kerala State Lotteries Department and publish them in one table with the draw date, lottery name and series code. We also keep an archive of earlier draws and explain how to check a ticket and how to claim a prize. If you notice a mistake on any page, tell us through the",
           )}{" "}
-          <Link href="/contact">{t("Contact page")}</Link> {t("and we will review it and correct it.")}
+          <Link href="/contact-us">{t("Contact page")}</Link> {t("and we will review it and correct it.")}
         </p>
       </Section>
 

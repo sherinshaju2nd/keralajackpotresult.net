@@ -1,123 +1,124 @@
 import type { Metadata } from "next";
 import InfoPage from "@/components/InfoPage";
 import { initLocale } from "@/lib/i18n/locale";
-import { t } from "@/lib/i18n/t";
-import { CONTACT_EMAIL, LEGAL_UPDATED, OPERATOR, pageMetadata, site } from "@/lib/site";
+import { m, t } from "@/lib/i18n/t";
+import { LEGAL_UPDATED, pageMetadata } from "@/lib/site";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
 }
 
+const PATH = "/privacy-policy";
+
 export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
   await initLocale(params);
-  return pageMetadata({ title: t("Privacy policy"), description: `What ${site.name} collects when you visit, how it is used, the service providers involved and your rights.`, path: "/privacy-policy" });
+  return pageMetadata({
+    title: t("Privacy Policy"),
+    description: t("How Kerala Jackpot Result handles information, cookies and Google AdSense advertising, and the choices you have."),
+    path: PATH,
+  });
 };
 
 const PrivacyPage = async ({ params }: PageProps) => {
   await initLocale(params);
   return (
-  <InfoPage
-    title="Privacy policy"
-    path="/privacy-policy"
-    updated={LEGAL_UPDATED}
-    numbered
-    sections={[
-      {
-        paragraphs: [
-          `This Privacy Policy explains how ${site.name} ("we", "us" or "our") handles information when you use the website ${site.domain} (the "Service").${OPERATOR ? ` The Service is run by ${OPERATOR}.` : ""} By using the Service you agree to the practices described here.`,
-        ],
-      },
-      {
-        heading: "Purpose of the Service",
-        paragraphs: [
-          `${site.name} is an independent website that publishes Kerala State lottery results for information only. We are not a lottery operator, we are not affiliated with the Directorate of Kerala State Lotteries, and we do not sell tickets or handle prize claims.`,
-        ],
-      },
-      {
-        heading: "Information we collect",
-        list: [
-          "Automatically collected data: IP address, browser and device type, the page requested and the time of the request. Our hosting provider records these in standard server logs.",
-          "Ticket numbers you check: a number typed into the ticket check is sent to our server so it can be compared with published results. It is not stored with your name or any account, because the Service has no accounts.",
-          "Information you provide: your email address and anything you write, if you email us.",
-        ],
-        after: [
-          "You can use the Service without registering. We do not collect payment details, government ID numbers or lottery ticket purchase data.",
-        ],
-      },
-      {
-        heading: "How we use information",
-        list: [
-          "To run, secure and improve the Service.",
-          "To show lottery results and answer ticket checks.",
-          "To reply to questions and correction requests.",
-          "To comply with legal obligations and prevent abuse.",
-        ],
-      },
-      {
-        heading: "Cookies",
-        paragraphs: [
-          "The Service does not set advertising cookies and does not need cookies to work. The analytics tool described below may set cookies to count visits. If you block cookies in your browser, nothing on the Service stops working.",
-        ],
-      },
-      {
-        heading: "Advertising and analytics",
-        paragraphs: [
-          "The Service currently shows no advertising.",
-          "We use Google Tag Manager and Google Analytics, provided by Google, to understand how many people visit, which pages they read and roughly where visits come from. These tools may set cookies and collect information such as your IP address, device and browser type, pages viewed and the referring website. We use this information only in aggregate to improve the Service, and we do not use it to identify you.",
-          "Google processes this information under its own privacy policy (policies.google.com/privacy). You can opt out of Google Analytics with the Google Analytics opt-out browser add-on (tools.google.com/dlpage/gaoptout), or by blocking cookies in your browser.",
-        ],
-      },
-      {
-        heading: "Service providers",
-        list: [
-          "Vercel hosts the website and keeps standard server logs (such as IP address and request time) for security and reliability.",
-          "Supabase stores the lottery results database that the Service reads. No visitor data is written to it.",
-          "Our email provider handles any email you send us.",
-        ],
-        after: ["These providers process data under their own privacy policies."],
-      },
-      {
-        heading: "Sharing and disclosure",
-        paragraphs: ["We do not sell personal information. We share information only:"],
-        list: [
-          "with the service providers listed above, so they can run the Service for us;",
-          "when required by law, regulation or legal process;",
-          "to protect our rights, our visitors or the public against fraud, security problems or misuse.",
-        ],
-      },
-      {
-        heading: "Retention and security",
-        paragraphs: [
-          "We keep personal data only as long as it is needed for the purposes above or as the law requires. Emails are kept until your question is resolved and deleted within 12 months. We use reasonable technical and organisational measures to protect information, but no method of transmission or storage is completely secure.",
-        ],
-      },
-      {
-        heading: "Children",
-        paragraphs: [
-          "The Service is intended for adults aged 18 and over. We do not knowingly collect personal information from anyone under 18. If you believe a minor has sent us information, contact us and we will delete it.",
-        ],
-      },
-      {
-        heading: "Your rights",
-        paragraphs: ["Depending on where you live, you may have the right to:"],
-        list: [
-          "ask what personal data we hold about you;",
-          "ask us to correct or delete it;",
-          "object to or restrict certain processing;",
-          "complain to your local data protection authority.",
-        ],
-        after: [`To use these rights, write to ${CONTACT_EMAIL}. We reply within 30 days.`],
-      },
-      {
-        heading: "Changes to this policy",
-        paragraphs: ['We may update this policy from time to time. Changes are posted on this page with a new "Last updated" date.'],
-      },
-      {
-        heading: "Contact us",
-        paragraphs: [`Questions about this policy or your data: ${OPERATOR ? `${OPERATOR}, ` : ""}${CONTACT_EMAIL}.`],
-      },
-    ]}
-  />
+    <InfoPage
+      title={m("Privacy Policy")}
+      path={PATH}
+      updated={LEGAL_UPDATED}
+      numbered
+      sections={[
+        {
+          paragraphs: [
+            m("This Privacy Policy explains what information Kerala Jackpot Result (keralajackpotresult.net) collects when you visit the website, how it is used, and the choices you have. By using the website you agree to this policy."),
+          ],
+        },
+        {
+          heading: m("Who We Are"),
+          paragraphs: [
+            m("Kerala Jackpot Result is an independent website that publishes Kerala State Lottery results for information only. We are not the Kerala State Lotteries Department and we are not a government website. We sell no tickets and do not ask you to create an account. See our [About Us](/about-us) page."),
+          ],
+        },
+        {
+          heading: m("Information We Collect"),
+          list: [
+            m("**Information you send us.** If you write to us at {contact-email} or through our [Contact page](/contact-us), we receive your email address and the message you send. We use it only to answer you and to check a reported mistake."),
+            m("**Information collected automatically.** Like most websites, our server and our partners may record technical data when you visit, such as your IP address, browser type, device type, the pages you open, the date and time of the visit and the page that referred you. We measure visits with Google Analytics, which is loaded through Google Tag Manager."),
+            m("**Cookies and similar technologies.** See section 4."),
+          ],
+          after: [
+            m("We do not ask for your name, address, phone number, bank details or ticket details, and you should not send them to us."),
+          ],
+        },
+        {
+          heading: m("How We Use Information"),
+          list: [
+            m("to run, secure and improve the website;"),
+            m("to understand which pages are used, so that we can keep results easy to find;"),
+            m("to show advertisements through Google AdSense;"),
+            m("to answer your messages and correct mistakes;"),
+            m("to follow the law."),
+          ],
+          after: [m("We do not sell your personal information.")],
+        },
+        {
+          heading: m("Cookies"),
+          paragraphs: [
+            m("Cookies are small files that a website stores in your browser. This website and its advertising partners use cookies and similar technologies to keep the website working, to measure use and to show advertisements. You can block or delete cookies in your browser settings. Some parts of the website may work less well if you block them."),
+          ],
+        },
+        {
+          heading: m("Advertising: Google AdSense"),
+          paragraphs: [m("We use Google AdSense to show advertisements on this website. Please note the following.")],
+          list: [
+            m("Third-party vendors, including Google, use cookies to serve ads based on a user’s previous visits to this website or to other websites."),
+            m("Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this website and/or other websites on the internet."),
+            m("You can opt out of personalised advertising by visiting Google’s [Ads Settings](https://adssettings.google.com). You can also opt out of the use of some third-party vendors’ cookies for personalised advertising at [www.aboutads.info](https://www.aboutads.info)."),
+            m("To learn how Google uses information from sites that use its services, read [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites)."),
+            m("Advertisements are marked as advertisements. They do not change the results we publish, and no advertiser can pay us to publish, change or move a result."),
+          ],
+          after: [
+            m("If you visit from the European Economic Area, the United Kingdom or Switzerland, you will see a message that asks for your choice about cookies and personalised ads. You can change your choice at any time using the privacy settings link in the footer of the website."),
+          ],
+        },
+        {
+          heading: m("Third-Party Websites"),
+          paragraphs: [
+            m("The website may link to other websites, such as the official website of the Kerala State Lotteries Department. We do not control them, and their privacy practices are their own. Please read their policies."),
+          ],
+        },
+        {
+          heading: m("Data Retention and Security"),
+          paragraphs: [
+            m("We keep emails you send us only as long as needed to answer you and to deal with the matter, and we then delete them unless the law requires us to keep them. We use reasonable measures to protect the information we hold, but no method of transmission or storage on the internet is completely secure."),
+          ],
+        },
+        {
+          heading: m("Your Rights and Choices"),
+          paragraphs: [
+            m("You may ask us to tell you what personal information we hold about you, to correct it or to delete it, and you may withdraw a consent you have given. Write to us at {contact-email} and we will reply within a reasonable time. We follow the laws that apply to us, including the Digital Personal Data Protection Act, 2023 of India, and, for visitors from other regions, the privacy laws that apply to them. You can also control cookies and personalised ads as described in sections 4 and 5."),
+          ],
+        },
+        {
+          heading: m("Children"),
+          paragraphs: [
+            m("This website is meant for adults. Lottery participation is for adults only, and we do not knowingly collect personal information from anyone under 18. If you believe a child has sent us personal information, write to us and we will delete it."),
+          ],
+        },
+        {
+          heading: m("Changes to This Policy"),
+          paragraphs: [
+            m("We may update this policy from time to time. The “Last updated” date above shows the latest change. Please check this page now and then."),
+          ],
+        },
+        {
+          heading: m("Contact Us"),
+          paragraphs: [m("For questions about this policy or a request about your information, write to us.")],
+          list: [m("**Email:** {contact-email}"), m("**Contact page:** [Contact Us](/contact-us)")],
+          after: [m("See also our [Terms and Conditions](/terms-and-conditions).")],
+        },
+      ]}
+    />
   );
 };
 

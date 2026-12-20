@@ -8,14 +8,18 @@ import Link from "@/components/Link";
 import ResultList from "@/components/ResultList";
 import TicketForm from "@/components/TicketForm";
 import { FullResultLink } from "@/components/home/blocks";
+import ChristmasBumperPage, { christmasBumperMeta } from "@/components/lottery/ChristmasBumperPage";
+import WeeklyLotteryPage from "@/components/lottery/WeeklyLotteryPage";
+import { WEEKLY_PAGES } from "@/lib/lotteryPages";
+import { getLotteryView, viewValues, type LotteryView } from "@/lib/lotteryView";
 import { getLatestDrawForLottery, getLotteryHistory } from "@/lib/draws";
 import { formatDate, formatWeekday } from "@/lib/i18n/format";
 import { LOCALES } from "@/lib/i18n/config";
 import { initLocale } from "@/lib/i18n/locale";
 import { t } from "@/lib/i18n/t";
-import { ALL_LOTTERIES } from "@/lib/lotteries";
+import { ALL_LOTTERIES, type Lottery } from "@/lib/lotteries";
 import { getDayDraw, getUpcomingBumpers } from "@/lib/schedule";
-import { fillTemplate, lotteryFromSegment, lotteryPath, pageMetadata, site, webPageSchema } from "@/lib/site";
+import { fillTemplate, lotteryFromSegment, lotteryPath, lotterySegment, pageMetadata, site, webPageSchema } from "@/lib/site";
 import { DRAW_START_MINUTES, formatDrawTime, getISTDate } from "@/lib/time";
 
 export const revalidate = 60;
@@ -25,12 +29,31 @@ interface LotteryPageProps {
 }
 
 export const generateStaticParams = (): { lang: string; lottery: string }[] =>
-  LOCALES.flatMap((lang) => ALL_LOTTERIES.map(({ slug }) => ({ lang, lottery: `${slug}${site.slugSuffix}` })));
+  LOCALES.flatMap((lang) => ALL_LOTTERIES.map((lottery) => ({ lang, lottery: lotterySegment(lottery) })));
+
+/** The Christmas New Year Bumper has its own page brief; the other bumpers use the shared layout. */
+const CHRISTMAS_BUMPER = "XN";
+
+/** Title and description of a page built from its brief, or null for the shared layout. */
+const briefMeta = (lottery: Lottery, view: LotteryView): { title: string; description: string } | null => {
+  if (lottery.code === CHRISTMAS_BUMPER) return christmasBumperMeta(view);
+  const content = WEEKLY_PAGES[lottery.code];
+  if (!content) return null;
+  const values = viewValues(view);
+  return {
+    title: t("{lottery} Lottery Result Today {dashed} | {code}", { ...values, lottery: lottery.name }),
+    description: t(content.metaDescription, values),
+  };
+};
 
 export const generateMetadata = async ({ params }: LotteryPageProps): Promise<Metadata> => {
   await initLocale(params);
   const lottery = lotteryFromSegment((await params).lottery);
   if (!lottery) return {};
+  if (WEEKLY_PAGES[lottery.code] || lottery.code === CHRISTMAS_BUMPER) {
+    const meta = briefMeta(lottery, await getLotteryView(lottery, getISTDate()));
+    if (meta) return pageMetadata({ ...meta, path: lotteryPath(lottery.code), absoluteTitle: true });
+  }
   const values = { lottery: lottery.name };
   return pageMetadata({
     title: fillTemplate(site.seo.lotteryTitle, values),
@@ -46,6 +69,22 @@ const LotteryPage = async ({ params }: LotteryPageProps) => {
   if (!lottery) notFound();
 
   const today = getISTDate();
+  const content = WEEKLY_PAGES[lottery.code];
+  if (content || lottery.code === CHRISTMAS_BUMPER) {
+    const view = await getLotteryView(lottery, today);
+    if (lottery.code === CHRISTMAS_BUMPER) return <ChristmasBumperPage lottery={lottery} view={view} today={today} />;
+    const meta = briefMeta(lottery, view);
+    return (
+      <WeeklyLotteryPage
+        lottery={lottery}
+        content={content}
+        view={view}
+        title={meta?.title ?? ""}
+        description={meta?.description ?? ""}
+        today={today}
+      />
+    );
+  }
   const [latest, history, todayDraw, upcomingBumpers] = await Promise.all([
     getLatestDrawForLottery(lottery.code),
     getLotteryHistory(lottery.code, 40),

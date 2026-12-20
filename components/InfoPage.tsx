@@ -1,4 +1,5 @@
 import Breadcrumbs from "./Breadcrumbs";
+import { renderInline } from "@/lib/blog/markdown";
 import { formatDate } from "@/lib/i18n/format";
 import { t, type Vars } from "@/lib/i18n/t";
 
@@ -41,6 +42,8 @@ const InfoPage = ({
 }) => {
   const headed = sections.filter(({ heading }) => Boolean(heading));
   const text = (source: string): string => t(source, vars);
+  /** Text with **bold**, [links](target) and {contact-email} rendered. */
+  const rich = (source: string) => renderInline(text(source));
   return (
     <div className="wrap stack">
       <Breadcrumbs items={[{ label: text(title), path }]} />
@@ -56,31 +59,31 @@ const InfoPage = ({
             {heading ? (
               <h2>
                 {numbered ? `${headed.findIndex((section) => section.heading === heading) + 1}. ` : ""}
-                {text(heading)}
+                {rich(heading)}
               </h2>
             ) : null}
             {paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 48)}>{text(paragraph)}</p>
+              <p key={paragraph.slice(0, 48)}>{rich(paragraph)}</p>
             ))}
             {list.length > 0 ? (
               <ul>
                 {list.map((item) => (
-                  <li key={item.slice(0, 48)}>{text(item)}</li>
+                  <li key={item.slice(0, 48)}>{rich(item)}</li>
                 ))}
               </ul>
             ) : null}
             {after.map((paragraph) => (
-              <p key={paragraph.slice(0, 48)}>{text(paragraph)}</p>
+              <p key={paragraph.slice(0, 48)}>{rich(paragraph)}</p>
             ))}
             {note ? (
               <p className="legal-note" role="note">
-                {text(note)}
+                {rich(note)}
               </p>
             ) : null}
           </section>
         ))}
         {children}
-        {closing ? <p className="legal-closing">{text(closing)}</p> : null}
+        {closing ? <p className="legal-closing">{rich(closing)}</p> : null}
       </article>
     </div>
   );

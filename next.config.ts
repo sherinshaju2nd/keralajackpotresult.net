@@ -2,6 +2,19 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  /** Pages that moved to the addresses in the content briefs. Permanent, so rankings follow. */
+  async redirects() {
+    return [
+      { source: "/about", destination: "/about-us", permanent: true },
+      { source: "/contact", destination: "/contact-us", permanent: true },
+      { source: "/terms", destination: "/terms-and-conditions", permanent: true },
+      {
+        source: "/christmas-new-year-bumper-jackpot-result/:path*",
+        destination: "/christmas-new-year-bumper-result/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -44,7 +44,7 @@ If lottery spending is causing you or someone you know distress, please talk to 
 
 ## About this website
 
-We publish results and information only. We do not predict numbers, we do not offer tips, and we earn nothing from ticket sales. See our [About Us](/about) page.
+We publish results and information only. We do not predict numbers, we do not offer tips, and we earn nothing from ticket sales. See our [About Us](/about-us) page.
 
 > Kerala Jackpot Result is an independent website. See our [Disclaimer](/disclaimer).
 `,

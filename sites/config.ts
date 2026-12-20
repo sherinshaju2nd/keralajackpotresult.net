@@ -129,18 +129,18 @@ export const site: SiteConfig = {
       },
       {
         q: "What time is the Kerala lottery draw?",
-        a: "Today's draw time is {time}. Results appear here after the official publication.",
+        a: "The draw time is {time}. Results appear here after the official publication.",
       },
       {
         q: "Where can I watch the Kerala lottery result today live?",
         a: "The department conducts draws in public and may stream them. Check its official announcements, and use this page for the written result.",
       },
       {
-        q: "Is there a government lottery called Kerala Jackpot?",
-        a: "No. On this website \"jackpot\" only means the first prize of a Kerala State Lottery draw. The lotteries themselves, such as {lottery}, are run by the Government of Kerala. Kerala Jackpot Result is a private, independent website. It is not the government, and it does not sell tickets.",
+        q: "Is the Kerala jackpot lottery a government lottery?",
+        a: "The lotteries are run by the Government of Kerala. Kerala Jackpot Result is a private, independent website. It is not the government, and it does not sell tickets.",
       },
       {
-        q: "Can I buy Kerala lottery tickets online?",
+        q: "Can I buy Kerala jackpot tickets online?",
         a: "No. There is no official online sale, and this website does not sell tickets.",
       },
       {
@@ -148,12 +148,8 @@ export const site: SiteConfig = {
         a: "The usual period is 30 days from the draw date. Confirm it with the department.",
       },
       {
-        q: "Is there a trick to win the first prize jackpot of a Kerala lottery?",
+        q: "Is there a trick to win the Kerala lucky jackpot?",
         a: "No. Draws are random, and anyone who sells a guaranteed number is misleading you.",
-      },
-      {
-        q: "How much of the first prize does the winner receive?",
-        a: "The agent's commission of 10% is taken from the prize first. Income tax of 30% plus surcharge and cess is then deducted from the rest, so a ₹1 crore winner receives a little under ₹63 lakh.",
       },
       {
         q: "When and by whom was the Kerala State Lottery started?",

@@ -2194,3 +2194,112 @@ a.sched-date {
   font-size: 0.9rem;
   font-weight: 600;
 }
+
+/* Lottery pages built from the content briefs --------------------------------- */
+
+.lp-head h1 {
+  font-size: clamp(1.7rem, 4.2vw, 2.5rem);
+}
+
+.lp-table th[scope="row"] {
+  white-space: nowrap;
+}
+
+.lp-table td,
+.lp-table th {
+  vertical-align: top;
+}
+
+.lp-first {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.lp-ticket {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lp-first .lp-ticket {
+  font-size: 1.45rem;
+  color: var(--brand);
+}
+
+.lp-nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.lp-awaited {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.lp-result .prose {
+  margin-top: 1.25rem;
+}
+
+.lp-languages {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* On phones each prize row becomes a block: prize and amount on one line, numbers below. */
+@media (max-width: 40rem) {
+  .lp-table,
+  .lp-table tbody,
+  .lp-table tr,
+  .lp-table th,
+  .lp-table td {
+    display: block;
+  }
+
+  .lp-table caption {
+    display: block;
+  }
+
+  .lp-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .lp-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 0.75rem;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .lp-table th,
+  .lp-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .lp-table th[scope="row"] {
+    white-space: normal;
+  }
+
+  /* Amount first (most pages): prize | amount, numbers on the next line. */
+  .lp-table tr > td.sheet-amount {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .lp-table tr > td:not(.sheet-amount) {
+    grid-column: 1 / -1;
+  }
+}

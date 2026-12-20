@@ -10,6 +10,8 @@ export interface Lottery {
   isBumper: boolean;
   jackpot: string;
   ticketPrice: string;
+  /** Full URL segment when the page does not follow the site's "<slug><suffix>" pattern. */
+  segment?: string;
 }
 
 export const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
@@ -25,7 +27,7 @@ export const WEEKLY_LOTTERIES: Lottery[] = [
 ];
 
 export const BUMPER_LOTTERIES: Lottery[] = [
-  { code: "XN", slug: "christmas-new-year-bumper", name: "Christmas New Year Bumper", nameMl: "ക്രിസ്മസ് ന്യൂ ഇയർ ബംപർ", day: "January – February", isBumper: true, jackpot: "₹25 Crore", ticketPrice: "₹450" },
+  { code: "XN", slug: "christmas-new-year-bumper", name: "Christmas New Year Bumper", nameMl: "ക്രിസ്മസ് ന്യൂ ഇയർ ബംപർ", day: "January – February", isBumper: true, jackpot: "₹25 Crore", ticketPrice: "₹450", segment: "christmas-new-year-bumper-result" },
   { code: "SB", slug: "summer-bumper", name: "Summer Bumper", nameMl: "സമ്മർ ബംപർ", day: "March", isBumper: true, jackpot: "₹10 Crore", ticketPrice: "₹250" },
   { code: "VB", slug: "vishu-bumper", name: "Vishu Bumper", nameMl: "വിഷു ബംപർ", day: "May", isBumper: true, jackpot: "₹12 Crore", ticketPrice: "₹300" },
   { code: "MB", slug: "monsoon-bumper", name: "Monsoon Bumper", nameMl: "മൺസൂൺ ബംപർ", day: "July", isBumper: true, jackpot: "₹10 Crore", ticketPrice: "₹250" },

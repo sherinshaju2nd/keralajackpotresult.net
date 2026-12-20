@@ -1,113 +1,92 @@
-import Link from "@/components/Link";
 import type { Metadata } from "next";
 import InfoPage from "@/components/InfoPage";
 import { initLocale } from "@/lib/i18n/locale";
-import { t } from "@/lib/i18n/t";
-import { LEGAL_UPDATED, pageMetadata, site } from "@/lib/site";
+import { m, t } from "@/lib/i18n/t";
+import { LEGAL_UPDATED, pageMetadata } from "@/lib/site";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
 }
 
+const PATH = "/disclaimer";
+
 export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
   await initLocale(params);
-  return pageMetadata({ title: t("Disclaimer"), description: `${site.name} is an independent results website: not official, no ticket sales, no predictions. Always verify results with the Kerala Government Gazette.`, path: "/disclaimer" });
+  return pageMetadata({
+    title: t("Disclaimer"),
+    description: t(
+      "Kerala Jackpot Result is an independent website, not the Kerala State Lotteries Department. Read our disclaimer and always verify results with the official source.",
+    ),
+    path: PATH,
+  });
 };
 
 const DisclaimerPage = async ({ params }: PageProps) => {
   await initLocale(params);
   return (
-  <InfoPage
-    title="Disclaimer"
-    path="/disclaimer"
-    updated={LEGAL_UPDATED}
-    numbered
-    closing="Thank you for visiting. Please verify every lottery result through official government sources before making any decision."
-    sections={[
-      {
-        paragraphs: [
-          `The information on ${site.name} is provided for general information only. Our aim is to help visitors find Kerala lottery results, winning numbers, prize details and draw schedules in a simple way.`,
-          "We make reasonable efforts to keep the information clear, accurate and current, but we do not guarantee that it is always complete, accurate or up to date. By using this website you accept the terms of this Disclaimer.",
-        ],
-      },
-      {
-        heading: "No official affiliation",
-        paragraphs: [
-          `${site.name} is an independent information website. It is not affiliated with, authorised by, sponsored by or officially connected to the Government of Kerala or the Directorate of Kerala State Lotteries, and it does not represent any government authority.`,
-          'The words "Kerala lottery" are used only to describe the subject of the information. For authentic announcements and official results, refer to the Directorate of Kerala State Lotteries and government publications.',
-        ],
-      },
-      {
-        heading: "No ticket sales or distribution",
-        paragraphs: [
-          "We do not sell, buy, distribute or promote the sale of Kerala lottery tickets or any other lottery tickets. We take no part in ticket transactions, draw operations, prize distribution or payment collection, and we never ask for a purchase fee or registration charge.",
-          "Under the Lotteries (Regulation) Act, 1998, only State Governments may organise lotteries, and the Kerala Paper Lotteries (Regulation) Rules, 2005 govern how Kerala's lotteries are run. Kerala State lottery tickets are physical paper tickets sold by authorised agents; they are not sold online. Anyone offering Kerala lottery tickets online is not acting for this website or for the lottery department.",
-        ],
-      },
-      {
-        heading: "Verifying results",
-        paragraphs: [
-          "There may be occasional errors, technical problems, delays or differences between what this website shows and official records. Verify all winning numbers, prize amounts and eligibility through the Kerala Government Gazette and announcements of the Directorate of Kerala State Lotteries. The official record is always final.",
-        ],
-        note: "This website must not be treated as an official source for confirming a win or claiming a prize.",
-      },
-      {
-        heading: "Accuracy and updates",
-        paragraphs: [
-          "Lottery information can change, and updates may not appear here immediately after an official announcement. Expected draw numbers and prize structures shown before a draw are based on earlier draws and can differ from the actual draw. We may update, correct or remove content at any time without notice.",
-        ],
-      },
-      {
-        heading: "No predictions, no guarantee of winning",
-        paragraphs: [
-          "Lottery results depend on chance. This website does not predict results, publish guessing or lucky numbers, or promise that anyone will win. Past results, result charts and prize information must not be read as a forecast of future draws.",
-          "We do not encourage anyone to spend money on lottery tickets because of information published here.",
-        ],
-      },
-      {
-        heading: "Limitation of liability",
-        paragraphs: ["We are not responsible for any direct or indirect loss, damage or inconvenience arising from:"],
-        list: [
-          "errors, inaccuracies or omissions in published lottery information;",
-          "delays in updating results or announcements;",
-          "decisions made on the basis of information on this website;",
-          "differences between our information and official government records;",
-          "losses from buying lottery tickets or taking part in a lottery;",
-          "technical interruptions or the website being unavailable.",
-        ],
-        after: ["Visitors are responsible for verifying information independently before relying on it."],
-      },
-      {
-        heading: "External links",
-        paragraphs: [
-          "This website may link to external websites, including official government sites. We do not control them and are not responsible for their accuracy, availability, security or privacy practices. Visiting them is at your own discretion.",
-        ],
-      },
-      {
-        heading: "Age restriction (18+) and responsible use",
-        paragraphs: [
-          "Content on this website is intended only for adults aged 18 and over. Lottery participation involves financial risk and there is no guarantee of a prize. Do not borrow money to buy tickets, and do not make financial commitments based on lottery information. This website offers no financial or investment advice.",
-        ],
-      },
-      {
-        heading: "Copyright",
-        paragraphs: [
-          "Original text, design and other material on this website may not be reproduced, republished or used commercially without permission, except where the law allows. Names and marks belonging to government departments or third parties remain the property of their owners; their mention here does not imply any partnership or endorsement.",
-        ],
-      },
-      {
-        heading: "Changes to this Disclaimer",
-        paragraphs: [
-          "We may revise this Disclaimer when our website or applicable requirements change. Changes are published on this page, and continued use of the website means you accept the updated Disclaimer to the extent the law permits.",
-        ],
-      },
-    ]}
-  >
-    <p>
-      Questions or corrections: see our <Link href="/contact">Contact</Link> page. See also the{" "}
-      <Link href="/terms">Terms and conditions</Link> and <Link href="/privacy-policy">Privacy policy</Link>.
-    </p>
-  </InfoPage>
+    <InfoPage
+      title={m("Disclaimer")}
+      path={PATH}
+      updated={LEGAL_UPDATED}
+      sections={[
+        { paragraphs: [m("Please read this disclaimer before you use Kerala Jackpot Result (keralajackpotresult.net).")] },
+        {
+          heading: m("An Independent Website"),
+          paragraphs: [
+            m("Kerala Jackpot Result is an independent information website. We are **not** the Kerala State Lotteries Department, we are not a government website, and we are not affiliated with, endorsed by or connected to the Government of Kerala or the Department. The official website of the Department is [statelottery.kerala.gov.in](https://statelottery.kerala.gov.in/)."),
+          ],
+        },
+        {
+          heading: m("Always Verify with the Official Result"),
+          paragraphs: [
+            m("We publish Kerala State Lottery results for information only, and we compare each result with the official draw. Even so, errors can occur, and we do not promise that a page is complete, correct or up to date at every moment."),
+          ],
+          list: [
+            m("Always verify your numbers with the official Kerala lottery result of the Kerala State Lotteries Department or the Kerala Government Gazette before you take any step with a ticket."),
+            m("If a result on this website differs from the official result, the official result is the one that counts."),
+            m("If you find a mistake, please tell us at {contact-email}, with the draw code and the page address, and we will check it and correct a confirmed mistake as soon as we can."),
+          ],
+        },
+        {
+          heading: m("No Tickets, No Lottery, No Predictions"),
+          list: [
+            m("We do not sell lottery tickets, take payments for tickets, or run any lottery or game of our own."),
+            m("We do not promote or encourage the purchase of tickets."),
+            m("We do not predict winning numbers, and we do not offer tips, lucky numbers or guaranteed results."),
+            m("We cannot tell you whether a ticket is genuine, and we cannot process or support a prize claim. To claim a prize, follow the steps of the Kerala State Lotteries Department."),
+            m("On this website, the word “jackpot” means only the first prize of a Kerala State Lottery draw."),
+          ],
+        },
+        {
+          heading: m("No Professional Advice"),
+          paragraphs: [
+            m("The content of this website is general information. It is not legal, tax or financial advice. Prize amounts shown are before tax and agent commission, and the rules for claims, tax deduction and time limits can change, so please confirm them with the Department or a qualified adviser."),
+          ],
+        },
+        {
+          heading: m("Adults Only"),
+          paragraphs: [
+            m("Lottery participation is for adults only and may be restricted or prohibited by law in some places. Please follow the laws where you live and keep any spending on lottery tickets within what you can afford."),
+          ],
+        },
+        {
+          heading: m("Advertisements and External Links"),
+          paragraphs: [
+            m("This website shows advertisements through Google AdSense. Advertisements are marked as advertisements, are not endorsed by us, and do not change the results we publish. We are not responsible for the content of advertisements or of other websites that we link to. Our [Privacy Policy](/privacy-policy) explains how advertising and cookies work."),
+          ],
+        },
+        {
+          heading: m("Limitation of Liability"),
+          paragraphs: [
+            m("To the fullest extent permitted by law, we are not liable for any loss or damage that arises from your use of this website or from relying on its content. Please read our [Terms and Conditions](/terms-and-conditions) as well."),
+          ],
+        },
+        {
+          heading: m("Contact Us"),
+          paragraphs: [m("For questions about this disclaimer or to report a mistake, write to {contact-email} or use our [Contact page](/contact-us).")],
+        },
+      ]}
+    />
   );
 };
 
