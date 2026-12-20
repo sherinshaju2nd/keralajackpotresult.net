@@ -28,7 +28,7 @@ export const OPERATOR = [process.env.OPERATOR_NAME, process.env.OPERATOR_LOCATIO
   .join(", ");
 
 /** Date the terms, privacy policy and disclaimer were last changed (YYYY-MM-DD). */
-export const LEGAL_UPDATED = "2026-12-17";
+export const LEGAL_UPDATED = "2026-12-20";
 
 /** Full URL of a page: "/yesterday" gives https://www.<domain>/yesterday. */
 export const absoluteUrl = (path = "/", locale: Locale = getLocale()): string => {

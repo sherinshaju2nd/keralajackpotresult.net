@@ -56,13 +56,15 @@ const PrivacyPage = async ({ params }: PageProps) => {
       {
         heading: "Cookies",
         paragraphs: [
-          "The Service does not set advertising or tracking cookies and does not need cookies to work. If you block cookies in your browser, nothing on the Service stops working.",
+          "The Service does not set advertising cookies and does not need cookies to work. The analytics tool described below may set cookies to count visits. If you block cookies in your browser, nothing on the Service stops working.",
         ],
       },
       {
         heading: "Advertising and analytics",
         paragraphs: [
-          "The Service currently shows no advertising and uses no analytics or tracking tools. If either is introduced, this policy will be updated first to name the provider, explain what it collects and describe how to opt out.",
+          "The Service currently shows no advertising.",
+          "We use Google Tag Manager and Google Analytics, provided by Google, to understand how many people visit, which pages they read and roughly where visits come from. These tools may set cookies and collect information such as your IP address, device and browser type, pages viewed and the referring website. We use this information only in aggregate to improve the Service, and we do not use it to identify you.",
+          "Google processes this information under its own privacy policy (policies.google.com/privacy). You can opt out of Google Analytics with the Google Analytics opt-out browser add-on (tools.google.com/dlpage/gaoptout), or by blocking cookies in your browser.",
         ],
       },
       {

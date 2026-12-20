@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "Warning signs of fake Kerala lottery websites, apps, results and prize messages, what the authorities have said, and what to do if you are targeted.",
   category: "Safety",
   keywords: ["fake kerala lottery", "kerala lottery scam", "kerala lottery fraud", "fake lottery result"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-11-21",
+  updated: "2026-11-21",
   body: `
 Scammers use the name of the Kerala State Lotteries to cheat people. The authorities have warned the public several times about fake websites, apps and social-media pages. This guide lists the warning signs and what to do.
 

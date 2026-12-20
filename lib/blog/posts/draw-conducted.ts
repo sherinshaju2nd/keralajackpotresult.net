@@ -7,8 +7,8 @@ export const post: BlogPost = {
   description: "Where and when Kerala State Lottery draws are held, who supervises them, and how the result reaches the public.",
   category: "Background",
   keywords: ["kerala lottery draw", "kerala lottery draw live", "gorky bhavan lottery draw", "how kerala lottery draw works"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-12-03",
+  updated: "2026-12-03",
   body: `
 People who check Kerala lottery results often wonder how the numbers are drawn and who watches the process. This guide describes what is publicly known about a Kerala State Lottery draw. It is general information, and the department’s own notices describe the procedure in detail.
 

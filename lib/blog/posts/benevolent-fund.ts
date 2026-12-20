@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "What the Karunya Benevolent Fund is, which Kerala lotteries feed it, and what is publicly known about how lottery revenue is used.",
   category: "Background",
   keywords: ["karunya benevolent fund", "kerala lottery revenue", "where does kerala lottery money go"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-12-07",
+  updated: "2026-12-07",
   body: `
 A Kerala State Lottery is run by the government, so the money from ticket sales is public money, and many readers ask where it goes. This guide explains what is publicly documented. It does not try to say that buying tickets is good or bad. It only describes how the system is arranged.
 

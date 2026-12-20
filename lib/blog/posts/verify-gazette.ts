@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "Why the Kerala Government Gazette and the department’s official list are the final authority on a lottery result, and how to verify your numbers.",
   category: "Safety",
   keywords: ["kerala government gazette lottery", "verify kerala lottery result", "official kerala lottery result"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-11-25",
+  updated: "2026-11-25",
   body: `
 Result lists appear in many places: newspapers, television, apps, social media and websites like ours. Only one of them has legal weight: the official result of the Kerala State Lotteries Department, published in the Kerala Government Gazette. This guide explains why that matters.
 

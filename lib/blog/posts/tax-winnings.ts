@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "A general explanation of how income tax is deducted from Kerala lottery winnings, why the amount received is lower than the printed prize, and where to get exact advice.",
   category: "Explainers",
   keywords: ["kerala lottery tax", "kerala lottery tds", "tax on lottery winnings india"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-12-14",
+  updated: "2026-12-14",
   body: `
 The prize printed in a Kerala lottery result is not the amount that a winner receives. Tax is deducted first. This page gives a general explanation. It is not tax advice, and tax rules change, so please confirm the details with the Kerala State Lotteries Department, the Income Tax Department or a qualified tax adviser.
 

@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "Where to submit a winning Kerala lottery ticket by prize amount, the 30-day limit and the usual documents, with a reminder to confirm everything with the department.",
   category: "Guides",
   keywords: ["how to claim kerala lottery prize", "kerala lottery claim", "kerala lottery prize claim documents"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-09-15",
+  updated: "2026-09-15",
   body: `
 This guide explains how a prize of the Kerala State Lotteries is claimed, based on the rules of the Government of Kerala and the information published by government offices. Rules and forms can change, so please confirm every step with the Kerala State Lotteries Department or the District Lottery Office before you act. We are an independent website and cannot process a claim.
 

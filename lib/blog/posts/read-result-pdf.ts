@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "What each part of a Kerala lottery result sheet means: prize lines, series, last-four-digit lists, agent details and the official note.",
   category: "Guides",
   keywords: ["kerala lottery result pdf", "kerala lottery result sheet", "how to read kerala lottery result"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-09-22",
+  updated: "2026-09-22",
   body: `
 After each draw the Kerala State Lotteries Department publishes a result sheet, usually as a PDF. It looks crowded at first, but it follows the same order every time. This guide explains each part so that you can read it with confidence.
 

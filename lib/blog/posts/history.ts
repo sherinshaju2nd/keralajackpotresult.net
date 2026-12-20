@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "How the Kerala State Lotteries began in 1967, who proposed it, how it is organised today, and how the weekly and bumper lotteries developed.",
   category: "Background",
   keywords: ["kerala state lotteries history", "kerala lottery department 1967", "first state lottery in india"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-11-29",
+  updated: "2026-11-29",
   body: `
 The Kerala State Lotteries Department is the government body that runs the lotteries whose results we publish. It has a long history, and it is often described as the first state lottery department in India.
 

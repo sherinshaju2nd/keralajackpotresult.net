@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "Karunya and Karunya Plus are two different Kerala lotteries with different draw days and series codes. Here is how they differ and how they are alike.",
   category: "Explainers",
   keywords: ["karunya vs karunya plus", "karunya lottery", "karunya plus lottery difference"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-11-03",
+  updated: "2026-11-03",
   body: `
 The names are almost the same, and people often mix them up. Karunya and Karunya Plus are two different lotteries of the Kerala State Lotteries Department. Reading the wrong result is an easy mistake, so here is how to tell them apart.
 

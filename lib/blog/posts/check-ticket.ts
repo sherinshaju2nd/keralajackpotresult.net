@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "A step-by-step guide to reading your Kerala lottery ticket and comparing it with the published result, with a reminder to verify with the official result.",
   category: "Guides",
   keywords: ["how to check kerala lottery ticket", "check kerala lottery result", "kerala lottery ticket check"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-09-08",
+  updated: "2026-09-08",
   body: `
 If you hold a Kerala State Lottery ticket, the result is the only thing that decides whether it has won. This guide explains, step by step, how to read your ticket and compare it with a published result, so that you do not miss a prize or misread a number.
 

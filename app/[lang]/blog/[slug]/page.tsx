@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import Link from "@/components/Link";
-import { BLOG_PATH, BLOG_POSTS, blogPath, getPost, relatedPosts } from "@/lib/blog";
+import ShareButton from "@/components/ShareButton";
+import AuthorBox from "@/components/blog/AuthorBox";
+import GuideCard, { AuthorAvatar, CategoryPill } from "@/components/blog/GuideCard";
+import { BLOG_PATH, BLOG_POSTS, blogPath, getPost, postAuthor, relatedPosts } from "@/lib/blog";
 import { headingsOf, readingMinutes, renderMarkdown } from "@/lib/blog/markdown";
 import { LOCALES, LOCALE_META } from "@/lib/i18n/config";
 import { formatDate } from "@/lib/i18n/format";
@@ -34,6 +37,7 @@ export const generateMetadata = async ({ params }: PostPageProps): Promise<Metad
   return {
     ...base,
     keywords: post.keywords,
+    authors: [{ name: postAuthor(post).name }],
     openGraph: {
       ...base.openGraph,
       type: "article",
@@ -41,6 +45,7 @@ export const generateMetadata = async ({ params }: PostPageProps): Promise<Metad
       modifiedTime: post.updated,
       section: post.category,
       tags: post.keywords,
+      authors: [postAuthor(post).name],
     },
   };
 };
@@ -51,32 +56,52 @@ const PostPage = async ({ params }: PostPageProps) => {
   if (!post) notFound();
 
   const path = blogPath(post.slug);
+  const author = postAuthor(post);
   const toc = headingsOf(post.body);
-  const related = relatedPosts(post);
+  const related = relatedPosts(post, 3);
   const minutes = readingMinutes(post.body);
+  const wasUpdated = post.updated !== post.published;
 
   return (
-    <div className="wrap stack">
-      <Breadcrumbs
-        items={[
-          { label: t("Guides"), path: BLOG_PATH },
-          { label: post.title, path },
-        ]}
-      />
-      <article className="prose blog-post">
-        <p className="blog-kicker">
-          <Link href={`${BLOG_PATH}#${post.category.toLowerCase()}`}>{t(post.category)}</Link>
-        </p>
-        <h1>{post.title}</h1>
-        <p className="legal-updated">
-          {t("Last updated:")} <time dateTime={post.updated}>{formatDate(post.updated)}</time>
-          {" · "}
-          {t("{count} min read", { count: minutes })}
-        </p>
+    <div className="blog-page">
+      <header className="post-hero" data-cat={post.category.toLowerCase()}>
+        <div className="wrap">
+          <Breadcrumbs
+            items={[
+              { label: t("Guides"), path: BLOG_PATH },
+              { label: post.title, path },
+            ]}
+          />
+          <Link className="post-hero-cat" href={BLOG_PATH}>
+            <CategoryPill category={post.category} />
+          </Link>
+          <h1>{post.title}</h1>
+          <p className="post-hero-lead">{post.description}</p>
+          <div className="post-byline">
+            <AuthorAvatar author={author} size={48} />
+            <span>
+              <span className="post-byline-name">
+                {t("By")} {author.name}
+              </span>
+              <span className="post-byline-meta">
+                {author.role} · <time dateTime={post.published}>{formatDate(post.published)}</time>
+                {wasUpdated ? (
+                  <>
+                    {" "}
+                    · {t("Updated")} <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                  </>
+                ) : null}{" "}
+                · {t("{count} min read", { count: minutes })}
+              </span>
+            </span>
+          </div>
+        </div>
+      </header>
 
+      <div className="wrap post-layout">
         {toc.length > 2 ? (
-          <nav className="blog-toc" aria-label={t("In this guide")}>
-            <p className="blog-toc-head">{t("In this guide")}</p>
+          <nav className="post-toc" aria-label={t("In this guide")}>
+            <p className="post-toc-head">{t("In this guide")}</p>
             <ol>
               {toc.map(({ id, text }) => (
                 <li key={id}>
@@ -87,28 +112,44 @@ const PostPage = async ({ params }: PostPageProps) => {
           </nav>
         ) : null}
 
-        {renderMarkdown(post.body)}
-      </article>
+        <div className="post-main">
+          <article className="prose blog-post">{renderMarkdown(post.body)}</article>
+
+          <div className="post-share">
+            <span>{t("Found this useful? Share it with someone who holds a ticket.")}</span>
+            <ShareButton labels={{ share: t("Share this guide"), copied: t("Link copied"), failed: t("Could not share") }} />
+          </div>
+
+          <AuthorBox author={author} />
+        </div>
+      </div>
 
       {related.length > 0 ? (
-        <section className="blog-related" aria-labelledby="related-guides">
-          <h2 id="related-guides">{t("Related guides")}</h2>
-          <ul className="lottery-cards">
-            {related.map(({ slug, title, category, description }) => (
-              <li key={slug}>
-                <Link href={blogPath(slug)}>
-                  <span className="lc-meta">{t(category)}</span>
-                  <span className="lc-name">{title}</span>
-                  <span className="lc-meta">{description}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p>
-            <Link className="btn" href={BLOG_PATH}>
-              {t("All guides")}
-            </Link>
-          </p>
+        <section className="post-related" aria-labelledby="related-guides">
+          <div className="wrap">
+            <div className="post-related-head">
+              <h2 id="related-guides">{t("Keep reading")}</h2>
+              <Link href={BLOG_PATH}>{t("All guides")} →</Link>
+            </div>
+            <div className="guide-grid">
+              {related.map((item) => (
+                <GuideCard
+                  key={item.slug}
+                  author={postAuthor(item)}
+                  guide={{
+                    slug: item.slug,
+                    href: blogPath(item.slug),
+                    title: item.title,
+                    description: item.description,
+                    category: item.category,
+                    date: item.published,
+                    dateLabel: formatDate(item.published),
+                    minutes: readingMinutes(item.body),
+                  }}
+                />
+              ))}
+            </div>
+          </div>
         </section>
       ) : null}
 
@@ -124,9 +165,16 @@ const PostPage = async ({ params }: PostPageProps) => {
           dateModified: post.updated,
           articleSection: post.category,
           keywords: post.keywords.join(", "),
+          wordCount: post.body.split(/\s+/).filter(Boolean).length,
           inLanguage: LOCALE_META[getLocale()].bcp47,
           image: absoluteUrl("/opengraph-image.jpg"),
-          author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: site.name, url: SITE_URL },
+          author: {
+            "@type": "Person",
+            name: author.name,
+            jobTitle: author.role,
+            image: `${SITE_URL}${author.photoLarge}`,
+            description: author.bio,
+          },
           publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: site.name, url: SITE_URL },
           isPartOf: { "@type": "Blog", "@id": `${absoluteUrl(BLOG_PATH)}#blog`, url: absoluteUrl(BLOG_PATH) },
         }}

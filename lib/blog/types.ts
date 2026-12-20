@@ -4,6 +4,18 @@ export const BLOG_CATEGORIES = ["Guides", "Explainers", "Safety", "Background"] 
 
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
 
+export interface BlogAuthor {
+  /** URL-safe id. */
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  /** Photo in /public (square). */
+  photo: string;
+  /** Larger square photo for structured data. */
+  photoLarge: string;
+}
+
 export interface BlogPost {
   /** URL segment: the post lives at /blog/<slug>. */
   slug: string;
@@ -20,6 +32,8 @@ export interface BlogPost {
   published: string;
   /** YYYY-MM-DD, printed as "Last updated". */
   updated: string;
+  /** Writer of the guide; the default author when left out. */
+  author?: BlogAuthor;
   /**
    * The article in a small Markdown subset (see lib/blog/markdown.tsx): "## " headings, paragraphs,
    * "- " and "1. " lists, "|" tables, "> " notes, **bold** and [links](target). A link target is a

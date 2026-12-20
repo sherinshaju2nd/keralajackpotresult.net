@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "What the Kerala lottery rules say about lost, torn or damaged tickets, how to keep a ticket safe, and who to ask for help.",
   category: "Guides",
   keywords: ["lost kerala lottery ticket", "damaged lottery ticket kerala", "torn lottery ticket claim"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-09-29",
+  updated: "2026-09-29",
   body: `
 A ticket is the proof of a claim, so losing it or damaging it is a real worry. This guide explains what the Kerala lottery rules say, what we can and cannot tell you, and how to avoid the problem. This is general information and not legal advice.
 

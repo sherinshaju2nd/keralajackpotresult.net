@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "The six yearly Kerala bumper lotteries, the months in which they are usually drawn, how they differ from weekly lotteries, and where to find each result.",
   category: "Explainers",
   keywords: ["kerala bumper lottery", "kerala bumper lotteries list", "thiruvonam bumper", "vishu bumper", "pooja bumper"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-11-07",
+  updated: "2026-11-07",
   body: `
 Besides the seven weekly lotteries, the Kerala State Lotteries Department holds six bumper lotteries each year. They are tied to festivals and seasons, are drawn once a year each, and have larger prizes than the weekly lotteries. This guide lists them and explains how they differ.
 

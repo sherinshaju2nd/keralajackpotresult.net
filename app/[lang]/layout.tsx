@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import BackToTop from "@/components/BackToTop";
 import Footer from "@/components/Footer";
+import GoogleTag from "@/components/GoogleTag";
 import Header, { NAV_LINKS } from "@/components/Header";
 import NavLink from "@/components/NavLink";
 import { fontClasses } from "@/lib/fonts";
@@ -12,6 +13,7 @@ import { t } from "@/lib/i18n/t";
 import { WEEKLY_LOTTERIES } from "@/lib/lotteries";
 import { SITE_URL, lotteryPath, site } from "@/lib/site";
 import "../globals.css";
+import "../blog.css";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -96,6 +98,9 @@ const RootLayout = async ({ children, params }: LayoutProps) => {
   const locale = setRequestLocale(lang);
   return (
     <html lang={LOCALE_META[locale].hreflang} className={fontClasses}>
+      <head>
+        <GoogleTag />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           {t("Skip to content")}

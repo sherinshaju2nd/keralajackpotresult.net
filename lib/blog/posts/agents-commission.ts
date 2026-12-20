@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "How Kerala lottery agents are appointed, how agent commission works on a prize, and why the amount a winner receives is lower than the printed prize.",
   category: "Explainers",
   keywords: ["kerala lottery agent commission", "kerala lottery agents", "kerala lottery prize deductions"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-12-10",
+  updated: "2026-12-10",
   body: `
 Kerala State Lottery tickets are paper tickets that are sold through agents and sellers. This is why a prize involves the agent as well as the winner. This guide explains how agents are appointed, what commission is, and how it affects the amount that is paid.
 

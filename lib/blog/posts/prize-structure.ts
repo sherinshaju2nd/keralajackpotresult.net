@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "How the prizes of a Kerala State Lottery are arranged, from the first prize and consolation prize to the smaller prizes, and why amounts differ between lotteries.",
   category: "Explainers",
   keywords: ["kerala lottery prize structure", "kerala lottery prize list", "kerala lottery 1st prize 2nd prize 3rd prize"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-10-13",
+  updated: "2026-10-13",
   body: `
 Every Kerala State Lottery has a published prize structure: a list of prizes, the amount of each and the number of winners. This guide explains how that list is arranged. It does not give the amounts of any one draw, because they differ between lotteries and can change. The amounts of each draw are on the result page and on the official notice.
 

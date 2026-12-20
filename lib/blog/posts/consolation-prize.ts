@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "What the consolation prize and the last-four-digit prizes mean in a Kerala lottery result, and how a ticket is matched against them.",
   category: "Explainers",
   keywords: ["kerala lottery consolation prize", "last four digits kerala lottery", "kerala lottery prize matching"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-10-06",
+  updated: "2026-10-06",
   body: `
 Most people look only at the first prize line. A Kerala lottery result has many more lines, and two kinds are often misunderstood: the consolation prize and the last-four-digit prizes. This guide explains both in plain words.
 

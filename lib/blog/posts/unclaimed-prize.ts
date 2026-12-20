@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "What the Kerala lottery rules say about the 30-day limit for claiming a prize, what happens after it, and how to avoid missing it.",
   category: "Guides",
   keywords: ["kerala lottery claim time limit", "unclaimed kerala lottery prize", "kerala lottery 30 days"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-10-20",
+  updated: "2026-10-20",
   body: `
 A Kerala lottery prize does not wait forever. There is a time limit for a claim, and many ticket holders only learn about it after it has passed. This guide explains what the rules say.
 

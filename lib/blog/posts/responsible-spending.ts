@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "Why a lottery ticket is not a way to earn money, how to keep spending within your means, and where to turn if lottery spending is causing distress.",
   category: "Safety",
   keywords: ["responsible lottery spending", "lottery budget", "lottery addiction help"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-12-18",
+  updated: "2026-12-18",
   body: `
 Kerala Jackpot Result publishes results for people who already hold a ticket. We do not sell tickets and we do not encourage anyone to buy them. We also think that readers should hear a plain message about money. This page is that message.
 

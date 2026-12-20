@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "The weekly schedule of the Kerala State Lotteries from Monday to Sunday, with the lottery name, series code and draw time, and where to find each result.",
   category: "Guides",
   keywords: ["kerala lottery weekly schedule", "kerala lottery today", "kerala lottery days"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-10-27",
+  updated: "2026-10-27",
   body: `
 The Kerala State Lotteries Department holds one draw on every day of the week. Each weekday has its own lottery, and each lottery has its own series code and its own draw number. If you are not sure which result belongs to your ticket, this schedule will tell you.
 

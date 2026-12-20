@@ -13,8 +13,8 @@ export const post: BlogPost = {
     "old kerala lottery result",
     "kerala lottery result archive",
   ],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-11-12",
+  updated: "2026-11-12",
   body: `
 People often need a result from a few days or weeks ago, for example because a ticket was set aside, or because a family member asks about yesterday’s draw. This guide shows how to find the result of an earlier draw and how to be sure that you have the right one.
 

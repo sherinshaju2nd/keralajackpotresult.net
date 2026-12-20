@@ -8,8 +8,8 @@ export const post: BlogPost = {
     "What the letters and numbers on a Kerala lottery ticket mean, including draw codes such as BT, SS, DL, KN, SK, KR, SM and BR.",
   category: "Explainers",
   keywords: ["kerala lottery series code", "kerala lottery ticket number", "kerala lottery BR SM KR codes"],
-  published: "2026-12-20",
-  updated: "2026-12-20",
+  published: "2026-11-17",
+  updated: "2026-11-17",
   body: `
 A Kerala lottery ticket carries letters and numbers in more than one place, and they mean different things. This guide separates them: the draw code, the series letters and the ticket number.
 

@@ -1,6 +1,7 @@
 /** The guides (blog posts) of the site, in reading order, plus lookups used by the pages. */
 import { linkedPosts } from "./markdown";
-import { BLOG_CATEGORIES, type BlogCategory, type BlogPost } from "./types";
+import { DEFAULT_AUTHOR } from "./authors";
+import { BLOG_CATEGORIES, type BlogAuthor, type BlogCategory, type BlogPost } from "./types";
 import { post as checkTicket } from "./posts/check-ticket";
 import { post as claimPrize } from "./posts/claim-prize";
 import { post as readResultPdf } from "./posts/read-result-pdf";
@@ -22,7 +23,7 @@ import { post as agentsCommission } from "./posts/agents-commission";
 import { post as taxWinnings } from "./posts/tax-winnings";
 import { post as responsibleSpending } from "./posts/responsible-spending";
 
-export { BLOG_CATEGORIES, type BlogCategory, type BlogPost };
+export { BLOG_CATEGORIES, type BlogAuthor, type BlogCategory, type BlogPost };
 
 export const BLOG_PATH = "/blog";
 
@@ -48,6 +49,13 @@ export const BLOG_POSTS: BlogPost[] = [
   taxWinnings,
   responsibleSpending,
 ];
+
+/** Who wrote a guide. */
+export const postAuthor = (post: BlogPost): BlogAuthor => post.author ?? DEFAULT_AUTHOR;
+
+/** All guides, newest first. */
+export const postsByDate = (): BlogPost[] =>
+  [...BLOG_POSTS].sort((a, b) => b.published.localeCompare(a.published));
 
 /** "/blog/how-to-check-kerala-lottery-ticket" */
 export const blogPath = (slug: string): string => `${BLOG_PATH}/${slug}`;
