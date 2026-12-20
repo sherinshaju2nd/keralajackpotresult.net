@@ -8,9 +8,10 @@ const nextConfig: NextConfig = {
       { source: "/about", destination: "/about-us", permanent: true },
       { source: "/contact", destination: "/contact-us", permanent: true },
       { source: "/terms", destination: "/terms-and-conditions", permanent: true },
+      { source: "/christmas-new-year-bumper-jackpot-result", destination: "/christmas-new-year-bumper-result", permanent: true },
       {
-        source: "/christmas-new-year-bumper-jackpot-result/:path*",
-        destination: "/christmas-new-year-bumper-result/:path*",
+        source: "/christmas-new-year-bumper-jackpot-result/:path+",
+        destination: "/christmas-new-year-bumper-result/:path+",
         permanent: true,
       },
     ];
