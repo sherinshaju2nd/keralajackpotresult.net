@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import GuideCard, { type GuideCardData } from "./GuideCard";
-import type { BlogAuthor, BlogCategory } from "@/lib/blog/types";
+import type { BlogCategory } from "@/lib/blog/types";
 
 type Filter = BlogCategory | "All";
 
@@ -13,11 +13,9 @@ type Filter = BlogCategory | "All";
 const BlogBrowser = ({
   guides,
   categories,
-  author,
 }: {
   guides: GuideCardData[];
   categories: readonly BlogCategory[];
-  author: Pick<BlogAuthor, "name" | "photo">;
 }) => {
   const [filter, setFilter] = useState<Filter>("All");
   const [query, setQuery] = useState("");
@@ -101,9 +99,9 @@ const BlogBrowser = ({
         </p>
       ) : (
         <div className="guide-grid">
-          {showFeatured && featured ? <GuideCard guide={featured} author={author} featured headingLevel={2} /> : null}
+          {showFeatured && featured ? <GuideCard guide={featured} featured headingLevel={2} /> : null}
           {(showFeatured ? rest : visible).map((guide) => (
-            <GuideCard key={guide.slug} guide={guide} author={author} headingLevel={2} />
+            <GuideCard key={guide.slug} guide={guide} headingLevel={2} />
           ))}
         </div>
       )}

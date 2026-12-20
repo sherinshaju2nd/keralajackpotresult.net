@@ -3,9 +3,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import Link from "@/components/Link";
 import BlogBrowser from "@/components/blog/BlogBrowser";
-import { AuthorAvatar, type GuideCardData } from "@/components/blog/GuideCard";
-import { BLOG_CATEGORIES, BLOG_PATH, blogPath, postAuthor, postsByDate } from "@/lib/blog";
-import { DEFAULT_AUTHOR } from "@/lib/blog/authors";
+import { type GuideCardData } from "@/components/blog/GuideCard";
+import { BLOG_CATEGORIES, BLOG_PATH, blogPath, postsByDate } from "@/lib/blog";
 import { readingMinutes } from "@/lib/blog/markdown";
 import { LOCALE_META } from "@/lib/i18n/config";
 import { formatDate } from "@/lib/i18n/format";
@@ -33,7 +32,6 @@ const BlogIndexPage = async ({ params }: PageProps) => {
   await initLocale(params);
   const { title, description } = titles();
   const posts = postsByDate();
-  const author = DEFAULT_AUTHOR;
   const guides: GuideCardData[] = posts.map((post) => ({
     slug: post.slug,
     href: blogPath(post.slug),
@@ -55,13 +53,6 @@ const BlogIndexPage = async ({ params }: PageProps) => {
           <h1>{t("Everything a ticket holder needs to know")}</h1>
           <p className="blog-hero-lead">{description}</p>
           <div className="blog-hero-foot">
-            <div className="hero-author">
-              <AuthorAvatar author={author} size={52} />
-              <span>
-                <span className="hero-author-name">{author.name}</span>
-                <span className="hero-author-role">{author.role}</span>
-              </span>
-            </div>
             <dl className="blog-stats">
               <div>
                 <dt>{t("Guides")}</dt>
@@ -81,7 +72,7 @@ const BlogIndexPage = async ({ params }: PageProps) => {
       </section>
 
       <div className="wrap stack blog-body">
-        <BlogBrowser guides={guides} categories={BLOG_CATEGORIES} author={author} />
+        <BlogBrowser guides={guides} categories={BLOG_CATEGORIES} />
 
         <aside className="blog-cta">
           <div>
@@ -123,7 +114,6 @@ const BlogIndexPage = async ({ params }: PageProps) => {
             url: absoluteUrl(blogPath(post.slug)),
             datePublished: post.published,
             dateModified: post.updated,
-            author: { "@type": "Person", name: postAuthor(post).name },
           })),
         }}
       />

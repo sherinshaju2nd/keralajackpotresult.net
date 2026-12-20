@@ -1,5 +1,5 @@
 import NextLink from "next/link";
-import type { BlogAuthor, BlogCategory } from "@/lib/blog/types";
+import type { BlogCategory } from "@/lib/blog/types";
 
 /** Everything a guide card shows. Plain data, so it can cross into the client-side browser. */
 export interface GuideCardData {
@@ -15,20 +15,6 @@ export interface GuideCardData {
   minutes: number;
 }
 
-/** Small round author photo. */
-export const AuthorAvatar = ({ author, size = 40 }: { author: Pick<BlogAuthor, "name" | "photo">; size?: number }) => (
-  // eslint-disable-next-line @next/next/no-img-element -- fixed-size local file
-  <img
-    className="author-avatar"
-    src={author.photo}
-    width={size}
-    height={size}
-    alt={author.name}
-    loading="lazy"
-    decoding="async"
-  />
-);
-
 /** The coloured topic label. */
 export const CategoryPill = ({ category }: { category: BlogCategory }) => (
   <span className="cat-pill" data-cat={category.toLowerCase()}>
@@ -39,12 +25,10 @@ export const CategoryPill = ({ category }: { category: BlogCategory }) => (
 /** One guide in a grid. `featured` gives the larger layout used for the newest guide. */
 const GuideCard = ({
   guide,
-  author,
   featured = false,
   headingLevel = 3,
 }: {
   guide: GuideCardData;
-  author: Pick<BlogAuthor, "name" | "photo">;
   featured?: boolean;
   headingLevel?: 2 | 3;
 }) => {
@@ -60,12 +44,8 @@ const GuideCard = ({
       </Heading>
       <p className="guide-card-desc">{guide.description}</p>
       <footer className="guide-card-meta">
-        <AuthorAvatar author={author} size={featured ? 40 : 32} />
-        <span>
-          <span className="guide-card-author">{author.name}</span>
-          <span className="guide-card-date">
-            <time dateTime={guide.date}>{guide.dateLabel}</time> · {guide.minutes} min read
-          </span>
+        <span className="guide-card-date">
+          <time dateTime={guide.date}>{guide.dateLabel}</time> · {guide.minutes} min read
         </span>
       </footer>
     </article>

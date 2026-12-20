@@ -4,9 +4,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import Link from "@/components/Link";
 import ShareButton from "@/components/ShareButton";
-import AuthorBox from "@/components/blog/AuthorBox";
-import GuideCard, { AuthorAvatar, CategoryPill } from "@/components/blog/GuideCard";
-import { BLOG_PATH, BLOG_POSTS, blogPath, getPost, postAuthor, relatedPosts } from "@/lib/blog";
+import GuideCard, { CategoryPill } from "@/components/blog/GuideCard";
+import { BLOG_PATH, BLOG_POSTS, blogPath, getPost, relatedPosts } from "@/lib/blog";
 import { headingsOf, readingMinutes, renderMarkdown } from "@/lib/blog/markdown";
 import { LOCALES, LOCALE_META } from "@/lib/i18n/config";
 import { formatDate } from "@/lib/i18n/format";
@@ -37,7 +36,6 @@ export const generateMetadata = async ({ params }: PostPageProps): Promise<Metad
   return {
     ...base,
     keywords: post.keywords,
-    authors: [{ name: postAuthor(post).name }],
     openGraph: {
       ...base.openGraph,
       type: "article",
@@ -45,7 +43,6 @@ export const generateMetadata = async ({ params }: PostPageProps): Promise<Metad
       modifiedTime: post.updated,
       section: post.category,
       tags: post.keywords,
-      authors: [postAuthor(post).name],
     },
   };
 };
@@ -56,7 +53,6 @@ const PostPage = async ({ params }: PostPageProps) => {
   if (!post) notFound();
 
   const path = blogPath(post.slug);
-  const author = postAuthor(post);
   const toc = headingsOf(post.body);
   const related = relatedPosts(post, 3);
   const minutes = readingMinutes(post.body);
@@ -78,13 +74,9 @@ const PostPage = async ({ params }: PostPageProps) => {
           <h1>{post.title}</h1>
           <p className="post-hero-lead">{post.description}</p>
           <div className="post-byline">
-            <AuthorAvatar author={author} size={48} />
             <span>
-              <span className="post-byline-name">
-                {t("By")} {author.name}
-              </span>
               <span className="post-byline-meta">
-                {author.role} · <time dateTime={post.published}>{formatDate(post.published)}</time>
+                <time dateTime={post.published}>{formatDate(post.published)}</time>
                 {wasUpdated ? (
                   <>
                     {" "}
@@ -120,7 +112,6 @@ const PostPage = async ({ params }: PostPageProps) => {
             <ShareButton labels={{ share: t("Share this guide"), copied: t("Link copied"), failed: t("Could not share") }} />
           </div>
 
-          <AuthorBox author={author} />
         </div>
       </div>
 
@@ -135,7 +126,6 @@ const PostPage = async ({ params }: PostPageProps) => {
               {related.map((item) => (
                 <GuideCard
                   key={item.slug}
-                  author={postAuthor(item)}
                   guide={{
                     slug: item.slug,
                     href: blogPath(item.slug),
@@ -168,13 +158,7 @@ const PostPage = async ({ params }: PostPageProps) => {
           wordCount: post.body.split(/\s+/).filter(Boolean).length,
           inLanguage: LOCALE_META[getLocale()].bcp47,
           image: absoluteUrl("/opengraph-image.jpg"),
-          author: {
-            "@type": "Person",
-            name: author.name,
-            jobTitle: author.role,
-            image: `${SITE_URL}${author.photoLarge}`,
-            description: author.bio,
-          },
+          author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: site.name, url: SITE_URL },
           publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: site.name, url: SITE_URL },
           isPartOf: { "@type": "Blog", "@id": `${absoluteUrl(BLOG_PATH)}#blog`, url: absoluteUrl(BLOG_PATH) },
         }}

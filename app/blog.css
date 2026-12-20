@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Guides (blog): index, cards, article layout, author
+   Guides (blog): index, cards, article layout
    ========================================================================== */
 
 .blog-page {
@@ -99,25 +99,6 @@
   border-top: 1px solid color-mix(in srgb, #fff 16%, transparent);
 }
 
-.hero-author {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-.hero-author > span,
-.post-byline > span,
-.guide-card-meta > span {
-  display: grid;
-}
-
-.hero-author-name,
-.post-byline-name {
-  font-weight: 700;
-  color: #fff;
-}
-
-.hero-author-role,
 .post-byline-meta {
   font-size: 0.9rem;
   color: var(--hero-muted);
@@ -165,14 +146,6 @@
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--accent);
-}
-
-.author-avatar {
-  flex: none;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--line);
-  box-shadow: 0 0 0 2px var(--accent);
 }
 
 /* Filter and search --------------------------------------------------------- */
@@ -416,14 +389,6 @@
   padding-top: 0.9rem;
   border-top: 1px solid var(--line);
   font-size: 0.85rem;
-}
-
-.guide-card-meta .author-avatar {
-  box-shadow: none;
-}
-
-.guide-card-author {
-  font-weight: 700;
 }
 
 .guide-card-date {
@@ -707,56 +672,6 @@
 .post-share .btn-quiet,
 .post-share .btn {
   margin-top: 0;
-}
-
-.author-box {
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
-  max-width: 70ch;
-  margin-top: 1.5rem;
-  padding: 1.5rem;
-  border-radius: 18px;
-  background:
-    radial-gradient(22rem 10rem at 100% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
-    var(--surface);
-  border: 1px solid var(--line);
-}
-
-.author-box p {
-  margin: 0;
-}
-
-.author-box-kicker {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.author-box-name {
-  font-family: var(--display);
-  font-size: 1.35rem;
-  font-weight: 700;
-}
-
-.author-box-role {
-  color: var(--brand);
-  font-weight: 600;
-}
-
-.stack .author-box-bio,
-.author-box-bio {
-  margin-top: 0.6rem;
-  color: var(--muted);
-  line-height: 1.55;
-}
-
-@media (max-width: 30rem) {
-  .author-box {
-    flex-direction: column;
-  }
 }
 
 .post-related {
