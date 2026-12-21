@@ -119,7 +119,7 @@ const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view:
       a: "The {season} draw {code} is held on {weekday}, {dateLong}. The result is added to this page after the official publication.",
     },
     {
-      q: "What is the first prize of the Christmas New Year bumper?",
+      q: "How much is the Christmas New Year bumper first prize?",
       a: "The first prize of the {season} edition is ₹25 crore. Check the notification of the draw you hold, because the amount changes with the edition.",
     },
     {
@@ -138,7 +138,7 @@ const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view:
       q: "Is the Xmas New Year bumper the same as the Christmas New Year bumper?",
       a: "Yes. Both names mean the same annual lottery of the Kerala State Lotteries Department.",
     },
-    { q: "How long do I have to claim a bumper prize?", a: "The usual period is 30 days from the draw date. Confirm it with the department." },
+    { q: "What is the deadline to claim a bumper prize?", a: "The usual period is 30 days from the draw date. Confirm it with the department." },
     {
       q: "Can I buy Christmas New Year bumper tickets online?",
       a: "No. There is no official online sale, and this website does not sell tickets.",

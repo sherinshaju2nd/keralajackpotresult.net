@@ -40,7 +40,7 @@ A claim can also be made through a nationalised bank, a scheduled bank or a co-o
 A government district page lists these documents. The list for smaller claims is not given there, so please ask the District Lottery Office.
 
 1. An application form, with a photocopy of the front and back of the ticket.
-2. Two passport-size photographs, attested by a gazetted officer.
+2. Two passport-size photos, each attested by a gazetted officer.
 3. A receipt for the prize money in the prescribed form, with a revenue stamp, signed and with your full address.
 4. If the winner is a minor, a guardianship certificate from a competent authority.
 5. For a joint claim, an authorisation for one winner to receive the money, and a joint declaration signed by all winners on stamp paper.

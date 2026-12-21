@@ -69,8 +69,8 @@ export const buildUpcomingFaq = (info: UpcomingDrawInfo, previous: Draw | null):
             q: t("What was the last {lottery} result?", values),
             a: t(
               place
-                ? "The last draw was {prevCode} on {prevDate}. The first prize went to ticket {ticket}, sold in {place}."
-                : "The last draw was {prevCode} on {prevDate}. The first prize went to ticket {ticket}.",
+                ? "The last draw was {prevCode} on {prevDate}. Ticket {ticket}, sold in {place}, won its first prize."
+                : "The last draw was {prevCode} on {prevDate}. Ticket {ticket} won its first prize.",
               { prevCode: previous.draw_code, prevDate: formatDate(previous.draw_date), ticket: previous.first.ticket, place },
             ),
           },
@@ -190,7 +190,7 @@ const UpcomingDraw = ({
         <section className="prose" aria-labelledby="last-heading">
           <h2 id="last-heading">{t("Last {lottery} result", values)}</h2>
           <p>
-            {t("{lottery} {prevCode} was drawn on {prevWeekday}, {prevDate}. The first prize went to ticket {ticket}.", {
+            {t("{lottery} {prevCode} was drawn on {prevWeekday}, {prevDate}. Ticket {ticket} won its first prize.", {
               lottery: lottery.name,
               prevCode: previous.draw_code,
               prevWeekday: formatWeekday(previous.draw_date),

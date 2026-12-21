@@ -91,11 +91,11 @@ const faqWhen = (name: string, day: string): FaqItem => ({
   a: `The draw is held every ${day} at 3:00 PM, except on public holidays.`,
 });
 const faqFirstPrize = (name: string): FaqItem => ({
-  q: `What is the first prize of the ${name} lottery?`,
+  q: `How much is the ${name} first prize?`,
   a: "The first prize listed in recent draws is ₹1 crore. Check the notification of the draw you hold, because the department can revise it.",
 });
 const faqClaim = (name: string): FaqItem => ({
-  q: `How long do I have to claim a ${name} prize?`,
+  q: `What is the deadline to claim a ${name} prize?`,
   a: "The usual period is 30 days from the draw date. Confirm it with the department.",
 });
 const faqOnline = (name: string): FaqItem => ({

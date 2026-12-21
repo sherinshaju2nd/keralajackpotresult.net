@@ -83,7 +83,7 @@ const buildFaq = (days: DatedDraw[], today: string): FaqItem[] => {
       ),
     },
     {
-      q: t("How long do I have to claim a weekly lottery prize?"),
+      q: t("What is the deadline to claim a weekly lottery prize?"),
       a: t("Usually 30 days from the draw date. Confirm the current rules with the Kerala State Lotteries Department before you claim."),
     },
   ];

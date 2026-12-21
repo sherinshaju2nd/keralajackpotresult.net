@@ -34,7 +34,7 @@ const TermsPage = async ({ params }: PageProps) => {
       sections={[
         {
           paragraphs: [
-            m("Welcome to Kerala Jackpot Result (keralajackpotresult.net). By using this website you agree to these Terms and Conditions. If you do not agree, please do not use the website."),
+            m("Welcome to Kerala Jackpot Result (keralajackpotresult.net). By using this website you agree to these Terms and Conditions. If any part of these terms is not acceptable to you, please stop using the website."),
           ],
         },
         {

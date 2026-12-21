@@ -56,7 +56,7 @@ const AboutPage = async ({ params }: PageProps) => {
         {
           heading: m("What We Are Not"),
           list: [
-            m("We are **not** the Kerala State Lotteries Department, and we are not a government website. We are not affiliated with, endorsed by or connected to the Government of Kerala."),
+            m("We are **not** the Kerala State Lotteries Department, and we are not a government website. The Government of Kerala does not run, approve or sponsor this website."),
             m("We **do not sell** lottery tickets, take payments for lottery tickets, or run any lottery or game of our own, and we do not promote the sale of tickets."),
             m("We **do not predict** winning numbers, and we do not offer tips, lucky numbers or guaranteed results."),
             m("We **cover only the Kerala State Lotteries.** We do not publish the results of any other state’s lottery or of any other game."),

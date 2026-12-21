@@ -59,20 +59,20 @@ const PrivacyPage = async ({ params }: PageProps) => {
             m("to answer your messages and correct mistakes;"),
             m("to follow the law."),
           ],
-          after: [m("We do not sell your personal information.")],
+          after: [m("Your personal information is never sold to anyone.")],
         },
         {
           heading: m("Cookies"),
           paragraphs: [
-            m("Cookies are small files that a website stores in your browser. This website and its advertising partners use cookies and similar technologies to keep the website working, to measure use and to show advertisements. You can block or delete cookies in your browser settings. Some parts of the website may work less well if you block them."),
+            m("Cookies are small files that a website stores in your browser. This website and its advertising partners use cookies and similar technologies to keep the website working, to measure use and to show advertisements. Your browser settings let you block cookies or clear the ones already stored. Some parts of the website may work less well if you block them."),
           ],
         },
         {
           heading: m("Advertising: Google AdSense"),
-          paragraphs: [m("We use Google AdSense to show advertisements on this website. Please note the following.")],
+          paragraphs: [m("Ads on this website are served by Google AdSense. Here is what that means for you.")],
           list: [
             m("Third-party vendors, including Google, use cookies to serve ads based on a user’s previous visits to this website or to other websites."),
-            m("Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this website and/or other websites on the internet."),
+            m("Advertising cookies let Google and its partners choose the ads you see based on your visits to this website and to other websites."),
             m("You can opt out of personalised advertising by visiting Google’s [Ads Settings](https://adssettings.google.com). You can also opt out of the use of some third-party vendors’ cookies for personalised advertising at [www.aboutads.info](https://www.aboutads.info)."),
             m("To learn how Google uses information from sites that use its services, read [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites)."),
             m("Advertisements are marked as advertisements. They do not change the results we publish, and no advertiser can pay us to publish, change or move a result."),
@@ -108,7 +108,7 @@ const PrivacyPage = async ({ params }: PageProps) => {
         {
           heading: m("Changes to This Policy"),
           paragraphs: [
-            m("We may update this policy from time to time. The “Last updated” date above shows the latest change. Please check this page now and then."),
+            m("This policy can change when our practices or the law change. The “Last updated” date above shows the latest change. Please check this page now and then."),
           ],
         },
         {

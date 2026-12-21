@@ -67,7 +67,7 @@ const BumperPage = async ({ params }: PageProps) => {
     },
     {
       q: t("How many bumper lotteries does Kerala have in a year?"),
-      a: t("Six: {list}.", { list: BUMPER_LOTTERIES.map(({ name }) => t(name)).join(", ") }),
+      a: t("There are six bumpers each year: {list}.", { list: BUMPER_LOTTERIES.map(({ name }) => t(name)).join(", ") }),
     },
     {
       q: t("What is the ticket price of Kerala bumper lotteries?"),
