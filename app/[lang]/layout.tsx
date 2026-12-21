@@ -20,6 +20,9 @@ interface LayoutProps {
   params: Promise<{ lang: string }>;
 }
 
+/** AdSense publisher id: the account meta tag, the ad script and public/ads.txt must all match it. */
+const ADSENSE_CLIENT = "ca-pub-8501431466609066";
+
 /** Pages render under the internal /en segment. */
 export const generateStaticParams = (): { lang: string }[] => LOCALES.map((lang) => ({ lang }));
 
@@ -43,6 +46,7 @@ export const generateMetadata = async ({ params }: LayoutProps): Promise<Metadat
     openGraph: { siteName: site.name, type: "website", locale: LOCALE_META[locale].ogLocale },
     twitter: { card: "summary_large_image" },
     verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+    other: { "google-adsense-account": ADSENSE_CLIENT },
   };
 };
 
@@ -100,6 +104,11 @@ const RootLayout = async ({ children, params }: LayoutProps) => {
     <html lang={LOCALE_META[locale].hreflang} className={fontClasses}>
       <head>
         <GoogleTag />
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          crossOrigin="anonymous"
+        />
       </head>
       <body>
         <a className="skip-link" href="#main">
