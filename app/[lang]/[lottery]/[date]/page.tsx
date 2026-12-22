@@ -19,6 +19,7 @@ import {
   hasFirstPrize,
   type Draw,
 } from "@/lib/draws";
+import { drawEventSchema } from "@/lib/drawEvent";
 import { looksComplete } from "@/lib/home";
 import { formatDate, formatWeekday } from "@/lib/i18n/format";
 import { initLocale } from "@/lib/i18n/locale";
@@ -28,7 +29,6 @@ import { getPrizeTiers } from "@/lib/prizes";
 import { buildResultFaq } from "@/lib/resultFaq";
 import { getExpectedDrawCode, getScheduledDraw } from "@/lib/schedule";
 import {
-  absoluteUrl,
   fillTemplate,
   lotteryFromSegment,
   lotteryPath,
@@ -38,7 +38,6 @@ import {
 } from "@/lib/site";
 import { titleCase } from "@/lib/text";
 import {
-  drawStartIso,
   formatDrawTime,
   formatNumericDate,
   getDrawPhase,
@@ -249,28 +248,13 @@ const DrawPage = async ({ params }: DrawPageProps) => {
             data={{
               "@context": "https://schema.org",
               "@graph": [
-                {
-                  "@type": "Event",
+                drawEventSchema({
                   name: t("{name} lottery draw", { name: `${t(lottery.name)} ${upcoming.expectedCode}`.trim() }),
                   description: fillTemplate(site.seo.upcomingDescription, upcomingValues(upcoming)),
-                  startDate: drawStartIso(upcoming.date, upcoming.startMinutes),
-                  eventStatus: "https://schema.org/EventScheduled",
-                  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-                  url: absoluteUrl(lotteryPath(lottery.code, date)),
-                  image: absoluteUrl("/opengraph-image.jpg"),
-                  location: {
-                    "@type": "Place",
-                    name: "Gorky Bhavan",
-                    address: {
-                      "@type": "PostalAddress",
-                      streetAddress: "Near Bakery Junction",
-                      addressLocality: "Thiruvananthapuram",
-                      addressRegion: "Kerala",
-                      addressCountry: "IN",
-                    },
-                  },
-                  organizer: { "@type": "GovernmentOrganization", name: "Directorate of Kerala State Lotteries" },
-                },
+                  lotteryCode: lottery.code,
+                  date: upcoming.date,
+                  startMinutes: upcoming.startMinutes,
+                }),
                 {
                   "@type": "FAQPage",
                   mainEntity: buildUpcomingFaq(upcoming, previous).map(({ q, a }) => ({

@@ -4,11 +4,12 @@
  * answers dated searches such as "kerala lottery result 17.12.2026" and "karunya plus KN-654 result".
  */
 import { describePostponed } from "@/components/StatusBadge";
+import { drawEventSchema } from "./drawEvent";
 import type { HomeData } from "./home";
 import { formatDate, formatWeekday } from "./i18n/format";
 import { t } from "./i18n/t";
-import { SITE_URL, absoluteUrl, lotteryPath, site } from "./site";
-import { drawStartIso, formatNumericDate } from "./time";
+import { SITE_URL, site } from "./site";
+import { formatNumericDate } from "./time";
 
 export interface HomeSeo {
   title: string;
@@ -45,30 +46,17 @@ export const getHomeSeo = async (data: HomeData): Promise<HomeSeo> => {
       values,
     ),
     event: {
-      "@type": "Event",
-      name: t("{name} lottery draw", values),
-      description: t("{lottery} draw of {date}, first prize {jackpot}.", {
-        lottery: todayLottery.name,
-        date: values.date,
-        jackpot: todayLottery.jackpot,
+      ...drawEventSchema({
+        name: t("{name} lottery draw", values),
+        description: t("{lottery} draw of {date}, first prize {jackpot}.", {
+          lottery: todayLottery.name,
+          date: values.date,
+          jackpot: todayLottery.jackpot,
+        }),
+        lotteryCode: todayLottery.code,
+        date: today,
+        startMinutes,
       }),
-      startDate: drawStartIso(today, startMinutes),
-      eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      url: absoluteUrl(lotteryPath(todayLottery.code, today)),
-      image: absoluteUrl("/opengraph-image.jpg"),
-      location: {
-        "@type": "Place",
-        name: "Gorky Bhavan",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "Near Bakery Junction",
-          addressLocality: "Thiruvananthapuram",
-          addressRegion: "Kerala",
-          addressCountry: "IN",
-        },
-      },
-      organizer: { "@type": "GovernmentOrganization", name: "Directorate of Kerala State Lotteries" },
       isPartOf: { "@id": `${SITE_URL}/#website` },
     },
   };
