@@ -41,7 +41,7 @@ const briefMeta = (lottery: Lottery, view: LotteryView): { title: string; descri
   if (!content) return null;
   const values = viewValues(view);
   return {
-    title: t("{lottery} Lottery Result Today {dashed} | {code}", { ...values, lottery: lottery.name }),
+    title: t("{lottery} Jackpot Result {dashed} | {code}", { ...values, lottery: lottery.name }),
     description: t(content.metaDescription, values),
   };
 };
