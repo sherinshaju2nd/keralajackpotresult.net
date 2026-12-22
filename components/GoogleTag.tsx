@@ -16,7 +16,8 @@ const GoogleTag = () =>
   SAFE_ID ? (
     <>
       <script async src={`https://www.googletagmanager.com/gtm.js?id=${SAFE_ID}`} />
-      <script dangerouslySetInnerHTML={{ __html: INIT }} />
+      {/* AdSense adds its own <script> to the top of <head> before hydration, and React compares it with this one. */}
+      <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: INIT }} />
     </>
   ) : null;
 
