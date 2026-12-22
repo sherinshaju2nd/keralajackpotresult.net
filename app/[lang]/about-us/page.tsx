@@ -5,6 +5,7 @@ import { LOGO } from "@/lib/brand";
 import { initLocale } from "@/lib/i18n/locale";
 import { m, t } from "@/lib/i18n/t";
 import { CONTACT_EMAIL, SITE_URL, absoluteUrl, pageMetadata, site } from "@/lib/site";
+import { CACHE_FLOOR, setCacheFloor } from "@/lib/cacheScope";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -13,6 +14,7 @@ interface PageProps {
 const PATH = "/about-us";
 
 export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
+  setCacheFloor(CACHE_FLOOR.content);
   await initLocale(params);
   return pageMetadata({
     title: t("About Us"),
@@ -24,6 +26,7 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
 };
 
 const AboutPage = async ({ params }: PageProps) => {
+  setCacheFloor(CACHE_FLOOR.content);
   await initLocale(params);
   return (
     <InfoPage

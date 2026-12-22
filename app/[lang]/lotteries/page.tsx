@@ -13,6 +13,7 @@ import { getPreDraws, getUpcomingBumpers, type DatedDraw } from "@/lib/schedule"
 import { absoluteUrl, lotteryPath, pageMetadata, site, webPageSchema } from "@/lib/site";
 import { DRAW_START_MINUTES, formatDrawTime, formatNumericDate, getISTDate } from "@/lib/time";
 import type { FaqItem } from "@/sites/config";
+import { CACHE_FLOOR, setCacheFloor } from "@/lib/cacheScope";
 
 const PATH = "/lotteries";
 
@@ -96,6 +97,7 @@ interface PageProps {
 }
 
 export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
+  setCacheFloor(CACHE_FLOOR.listing);
   await initLocale(params);
   return pageMetadata({ ...titles(), path: PATH });
 };
@@ -129,6 +131,7 @@ const dashed = (date: string): string => formatNumericDate(date).replace(/\./g, 
  * holds the full prize table, claim steps and FAQ.
  */
 const LotteriesPage = async ({ params }: PageProps) => {
+  setCacheFloor(CACHE_FLOOR.listing);
   await initLocale(params);
   const today = getISTDate();
   // On a bumper day the weekly lottery is not drawn, so it is not marked.

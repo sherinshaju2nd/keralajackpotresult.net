@@ -12,6 +12,7 @@ import { getLocale, initLocale } from "@/lib/i18n/locale";
 import { t } from "@/lib/i18n/t";
 import { SITE_URL, absoluteUrl, pageMetadata, site } from "@/lib/site";
 import type { BlogPost } from "@/lib/blog";
+import { CACHE_FLOOR, setCacheFloor } from "@/lib/cacheScope";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -25,6 +26,7 @@ const titles = () => ({
 });
 
 export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
+  setCacheFloor(CACHE_FLOOR.content);
   await initLocale(params);
   return pageMetadata({ ...titles(), path: BLOG_PATH });
 };
@@ -40,6 +42,7 @@ const toIndexGuide = (post: BlogPost): IndexGuide => ({
 });
 
 const BlogIndexPage = async ({ params }: PageProps) => {
+  setCacheFloor(CACHE_FLOOR.content);
   await initLocale(params);
   const { title, description } = titles();
 

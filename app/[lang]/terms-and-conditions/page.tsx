@@ -3,6 +3,7 @@ import InfoPage from "@/components/InfoPage";
 import { initLocale } from "@/lib/i18n/locale";
 import { m, t } from "@/lib/i18n/t";
 import { LEGAL_UPDATED, pageMetadata } from "@/lib/site";
+import { CACHE_FLOOR, setCacheFloor } from "@/lib/cacheScope";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -14,6 +15,7 @@ const PATH = "/terms-and-conditions";
 const JURISDICTION_CITY = "Thiruvananthapuram";
 
 export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
+  setCacheFloor(CACHE_FLOOR.content);
   await initLocale(params);
   return pageMetadata({
     title: t("Terms and Conditions"),
@@ -23,6 +25,7 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
 };
 
 const TermsPage = async ({ params }: PageProps) => {
+  setCacheFloor(CACHE_FLOOR.content);
   await initLocale(params);
   return (
     <InfoPage

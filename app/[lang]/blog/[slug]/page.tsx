@@ -12,6 +12,7 @@ import { formatDate } from "@/lib/i18n/format";
 import { getLocale, initLocale } from "@/lib/i18n/locale";
 import { t } from "@/lib/i18n/t";
 import { SITE_URL, absoluteUrl, pageMetadata, site } from "@/lib/site";
+import { CACHE_FLOOR, setCacheFloor } from "@/lib/cacheScope";
 
 interface PostPageProps {
   params: Promise<{ lang: string; slug: string }>;
@@ -24,6 +25,7 @@ export const generateStaticParams = (): { lang: string; slug: string }[] =>
   LOCALES.flatMap((lang) => BLOG_POSTS.map(({ slug }) => ({ lang, slug })));
 
 export const generateMetadata = async ({ params }: PostPageProps): Promise<Metadata> => {
+  setCacheFloor(CACHE_FLOOR.content);
   await initLocale(params);
   const post = getPost((await params).slug);
   if (!post) return {};
@@ -48,6 +50,7 @@ export const generateMetadata = async ({ params }: PostPageProps): Promise<Metad
 };
 
 const PostPage = async ({ params }: PostPageProps) => {
+  setCacheFloor(CACHE_FLOOR.content);
   await initLocale(params);
   const post = getPost((await params).slug);
   if (!post) notFound();

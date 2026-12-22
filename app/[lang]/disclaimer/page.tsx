@@ -3,6 +3,7 @@ import InfoPage from "@/components/InfoPage";
 import { initLocale } from "@/lib/i18n/locale";
 import { m, t } from "@/lib/i18n/t";
 import { LEGAL_UPDATED, pageMetadata } from "@/lib/site";
+import { CACHE_FLOOR, setCacheFloor } from "@/lib/cacheScope";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -11,6 +12,7 @@ interface PageProps {
 const PATH = "/disclaimer";
 
 export const generateMetadata = async ({ params }: PageProps): Promise<Metadata> => {
+  setCacheFloor(CACHE_FLOOR.content);
   await initLocale(params);
   return pageMetadata({
     title: t("Disclaimer"),
@@ -22,6 +24,7 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
 };
 
 const DisclaimerPage = async ({ params }: PageProps) => {
+  setCacheFloor(CACHE_FLOOR.content);
   await initLocale(params);
   return (
     <InfoPage
