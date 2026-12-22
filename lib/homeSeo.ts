@@ -39,10 +39,9 @@ export const getHomeSeo = async (data: HomeData): Promise<HomeSeo> => {
 
   return {
     // Same pattern before and after the draw, so the title in search results stays stable all day.
-    // "LIVE" leads in every language (people search "kerala jackpot result live"); not on no-draw days.
-    title: `LIVE ${t("{phrase} {dashed} | {name}", values)}`,
+    title: t("{phrase} {dashed} | {name}", values),
     description: t(
-      "Kerala jackpot result today {numeric} {weekday}: {name} live winning numbers, KL jackpot 1st prize, prize list and draw time. Independent info site.",
+      "Kerala jackpot result today {numeric} {weekday}: {name} winning numbers, KL jackpot 1st prize, prize list and draw time. Independent info site.",
       values,
     ),
     event: {

@@ -6,7 +6,7 @@ export const post: BlogPost = {
   metaTitle: "How a Kerala Lottery Draw Is Conducted in Public",
   description: "Where and when Kerala State Lottery draws are held, who supervises them, and how the result reaches the public.",
   category: "Background",
-  keywords: ["kerala lottery draw", "kerala lottery draw live", "gorky bhavan lottery draw", "how kerala lottery draw works"],
+  keywords: ["kerala lottery draw", "gorky bhavan lottery draw", "how kerala lottery draw works"],
   published: "2026-12-03",
   updated: "2026-12-03",
   body: `
