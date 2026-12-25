@@ -80,7 +80,7 @@ const DrawerGroup = ({ heading, rows }: { heading: string; rows: DrawerRow[] }) 
   </>
 );
 
-/** Side menu of phones and tablets: brand, three quick actions, then grouped links. */
+/** Side menu of phones and tablets: brand, three quick actions, the main pages, then small links. */
 const Drawer = () => (
   <nav className="drawer" id={DRAWER_ID} aria-label={t("Menu")}>
     <div className="dr-brand">
@@ -115,7 +115,16 @@ const Drawer = () => (
       </Link>
     </div>
     <DrawerGroup heading={t("Menu")} rows={[...NAV_LINKS, { href: "/lotteries", label: site.nav.lotteries, note: "Weekly and bumper draws", icon: "ticket" }]} />
-    <DrawerGroup heading={t("About & legal")} rows={INFO_LINKS} />
+    <p className="dr-head">{t("About & legal")}</p>
+    <ul className="dr-links">
+      {INFO_LINKS.map(({ href, label, icon }) => (
+        <li key={href}>
+          <NavLink href={local(href)}>
+            <Icon name={icon} /> {t(label)}
+          </NavLink>
+        </li>
+      ))}
+    </ul>
     <InstallButton label={t("Install as an app")} />
   </nav>
 );

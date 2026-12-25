@@ -7,4 +7,6 @@
   --badge: #e8b33a;
   --on-badge: #12211b;
   --tint: #eaf4ee;
+  /* Picture behind the top of the side menu. */
+  --menu-art: url("/hero/kerala-houseboat-sunset-phone-480.webp");
 }
