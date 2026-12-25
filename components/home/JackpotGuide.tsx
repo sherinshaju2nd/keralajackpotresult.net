@@ -5,9 +5,9 @@
  * government ran a lottery called "Kerala Jackpot".
  */
 import type { ReactNode } from "react";
+import ArtSection, { type ArtName } from "./ArtSection";
 import Link from "@/components/Link";
 import { describePostponed } from "@/components/StatusBadge";
-import TicketForm from "@/components/TicketForm";
 import { getDrawTitle, hasFirstPrize, type Draw } from "@/lib/draws";
 import type { HomeData } from "@/lib/home";
 import { formatDate, formatWeekday } from "@/lib/i18n/format";
@@ -160,19 +160,42 @@ const BUMPERS: ReadonlyArray<{ name: string; season: string; period: string; lat
 ];
 
 /** Section with a linked h2, the pattern every block of the brief uses. */
-const Section = ({ id, heading, children, className = "prose" }: { id: string; heading: string; children: ReactNode; className?: string }) => (
-  <section className={className} aria-labelledby={id}>
-    <h2 id={id}>{heading}</h2>
-    {children}
-  </section>
-);
+/** Sections with a picture beside the text, in page order; the picture changes side each time. */
+const SECTION_ART: Record<string, ArtName> = {
+  "won-heading": "check",
+  "claim-heading": "claim",
+  "online-heading": "safety",
+  "bumper-heading": "bumper",
+  "history-heading": "history",
+  "draw-works-heading": "draw",
+};
+const ART_ORDER = Object.keys(SECTION_ART);
+
+const Section = ({ id, heading, children, className = "prose" }: { id: string; heading: string; children: ReactNode; className?: string }) => {
+  const art = SECTION_ART[id];
+  const content = (
+    <>
+      <h2 id={id}>{heading}</h2>
+      {children}
+    </>
+  );
+  return art ? (
+    <ArtSection art={art} flip={ART_ORDER.indexOf(id) % 2 === 0} className={className} aria-labelledby={id}>
+      {content}
+    </ArtSection>
+  ) : (
+    <section className={className} aria-labelledby={id}>
+      {content}
+    </section>
+  );
+};
 
 /** The opening paragraphs, right under the hero. */
 export const JackpotIntro = ({ data }: { data: HomeData }) => {
   const { today, todayLottery, todayCode } = data;
   const name = `${t(todayLottery.name)} ${todayCode}`.trim();
   return (
-    <section className="prose" aria-label={t("About this page")}>
+    <ArtSection art="ticket" className="prose" aria-label={t("About this page")}>
       <p>
         {t("Welcome to Kerala Jackpot Result, an independent website that publishes the")}{" "}
         <strong>{t("Kerala jackpot result today")}</strong>{" "}
@@ -203,7 +226,7 @@ export const JackpotIntro = ({ data }: { data: HomeData }) => {
         )}{" "}
         <strong>{t("KL jackpot result")}</strong> {t("quickly.")}
       </p>
-    </section>
+    </ArtSection>
   );
 };
 
@@ -309,8 +332,6 @@ const JackpotGuide = ({ data }: { data: HomeData }) => {
           <li>{t("If your ticket matches any prize, do not hand it to anyone, and read the claim steps further down this page.")}</li>
           <li>{t("If nothing matches, the ticket is not a winner for this draw. Check the next draw's result on this page.")}</li>
         </ul>
-        <h3>{t("Check your own ticket")}</h3>
-        <TicketForm />
       </Section>
 
       <Section id="live-heading" heading={t("Kerala Jackpot Live: {name} Draw Details for {weekday}, {date}", { name, weekday, date: longDate })}>

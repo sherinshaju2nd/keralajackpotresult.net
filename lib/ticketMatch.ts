@@ -40,3 +40,9 @@ export const matchTicketEntry = (input: TicketInput, ticket: string): EntryMatch
   // Lower tiers are published as the last four digits and apply to every series.
   return entry.length >= 3 && input.digits.endsWith(entry) ? { seriesUnchecked: false } : null;
 };
+
+/** Every ticket number in a pasted text, without repeats: "DN 814011, dn814012 4011". */
+export const parseTicketList = (text: string, limit: number): string[] => {
+  const found = text.toUpperCase().match(/\b[A-Z]{1,3}[\s-]*\d{6}\b|\b\d{4,6}\b/g) ?? [];
+  return [...new Set(found.map((number) => compactTicket(number).replace(/^([A-Z]+)/, "$1 ")))].slice(0, limit);
+};

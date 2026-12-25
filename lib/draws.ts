@@ -8,6 +8,7 @@ import { getLotteryByCode } from "./lotteries";
 import {
   BUMPER_START_MINUTES,
   LIVE_WINDOW_START_MINUTES,
+  getCachePhase,
   getISTDate,
   getISTMinutes,
   isLiveWindow,
@@ -92,6 +93,10 @@ export const query = async <T>(
         apikey: SUPABASE_KEY,
         Authorization: `Bearer ${SUPABASE_KEY}`,
         ...(floor > 0 ? { "x-cache-floor": String(floor) } : {}),
+        // Next compares the age of a cached answer with today's cache time, not the one it was stored
+        // with. Without this, an answer from the middle of the draw (20 s) would count as fresh after
+        // the window (hours) and the page would say "in progress" until midnight.
+        ...(revalidate < ARCHIVE_TTL ? { "x-cache-phase": getCachePhase() } : {}),
       },
       next: { revalidate: Math.max(revalidate, floor) },
     });
@@ -251,6 +256,15 @@ export const getPostponedDraw = async (date: string, lotteryCode: string): Promi
   return rows.find(({ lottery_code }) => [code, "ALL"].includes(lottery_code?.toUpperCase())) ?? null;
 };
 
+/** Postponed / cancelled / holiday entries of several dates, in one query. */
+export const getPostponedDraws = async (dates: string[]): Promise<PostponedDraw[]> =>
+  query<PostponedDraw>(
+    "postponed draws by date",
+    { select: "draw_date,lottery_code,status,reason,rescheduled_date", draw_date: `in.(${dates.join(",")})` },
+    Math.min(...dates.map(dateTtl)),
+    "postponed_draws",
+  );
+
 export interface ScheduledBumper {
   code: string;
   name: string;
@@ -292,6 +306,19 @@ export const getDrawsForDate = async (date: string): Promise<Draw[]> =>
       "draws for date",
       { select: FULL_COLUMNS, draw_date: `eq.${date}`, order: "lottery_code.asc" },
       dateTtl(date),
+    )
+  ).map(mapRow);
+
+/** How often a result that was still unfinished when the live window closed is looked up again. */
+const LATE_TTL = 300;
+
+/** Today's draws, for a result that comes in late. Only called while that result is unfinished. */
+export const getLateDraws = async (date: string): Promise<Draw[]> =>
+  (
+    await query<DrawRow>(
+      "late result",
+      { select: FULL_COLUMNS, draw_date: `eq.${date}`, order: "lottery_code.desc" },
+      LATE_TTL,
     )
   ).map(mapRow);
 

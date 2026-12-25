@@ -14,6 +14,7 @@ import WeekStrip from "@/components/WeekStrip";
 import {
   getDraw,
   getDrawStatus,
+  getLateDraws,
   getLatestDrawForLottery,
   getLotteryHistory,
   getPostponedDraw,
@@ -21,7 +22,7 @@ import {
   type Draw,
 } from "@/lib/draws";
 import { drawEventSchema } from "@/lib/drawEvent";
-import { looksComplete } from "@/lib/home";
+import { isResultComplete, isResultLate } from "@/lib/home";
 import { formatDate, formatWeekday } from "@/lib/i18n/format";
 import { initLocale } from "@/lib/i18n/locale";
 import { t, tCount } from "@/lib/i18n/t";
@@ -169,17 +170,19 @@ const DrawPage = async ({ params }: DrawPageProps) => {
 
   const today = getISTDate();
   const isToday = date === today;
-  const [draw, history, status] = await Promise.all([
+  const [cachedDraw, history, status] = await Promise.all([
     getDraw(lottery.code, date),
     getLotteryHistory(lottery.code, 40),
     isToday ? getDrawStatus(date, lottery.code) : null,
   ]);
+  const lateDraws = isToday && isResultLate(status, cachedDraw) ? await getLateDraws(date) : [];
+  const draw = lateDraws.find(({ lottery_code }) => lottery_code === lottery.code) ?? cachedDraw;
   // Only looked up when there is no result: a holiday or postponed day gets a notice, not a 404.
   const postponed = draw ? null : await getPostponedDraw(date, lottery.code);
   const upcoming = draw || postponed ? null : await loadUpcoming(lottery, date);
   if (!draw && !postponed && !upcoming) notFound();
   const previous = upcoming ? await getLatestDrawForLottery(lottery.code) : null;
-  const complete = status === "completed" || (status !== "live" && looksComplete(draw)) || Boolean(postponed);
+  const complete = isResultComplete(status, draw) || Boolean(postponed);
   const badge = postponed ? "postponed" : !isToday || (!draw && !status) ? null : complete ? "completed" : "live";
 
   const index = history.findIndex(({ draw_date }) => draw_date === date);

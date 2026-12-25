@@ -1,0 +1,10 @@
+/* This site's colours for the shared look in app/premium.css. */
+:root {
+  --p: #0f3d2e;
+  --p2: #0a2a20;
+  --p3: #1c6b4f;
+  --hi: #f0c04f;
+  --badge: #e8b33a;
+  --on-badge: #12211b;
+  --tint: #eaf4ee;
+}

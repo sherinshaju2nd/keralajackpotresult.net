@@ -2536,12 +2536,3 @@ a.sched-date {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-
-/* Site-wide: regular Poppins only. No bold and no italic text anywhere. */
-*,
-*::before,
-*::after {
-  font-style: normal !important;
-  font-weight: 400 !important;
-  font-synthesis: none;
-}

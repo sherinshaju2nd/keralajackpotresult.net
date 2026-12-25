@@ -3,25 +3,20 @@
  * Bumper" describes. The facts of the current edition (prize structure, price, number of prizes)
  * are the ones the brief gives for the 2026-27 edition.
  */
-import Breadcrumbs from "@/components/Breadcrumbs";
-import Countdown from "@/components/Countdown";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
-import Link from "@/components/Link";
 import LiveRefresh from "@/components/LiveRefresh";
-import ScreenTabs from "@/components/ScreenTabs";
 import TicketForm from "@/components/TicketForm";
 import { JackpotDisclaimer, OFFICIAL_RESULTS_URL, formatUpdated } from "@/components/home/JackpotGuide";
 import { renderInline } from "@/lib/blog/markdown";
-import { hasFirstPrize, type Draw, type PrizeTierKey } from "@/lib/draws";
 import { t } from "@/lib/i18n/t";
 import type { Lottery } from "@/lib/lotteries";
 import { CONDUCTED_BY, DRAW_VENUE } from "@/lib/lotteryPages";
+import type { LotteryListData } from "@/lib/lotteryList";
 import { viewValues, type LotteryView } from "@/lib/lotteryView";
-import { formatAmount } from "@/lib/prizes";
 import { lotteryPath, webPageSchema } from "@/lib/site";
 import { formatDrawTime } from "@/lib/time";
-import { screenTab } from "@/lib/screenTabs";
+import LotteryList from "./LotteryList";
 
 const FIRST_PRIZE_FIGURE = "25,00,00,000";
 
@@ -50,22 +45,6 @@ const seasonOf = (date: string): string => {
   return `${start}-${String((start + 1) % 100).padStart(2, "0")}`;
 };
 
-const ticketsOf = (draw: Draw | null, keys: PrizeTierKey[]): string[] =>
-  draw ? keys.flatMap((key) => (draw.prizes?.[key] ?? []).filter((ticket) => Boolean(ticket?.trim()))) : [];
-
-const Numbers = ({ tickets, awaited }: { tickets: string[]; awaited: string }) =>
-  tickets.length === 0 ? (
-    <span className="lp-awaited">{awaited}</span>
-  ) : tickets.length === 1 ? (
-    <span className="lp-ticket">{tickets[0]}</span>
-  ) : (
-    <ul className="lp-nums">
-      {tickets.map((ticket, index) => (
-        <li key={`${ticket}-${index}`}>{ticket}</li>
-      ))}
-    </ul>
-  );
-
 /** Title and description of the page, from the brief. */
 export const christmasBumperMeta = (view: LotteryView): { title: string; description: string } => {
   const values = viewValues(view);
@@ -78,24 +57,14 @@ export const christmasBumperMeta = (view: LotteryView): { title: string; descrip
   };
 };
 
-/** Tabs of this screen on phones. The first one holds every section the others do not name. */
-const TABS = [
-  screenTab("result", t("Result")),
-  screenTab("earlier", t("Earlier"), ["xn-earlier-heading"]),
-  screenTab("check", t("Check"), ["xn-check-heading", "xn-claim-heading"]),
-  screenTab("about", t("About"), ["xn-details-heading", "xn-structure-heading", "xn-official-heading", "xn-about-heading", "faq-heading", "disclaimer-heading"], [".lp-languages"]),
-];
-
-const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view: LotteryView; today: string }) => {
+const ChristmasBumperPage = ({ lottery, view, list, today }: { lottery: Lottery; view: LotteryView; list: LotteryListData; today: string }) => {
   const path = lotteryPath(lottery.code);
   const values = { ...viewValues(view), season: seasonOf(view.date), updated: formatUpdated(new Date()) };
   const fill = (text: string): string => t(text, values);
   const rich = (text: string) => renderInline(fill(text));
   const time = formatDrawTime(view.startMinutes);
-  const awaited = t("Announced after the {time} draw", { time });
   const { title, description } = christmasBumperMeta(view);
   const draw = view.draw;
-  const amount = (key: string, fallback: string): string => formatAmount(draw?.prizes?.amounts?.[key]) || fallback;
   const status = view.postponed
     ? t("The draw has been postponed. The new date will be added here when the department announces it.")
     : !draw
@@ -107,21 +76,6 @@ const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view:
       : view.complete
         ? t("Result published.")
         : t("Live: the numbers are being added as they are announced.");
-
-  const rows: { key: string; prize: string; tickets: string[]; amount: string }[] = [
-    { key: "1st", prize: "1st prize", tickets: draw && hasFirstPrize(draw) ? [draw.first.ticket ?? ""] : [], amount: amount("1st", `₹${FIRST_PRIZE_FIGURE}`) },
-    { key: "consolation", prize: "Consolation prize", tickets: ticketsOf(draw, ["consolation"]), amount: amount("consolation", t("As per the official list")) },
-    { key: "2nd", prize: "2nd prize", tickets: ticketsOf(draw, ["2nd"]), amount: amount("2nd", "₹1,00,00,000") },
-    { key: "3rd", prize: "3rd prize", tickets: ticketsOf(draw, ["3rd"]), amount: amount("3rd", "₹10,00,000") },
-    { key: "4th", prize: "4th prize", tickets: ticketsOf(draw, ["4th"]), amount: amount("4th", "₹5,00,000") },
-    { key: "5th", prize: "5th prize", tickets: ticketsOf(draw, ["5th"]), amount: amount("5th", "₹1,00,000") },
-    {
-      key: "lower",
-      prize: "6th prize and below",
-      tickets: ticketsOf(draw, ["6th", "7th", "8th", "9th"]),
-      amount: t("As per the official list"),
-    },
-  ];
 
   const faq = [
     {
@@ -160,17 +114,17 @@ const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view:
   ].map(({ q, a }) => ({ q: fill(q), a: fill(a) }));
 
   return (
-    <ScreenTabs label={t("Parts of this page")} tabs={TABS}>
-    <div className="wrap stack lottery-page">
-      <Breadcrumbs
-        items={[
+    <div className="wrap stack lottery-page lottery-list-page">
+      <LotteryList
+        lottery={lottery}
+        data={list}
+        title={t("Christmas New Year Bumper Result Today")}
+        crumbs={[
           { label: t("Bumper"), path: "/bumper" },
           { label: t(lottery.name), path },
         ]}
-      />
-
-      <header className="prose lp-head">
-        <h1>{fill("Christmas New Year Bumper {season}: {code} Result, {dateLong}")}</h1>
+        intro={
+          <>
         <p>
           {rich(
             "The Christmas New Year Bumper {code} is drawn once a year by the Kerala State Lotteries Department, and this page lists its winning numbers as published in the official result. It is part of [Kerala Jackpot Result](/), an independent website that publishes Kerala State Lottery results for people who have already bought a ticket.",
@@ -180,44 +134,15 @@ const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view:
         <p>
           <strong>{t("Status:")}</strong> {status}
         </p>
-      </header>
+          </>
+        }
+      />
 
-      <section aria-labelledby="xn-table-caption" className="lp-result">
-        {view.awaiting && !view.postponed ? (
-          <div className="status">
-            <div className="status-body">
-              <p className="status-text">{t("Time left until the draw")}</p>
-            </div>
-            <Countdown date={view.date} startMinutes={view.startMinutes} />
-          </div>
-        ) : null}
-        <div className="sheet-scroll">
-          <table className="lp-table">
-            <caption id="xn-table-caption">{fill("Christmas New Year Bumper {code} winning numbers, {dots}")}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{t("Prize")}</th>
-                <th scope="col">{t("Winning number")}</th>
-                <th scope="col">{t("Prize amount")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(({ key, prize, tickets, amount: rowAmount }) => (
-                <tr key={key} className={key === "1st" ? "lp-first" : undefined}>
-                  <th scope="row">{t(prize)}</th>
-                  <td>
-                    <Numbers tickets={tickets} awaited={awaited} />
-                  </td>
-                  <td className="sheet-amount">{rowAmount}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className="prose">
+      <section className="prose" aria-labelledby="xn-read-heading">
+        <h2 id="xn-read-heading">{t("How to Read the Christmas New Year Bumper Result")}</h2>
           <p>
             {t(
-              "The first prize, called the Christmas New Year bumper jackpot on this website, is ₹{figure} ({short}), before tax and agent commission. The numbers in the table are published only after the department releases the official list, so the table stays empty until the draw is over.",
+              "The first prize, called the Christmas New Year bumper jackpot on this website, is ₹{figure} ({short}), before tax and agent commission. The numbers on its result page are published only after the department releases the official list, so that page stays empty until the draw is over.",
               { figure: FIRST_PRIZE_FIGURE, short: "25 Crore" },
             )}
           </p>
@@ -231,14 +156,6 @@ const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view:
               "A ticket wins the first prize when the letters and all six digits match. Lower prizes are matched on the last four digits or on a full number, as the official list shows, so read every row before you decide that your ticket has not won.",
             )}
           </p>
-        </div>
-        {draw ? (
-          <p>
-            <Link className="btn btn-quiet" href={lotteryPath(lottery.code, view.date)}>
-              {t("Open the full {code} result page", { code: view.code })}
-            </Link>
-          </p>
-        ) : null}
       </section>
 
       <section className="prose" aria-labelledby="xn-earlier-heading">
@@ -327,7 +244,7 @@ const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view:
         <h2 id="xn-official-heading">{fill("Official Christmas New Year Bumper {code} Result ({dots})")}</h2>
         <p>
           {t(
-            "The official result of this draw, as published by the Kerala State Lotteries Department, is added below. If it differs from the table above, the official result is the one that counts.",
+            "The official result of this draw, as published by the Kerala State Lotteries Department, is added below. If it differs from our result page, the official result is the one that counts.",
           )}
         </p>
         <ul>
@@ -363,7 +280,7 @@ const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view:
               "Read the two series letters and six digits printed on your ticket. The draw is named by its number, such as {code}, and your ticket must belong to that draw.",
             )}
           </li>
-          <li>{t("Compare the letters and the full number with the 1st prize line in the result table at the top of this page.")}</li>
+          <li>{t("Compare the letters and the full number with the 1st prize line on the result page of your draw.")}</li>
           <li>{t("Check the full number against the 2nd, 3rd, 4th and 5th prize lines, which list complete ticket numbers.")}</li>
           <li>
             {t(
@@ -426,7 +343,6 @@ const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view:
       />
       {view.isToday ? <LiveRefresh renderedDate={today} complete={view.complete} /> : null}
     </div>
-    </ScreenTabs>
   );
 };
 

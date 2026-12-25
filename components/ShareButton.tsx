@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icon from "./Icon";
 
 export interface ShareLabels {
   share: string;
@@ -46,7 +47,7 @@ const ShareButton = ({ labels }: { labels: ShareLabels }) => {
   return (
     <div className="share">
       <button type="button" className="btn btn-quiet share-btn" onClick={onShare}>
-        {labels.share}
+        <Icon name="share" /> {labels.share}
       </button>
       <p className="share-note" role="status" data-state={state}>
         {state === "copied" ? labels.copied : state === "failed" ? labels.failed : ""}

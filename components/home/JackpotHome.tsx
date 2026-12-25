@@ -1,105 +1,48 @@
-import { FirstPrize, PrizeTiers } from "@/components/DrawResult";
+import { PrizeTiers } from "@/components/DrawResult";
 import NextBumper from "@/components/NextBumper";
-import ResultList from "@/components/ResultList";
-import ScreenTabs from "@/components/ScreenTabs";
-import type { HomeData } from "@/lib/home";
-import { formatWeekday } from "@/lib/i18n/format";
+import { latestDraws, type HomeData } from "@/lib/home";
 import { t } from "@/lib/i18n/t";
-import { addDays, formatNumericDate } from "@/lib/time";
-import { DrawLine, FullResultLink, HomeFaq, NoResults, TodayDrawCard, TodayStatus } from "./blocks";
+import { FullResultLink, HomeFaq, NoResults } from "./blocks";
 import JackpotGuide, { JackpotDisclaimer, JackpotIntro } from "./JackpotGuide";
-import { screenTab } from "@/lib/screenTabs";
+import HomeBanner from "./HomeBanner";
+import RecentDraws from "./RecentDraws";
+import TodayPanel from "./TodayPanel";
 
 /**
- * "Kerala Jackpot Result Today 19-12-2026 (Saturday): Karunya KR-780 Lottery Jackpot Result".
- * The date and the draw code are kept on one line each so they never break at their hyphen.
- */
-const HomeHeading = ({ data: { today, todayLottery, todayCode } }: { data: HomeData }) => (
-  <h1>
-    {t("Kerala Jackpot Result Today")} <span className="nowrap">{formatNumericDate(today).replace(/\./g, "-")}</span> (
-    {formatWeekday(today)}): {t(todayLottery.name)} <span className="nowrap">{todayCode}</span>{" "}
-    {t("Lottery Jackpot Result")}
-  </h1>
-);
-
-/** Tabs of this screen on phones. The first one holds every section the others do not name. */
-const TABS = [
-  screenTab("result", t("Result")),
-  screenTab("draw", t("Details"), ["today-result-heading", "official-heading", "live-heading", "structure-heading", "tv-heading"], ["[aria-label=\"About this page\"]"]),
-  screenTab("recent", t("Recent"), ["recent-heading", "archive-heading"]),
-  screenTab("guide", t("Guide"), ["won-heading", "how-check-heading", "claim-heading", "online-heading", "weekly-heading", "bumper-heading", "history-heading", "draw-works-heading", "about-us-heading", "faq-heading", "disclaimer-heading"]),
-];
-
-/**
- * Jackpot site. The banner is always about today:
- * - before today's first prize is out: today's draw with a large timer (or the live / awaited /
- *   postponed notice), then yesterday's result as a ticket stub, clearly labelled;
- * - once it is out: today's first prize ticket and the live / complete status.
- * The other prizes of the ticket in the banner follow straight after it, then the guide.
+ * Jackpot site: only today's draw. Before its first prize is out, today's draw with a timer (or the live /
+ * awaited / postponed notice); after it, today's result. Earlier draws are cards without numbers.
+ * Phones show only the draw cards (the "wide-only" parts are hidden); a card opens its result page.
  */
 const JackpotHome = ({ data }: { data: HomeData }) => {
-  const { today, todayDraw } = data;
-  // Before the start time the last result is "featured"; from the start time it is "previous".
-  const last = todayDraw ? null : (data.featured ?? data.previous);
-  const shown = todayDraw ?? last;
-  const lastLabel = last?.draw_date === addDays(today, -1) ? "Yesterday's result" : "Last result";
+  const { todayDraw } = data;
   return (
-    <ScreenTabs label={t("Parts of this page")} tabs={TABS}>
     <>
-      <section className="hero">
-        <div className="wrap">
-          <HomeHeading data={data} />
-          {todayDraw ? (
-            <>
-              <DrawLine draw={todayDraw} />
-              <FirstPrize draw={todayDraw} />
-              <TodayStatus data={data} />
-            </>
-          ) : (
-            <>
-              <TodayDrawCard data={data} />
-              {last ? (
-                <div className="last-result">
-                  <p className="last-label">
-                    <span>{t(lastLabel)}</span>
-                  </p>
-                  <DrawLine draw={last} />
-                  <FirstPrize draw={last} />
-                </div>
-              ) : data.awaiting ? null : (
-                <NoResults data={data} />
-              )}
-            </>
-          )}
-          <NextBumper bumper={data.nextBumper} />
-        </div>
-      </section>
+      <HomeBanner data={data}>
+        <h1>{t("Kerala Jackpot Result Today")}</h1>
+      </HomeBanner>
+      <div className="screens">
       <div className="wrap stack">
-        {/* The lower prizes of the ticket in the banner come straight after it. */}
-        {shown ? (
-          <section aria-labelledby="tiers-heading">
-            <h2 id="tiers-heading">
-              {todayDraw
-                ? t("Other prizes in today's draw")
-                : t(last?.draw_date === addDays(today, -1) ? "Other prizes in yesterday's draw" : "Other prizes in the last draw")}
-            </h2>
-            <PrizeTiers draw={shown} />
+        <TodayPanel data={data} />
+        {data.recent.length === 0 ? <NoResults data={data} /> : null}
+        <NextBumper bumper={data.nextBumper} />
+        {/* The lower prizes of today's ticket come straight after it. */}
+        {todayDraw ? (
+          <section className="wide-only" aria-labelledby="tiers-heading">
+            <h2 id="tiers-heading">{t("Other prizes in today's draw")}</h2>
+            <PrizeTiers draw={todayDraw} tools={false} />
             <p>
-              <FullResultLink draw={shown} />
+              <FullResultLink draw={todayDraw} />
             </p>
           </section>
         ) : null}
+        <RecentDraws draws={latestDraws(data).slice(0, 8)} heading={t("Recent draws")} />
         <JackpotIntro data={data} />
         <JackpotGuide data={data} />
-        <section aria-labelledby="recent-heading">
-          <h2 id="recent-heading">{t("Recent jackpot numbers")}</h2>
-          <ResultList draws={data.recent.slice(0, 10)} />
-        </section>
         <HomeFaq data={data} />
         <JackpotDisclaimer />
       </div>
+      </div>
     </>
-    </ScreenTabs>
   );
 };
 

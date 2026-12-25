@@ -1,6 +1,6 @@
 /** Which lottery is drawn on a given date, and which draws are coming up. */
 import { getLotteryHistory, getScheduledBumpers, liveTtl, query, type ScheduledBumper } from "./draws";
-import { getLotteryByCode, getWeeklyLotteryForDate, type Lottery } from "./lotteries";
+import { WEEKDAYS, getLotteryByCode, getWeeklyLotteryForDate, type Lottery } from "./lotteries";
 import { DRAW_START_MINUTES, addDays } from "./time";
 
 export interface DayDraw {
@@ -69,6 +69,12 @@ export const getUpcomingDraws = async (today: string): Promise<DatedDraw[]> => {
   const key = ({ lottery, date }: DatedDraw): string => `${lottery.code}|${date}`;
   const seen = new Set(days.map(key));
   return [...days, ...bumpers.filter((bumper) => !seen.has(key(bumper)))];
+};
+
+/** The next date on which a weekly lottery is drawn. Today counts until its result is in. */
+export const nextWeeklyDate = (today: string, day: string, drawnAlready: boolean): string | null => {
+  const dates = Array.from({ length: 8 }, (_, offset) => addDays(today, offset));
+  return dates.find((date, offset) => WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()] === day && !(offset === 0 && drawnAlready)) ?? null;
 };
 
 /** "KN-553" → "KN-554". Returns "" when the code has no trailing number. */

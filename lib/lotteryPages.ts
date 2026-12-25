@@ -12,19 +12,13 @@ import type { FaqItem } from "@/sites/config";
 export interface WeeklyPageContent {
   /** Meta description template. */
   metaDescription: string;
-  /** End of the <h1> after "{code} ": "Jackpot Result" or "Result". */
-  h1Tail: string;
   intro: string;
   /** "Last updated | Draw | Source" line (true) or just "Last updated" (false). */
   fullMetaLine: boolean;
-  caption: string;
-  /** Column order of the result table: amount before the numbers, or the numbers first. */
-  numbersFirst: boolean;
-  afterTable: string[];
+  /** How the prize lines of a result page are read. */
+  readingResult: string[];
   prevHeading: string;
   prevIntro: string;
-  /** Show the first prize ticket of each earlier draw. */
-  prevFirstPrize: boolean;
   detailsHeading: string;
   detailsIntro: string;
   priceLabel: string;
@@ -63,20 +57,16 @@ const SMALL_PRIZES =
 
 /** The parts every weekly page shares, with the lottery's name in place. */
 const standard = (name: string, day: string): Omit<WeeklyPageContent, "metaDescription" | "intro" | "checkHeading" | "checkOutro" | "about" | "faq" | "languages" | "detailsHeading" | "prevHeading" | "structure" | "priceLabel"> => ({
-  h1Tail: "Jackpot Result",
   fullMetaLine: true,
-  caption: `${name} Lottery Result Today: ${name} {codeDot} | {dots} | {weekday} | 3:00 PM`,
-  numbersFirst: false,
-  afterTable: [
-    `The 1st prize line in this table is the ${name} jackpot result for {code}. A ${name} ticket carries two series letters and six digits, so compare both the letters and the full number with the 1st, 2nd and 3rd prize lines. The consolation prize goes to the same six-digit number as the first prize in the other series, and the 4th to {last} prizes are decided by the last four digits of the ticket number.`,
-    "The table is filled in after the official result is published, so reload the page once the draw is over. Always confirm your numbers against the official result of the Kerala State Lotteries Department or the Kerala Government Gazette before you take any step with a ticket. This page is for information only.",
+  readingResult: [
+    `On the {code} result page, the 1st prize line is the ${name} jackpot result. A ${name} ticket carries two series letters and six digits, so compare both the letters and the full number with the 1st, 2nd and 3rd prize lines. The consolation prize goes to the same six-digit number as the first prize in the other series, and the 4th to {last} prizes are decided by the last four digits of the ticket number.`,
+    "A result page is filled in after the official result is published, so reload it once the draw is over. Always confirm your numbers against the official result of the Kerala State Lotteries Department or the Kerala Government Gazette before you take any step with a ticket. This website is for information only.",
   ],
   prevIntro: "Use this list to open an earlier draw by date. Each row shows the draw date, the lottery name and the series code of that draw.",
-  prevFirstPrize: false,
   detailsIntro: `Here are the main facts of today’s ${name} draw in one list.`,
   officialHeading: `Official ${name} {code} Result ({dots})`,
   officialIntro:
-    "The official result of this draw, as published by the Kerala State Lotteries Department, is added below. If it differs from the table above, the official result is the one that counts.",
+    "The official result of this draw, as published by the Kerala State Lotteries Department, is added below. If it differs from our result page, the official result is the one that counts.",
   pdfLine: false,
   smallPrizes: SMALL_PRIZES,
 });
@@ -84,7 +74,7 @@ const standard = (name: string, day: string): Omit<WeeklyPageContent, "metaDescr
 /** FAQ answers that read the same on every weekly page. */
 const faqToday = (name: string): FaqItem => ({
   q: `What is the ${name} lottery result today?`,
-  a: `Today’s draw is the ${name} {code} lottery, held on {weekday}, {dateLong}. The winning numbers are in the table at the top of this page after the official result is published.`,
+  a: `Today’s draw is the ${name} {code} lottery, held on {weekday}, {dateLong}. Open that draw from the top of this page to see its winning numbers after the official result is published.`,
 });
 const faqWhen = (name: string, day: string): FaqItem => ({
   q: `On which day and at what time is the ${name} lottery drawn?`,
@@ -116,27 +106,27 @@ const faqPrice = (name: string, question = `What is the ticket price of the ${na
 });
 const faqEarlier = (question: string): FaqItem => ({
   q: question,
-  a: "The table of previous draws on this page lists the date and series code of each earlier draw.",
+  a: "The table of draws on this page lists the date and series code of each earlier draw.",
 });
 
 const liveOutro = (name: string) =>
-  `On draw day the ${name} lottery result live on this page follows the official publication, so the table stays empty until the department releases the list. The result of an earlier week can be opened from the list of previous draws. For the results of the other weekly lotteries, go to the home page of ${HOME}.`;
+  `On draw day the ${name} lottery result live on this page follows the official publication, so the result page of the draw stays empty until the department releases the list. The result of an earlier week can be opened from the list of previous draws. For the results of the other weekly lotteries, go to the home page of ${HOME}.`;
 
 export const WEEKLY_PAGES: Record<string, WeeklyPageContent> = {
   KR: {
     ...standard("Karunya", "Saturday"),
     metaDescription:
       "Karunya lottery result today {dots} {weekday}: {code} winning numbers, jackpot result, prize list, result PDF and claim steps. Independent site.",
-    intro: `This page gives the Karunya lottery result today for the {code} draw, held on {weekday}, {dateLong} ({dots}) at 3:00 PM. The first prize number, the Karunya jackpot, is listed with the consolation prize and every lower prize as soon as the Kerala State Lotteries Department publishes the official result. The results of the other weekly lotteries are on the home page of ${HOME}.`,
+    intro: `This page gives the Karunya lottery result today for the {code} draw, held on {weekday}, {dateLong} ({dots}) at 3:00 PM. The first prize number, the Karunya jackpot, appears at the top, and the result page of the draw lists it with the consolation prize and every lower prize, as soon as the Kerala State Lotteries Department publishes the official result. The results of the other weekly lotteries are on the home page of ${HOME}.`,
     prevHeading: "Karunya Lottery Result Yesterday and All Karunya Lottery Results",
     prevIntro:
-      "Karunya is drawn once a week, on Saturday. The latest earlier result is {prevCode} of {prevDate}, and on a Sunday that is the Karunya lottery result of yesterday. Use the list below to open any earlier draw by date. Each row shows the draw date, the lottery name and the series code of that draw.",
+      "Karunya is drawn once a week, on Saturday, so on a Sunday the first row below is the Karunya lottery result of yesterday. Use the list to open any draw by date. Each row shows the draw date, the lottery name and the series code of that draw.",
     detailsHeading: "Karunya Lottery Today: Ticket Price, Draw Time and Venue for {code}",
     priceLabel: "Printed ticket price",
     structure: STANDARD_STRUCTURE("₹25,00,000", "₹10,00,000"),
     officialHeading: "Official Karunya {code} Result PDF ({dots})",
     officialIntro:
-      "The official result of this draw, as published by the Kerala State Lotteries Department, is added below, so this is where the Karunya lottery result today PDF can be opened. If it differs from the table above, the official result is the one that counts.",
+      "The official result of this draw, as published by the Kerala State Lotteries Department, is added below, so this is where the Karunya lottery result today PDF can be opened. If it differs from our result page, the official result is the one that counts.",
     pdfLine: true,
     checkHeading: "How to Check Your Karunya Lottery Ticket Result",
     checkOutro: liveOutro("Karunya"),
@@ -148,7 +138,7 @@ export const WEEKLY_PAGES: Record<string, WeeklyPageContent> = {
       faqLive("Karunya"),
       {
         q: "Where can I see the Karunya lottery result of yesterday?",
-        a: "Karunya is drawn once a week, so the previous result is the one in the first row of the list of earlier draws on this page. On a Sunday that is yesterday’s result.",
+        a: "Karunya is drawn once a week, so the previous result is in the table of draws on this page, just below the newest one. On a Sunday, the newest one is yesterday’s result.",
       },
       {
         q: "Where can I get the Karunya lottery result PDF?",
@@ -167,7 +157,7 @@ export const WEEKLY_PAGES: Record<string, WeeklyPageContent> = {
     ...standard("Bhagyathara", "Monday"),
     metaDescription:
       "Bhagyathara lottery result today {dots} {weekday}: {code} winning numbers, Bhagyathara jackpot result, prize list and claim steps. Independent site.",
-    intro: `This page gives the Bhagyathara lottery result today for the {code} draw, held on {weekday}, {dateLong} ({dots}). The first prize number, the jackpot, is listed with the consolation prize and every lower prize as soon as the Kerala State Lotteries Department publishes the official result. You can follow each weekly draw here, and the results of the other weekly lotteries are on the home page of ${HOME}.`,
+    intro: `This page gives the Bhagyathara lottery result today for the {code} draw, held on {weekday}, {dateLong} ({dots}). The first prize number, the jackpot, appears at the top, and the result page of the draw lists it with the consolation prize and every lower prize, as soon as the Kerala State Lotteries Department publishes the official result. You can follow each weekly draw here, and the results of the other weekly lotteries are on the home page of ${HOME}.`,
     prevHeading: "Bhagyathara Lottery Result: Previous Draws and Series Codes",
     detailsHeading: "Bhagyathara Lottery Details for {code}: Draw Date, Time, Venue and Ticket Price",
     detailsIntro: "Here are the main facts of today’s Bhagyathara lottery draw in one list.",
@@ -193,7 +183,7 @@ export const WEEKLY_PAGES: Record<string, WeeklyPageContent> = {
     ...standard("Sthree Sakthi", "Tuesday"),
     metaDescription:
       "Sthree Sakthi lottery result today {dots} {weekday}: {code} winning numbers, jackpot result, prize list and claim steps. Independent site.",
-    intro: `This page gives the Sthree Sakthi lottery result today for the {code} draw, held on {weekday}, {dateLong} ({dots}) at 3:00 PM. The first prize number, the jackpot, is listed with the consolation prize and every lower prize as soon as the Kerala State Lotteries Department publishes the official result. The results of the other weekly lotteries are on the home page of ${HOME}.`,
+    intro: `This page gives the Sthree Sakthi lottery result today for the {code} draw, held on {weekday}, {dateLong} ({dots}) at 3:00 PM. The first prize number, the jackpot, appears at the top, and the result page of the draw lists it with the consolation prize and every lower prize, as soon as the Kerala State Lotteries Department publishes the official result. The results of the other weekly lotteries are on the home page of ${HOME}.`,
     prevHeading: "Lottery Result Sthree Sakthi: Previous Draws and Series Codes",
     detailsHeading: "Sthree Sakthi Lottery Today: Draw Date, Time, Venue and Ticket Price for {code}",
     priceLabel: "Ticket price",
@@ -219,7 +209,7 @@ export const WEEKLY_PAGES: Record<string, WeeklyPageContent> = {
     ...standard("Dhanalekshmi", "Wednesday"),
     metaDescription:
       "Dhanalekshmi lottery result today {dots} {weekday}: {code} winning numbers, jackpot result, prize list and claim steps. Independent site.",
-    intro: `This page gives the Dhanalekshmi lottery result today for the {code} draw, held on {weekday}, {dateLong} ({dots}) at 3:00 PM. The first prize number, the jackpot, is listed with the consolation prize and every lower prize as soon as the Kerala State Lotteries Department publishes the official result. The results of the other weekly lotteries are on the home page of ${HOME}.`,
+    intro: `This page gives the Dhanalekshmi lottery result today for the {code} draw, held on {weekday}, {dateLong} ({dots}) at 3:00 PM. The first prize number, the jackpot, appears at the top, and the result page of the draw lists it with the consolation prize and every lower prize, as soon as the Kerala State Lotteries Department publishes the official result. The results of the other weekly lotteries are on the home page of ${HOME}.`,
     prevHeading: "Dhanalekshmi Lottery Result: Previous Draws and Series Codes",
     detailsHeading: "Dhanalekshmi Lottery Details for {code}: Draw Date, Time, Venue and Ticket Price",
     priceLabel: "Ticket price",
@@ -244,7 +234,7 @@ export const WEEKLY_PAGES: Record<string, WeeklyPageContent> = {
     ...standard("Karunya Plus", "Thursday"),
     metaDescription:
       "Karunya Plus lottery result today {dots} {weekday}: {code} winning numbers, jackpot result, prize list, ticket price and claim steps. Independent site.",
-    intro: `This page gives the Karunya Plus lottery result today for the {code} draw, held on {weekday}, {dateLong} ({dots}) at 3:00 PM. The first prize number, the Karunya Plus jackpot, is listed with the consolation prize and every lower prize as soon as the Kerala State Lotteries Department publishes the official result. The results of the other weekly lotteries are on the home page of ${HOME}.`,
+    intro: `This page gives the Karunya Plus lottery result today for the {code} draw, held on {weekday}, {dateLong} ({dots}) at 3:00 PM. The first prize number, the Karunya Plus jackpot, appears at the top, and the result page of the draw lists it with the consolation prize and every lower prize, as soon as the Kerala State Lotteries Department publishes the official result. The results of the other weekly lotteries are on the home page of ${HOME}.`,
     prevHeading: "Karunya Plus Lottery Result: Previous Draws and Series Codes",
     detailsHeading: "Karunya Plus Lottery Ticket Price, Draw Time and Venue for {code}",
     priceLabel: "Printed ticket price",
@@ -271,7 +261,7 @@ export const WEEKLY_PAGES: Record<string, WeeklyPageContent> = {
     ...standard("Suvarna Keralam", "Friday"),
     metaDescription:
       "Suvarna Keralam lottery result today {dots} {weekday}: {code} winning numbers, jackpot result, prize list and claim steps. Independent site.",
-    intro: `This page gives the Suvarna Keralam lottery result today for the {code} draw, held on {weekday}, {dateLong} ({dots}) at 3:00 PM. The first prize number, the Suvarna Keralam jackpot, is listed with the consolation prize and every lower prize as soon as the Kerala State Lotteries Department publishes the official result. The results of the other weekly lotteries are on the home page of ${HOME}.`,
+    intro: `This page gives the Suvarna Keralam lottery result today for the {code} draw, held on {weekday}, {dateLong} ({dots}) at 3:00 PM. The first prize number, the Suvarna Keralam jackpot, appears at the top, and the result page of the draw lists it with the consolation prize and every lower prize, as soon as the Kerala State Lotteries Department publishes the official result. The results of the other weekly lotteries are on the home page of ${HOME}.`,
     prevHeading: "Suvarna Keralam Lottery Results: Previous Draws and Series Codes",
     detailsHeading: "Suvarna Keralam Lottery Details for {code}: Draw Date, Time, Venue and Ticket Price",
     priceLabel: "Printed ticket price",
@@ -296,26 +286,22 @@ export const WEEKLY_PAGES: Record<string, WeeklyPageContent> = {
     ...standard("Samrudhi", "Sunday"),
     metaDescription:
       "Samrudhi lottery result today {dots} {weekday}: {code} winning numbers, jackpot result, prize list and claim steps. Independent site.",
-    h1Tail: "Result",
-    intro: `This page lists the winning numbers of the Samrudhi lottery draw {code}, held on {weekday}, {dateLong}, copied from the official result published by the Kerala State Lotteries Department. It is part of ${HOME}, an independent website that publishes Kerala State Lottery results for people who have already bought a ticket.`,
+    intro: `This page follows the Samrudhi lottery draw {code}, held on {weekday}, {dateLong}, with winning numbers copied from the official result published by the Kerala State Lotteries Department. It is part of ${HOME}, an independent website that publishes Kerala State Lottery results for people who have already bought a ticket.`,
     fullMetaLine: false,
-    caption: "Samrudhi {code} winning numbers, {dots}",
-    numbersFirst: true,
-    afterTable: [
-      "The 1st prize, called the Samrudhi lottery jackpot on this website, is ₹1,00,00,000 (1 Crore), before tax and agent commission. The numbers in the table are published only after the department releases the official list.",
+    readingResult: [
+      "The 1st prize, called the Samrudhi lottery jackpot on this website, is ₹1,00,00,000 (1 Crore), before tax and agent commission. The numbers on a result page are published only after the department releases the official list.",
       "Samrudhi is a weekly lottery of the Government of Kerala. The first prize is common to all series, so the winner is the one ticket that matches the letters and the six digits. The consolation prize goes to the tickets that carry the same six digits as the first prize in the other series.",
       "A ticket wins a lower prize when the last four digits of its number match a number in the 4th to 9th prize lists. The same ticket can be listed in more than one prize, so read every row before you decide that your ticket has not won.",
     ],
     prevHeading: "Samrudhi Lottery Result Yesterday and Earlier Samrudhi Lottery Results",
     prevIntro:
-      "Samrudhi is drawn once a week, on Sunday, so the Samrudhi lottery result of yesterday exists only on a Monday, when it is the draw of the previous day. On any other day, the first row below is the latest Samrudhi result, {prevCode} of {prevDate}. The next rows show the seven draws before it.",
-    prevFirstPrize: true,
+      "Samrudhi is drawn once a week, on Sunday, so the Samrudhi lottery result of yesterday exists only on a Monday, when it is the draw of the previous day. On any other day, the first row below is the latest Samrudhi result, and the rows after it go back week by week.",
     detailsHeading: "Samrudhi Lottery Draw Details: Date, Time, Venue and Ticket Price for {code}",
     priceLabel: "Printed ticket price",
     structure: STANDARD_STRUCTURE("₹25,00,000", "₹5,00,000"),
     pdfLine: true,
     checkHeading: "How to Check Samrudhi Lottery Results Against Your Ticket",
-    checkOutro: `On draw day, this page is updated only after the official result is published, so the table stays empty until the department releases the list. The result of an earlier week can be opened from the list of previous draws. For the results of the other weekly lotteries, go to the home page of ${HOME}.`,
+    checkOutro: `On draw day, this page is updated only after the official result is published, so the result page of the draw stays empty until the department releases the list. The result of an earlier week can be opened from the list of previous draws. For the results of the other weekly lotteries, go to the home page of ${HOME}.`,
     smallPrizes: "prizes below ₹1 lakh can usually be claimed at district lottery offices or sub-offices, as the official notification says.",
     about:
       "Samrudhi is a weekly lottery of the Kerala State Lotteries Department, which was set up in 1967 and works under the Government of Kerala. It is drawn on Sundays, its series code is SM, and every draw is numbered, for example {code}. The first draw, SM-1, was held on 4 May 2025. Each draw has a first prize known as the **Samrudhi jackpot**, followed by a consolation prize and lower prizes. The draws are public, supervised by officials and published in the Kerala Government Gazette. The history of the department and the weekly schedule are on the [Kerala Jackpot Result](/) home page.",
@@ -324,7 +310,7 @@ export const WEEKLY_PAGES: Record<string, WeeklyPageContent> = {
       faqWhen("Samrudhi", "Sunday"),
       {
         q: "Where can I see the Samrudhi lottery result of yesterday?",
-        a: "Samrudhi is drawn once a week, so the previous result is the one in the first row of the list of earlier draws on this page. On a Monday that is yesterday’s result.",
+        a: "Samrudhi is drawn once a week, so the previous result is in the table of draws on this page, just below the newest one. On a Monday, the newest one is yesterday’s result.",
       },
       faqFirstPrize("Samrudhi"),
       faqPrice("Samrudhi"),

@@ -3,7 +3,7 @@
  * and after the result, otherwise its latest published draw. Shared by the page and its metadata.
  */
 import { getDrawStatus, getLatestDrawForLottery, getLotteryHistory, getPostponedDraw, type Draw, type PostponedDraw } from "./draws";
-import { looksComplete } from "./home";
+import { isResultComplete } from "./home";
 import type { Lottery } from "./lotteries";
 import { getDayDraw, getExpectedDrawCode, getUpcomingBumpers } from "./schedule";
 import { BUMPER_START_MINUTES, DRAW_START_MINUTES, formatDate, formatNumericDate, formatWeekday } from "./time";
@@ -51,7 +51,7 @@ export const getLotteryView = async (lottery: Lottery, today: string, earlierCou
     draw,
     isToday,
     awaiting,
-    complete: !isToday || status === "completed" || (status !== "live" && looksComplete(draw)) || Boolean(postponed),
+    complete: !isToday || isResultComplete(status, draw) || Boolean(postponed),
     startMinutes: drawDay ? dayDraw.startMinutes : (announced?.startMinutes ?? (lottery.isBumper ? BUMPER_START_MINUTES : DRAW_START_MINUTES)),
     postponed,
     earlier: history.filter(({ draw_date }) => draw_date < date).slice(0, earlierCount),

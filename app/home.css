@@ -1,0 +1,62 @@
+/* This site's own result and draw cards, on the white page. */
+
+/* The ticket's punched holes show the white page through them. */
+.panel .first {
+  background:
+    radial-gradient(circle at 0 3.4rem, #ffffff 0.7rem, transparent 0.72rem),
+    radial-gradient(circle at 100% 3.4rem, #ffffff 0.7rem, transparent 0.72rem), #f8f1da;
+  color: #12211b;
+}
+
+.panel .first-label {
+  border-bottom-color: #b8ae8c;
+}
+
+.panel :is(.first-amount, .first-number) {
+  color: #0f3d2e;
+}
+
+.panel .first-place {
+  color: #55645c;
+}
+
+/* Today's draw keeps its green and gold, as a card on the white page. */
+.today-card {
+  border: 0;
+  border-radius: 1.4rem;
+  background: radial-gradient(28rem 12rem at 50% -30%, rgba(232, 179, 58, 0.28), transparent 70%), var(--deep);
+}
+
+.today-card .status a,
+.today-card .tc-name {
+  color: #ffffff;
+}
+
+.tier {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--edge);
+  border-left: 4px solid var(--badge);
+  border-radius: 1rem;
+}
+
+/* The homepage's table of winning numbers: phones have it on the draw page. */
+@media (max-width: 47.99rem) {
+  .banner + .screens [aria-labelledby="today-result-heading"] {
+    display: none;
+  }
+}
+
+/* On the green panel the ticket's punched holes show the green. */
+.tp-win .first {
+  background:
+    radial-gradient(circle at 0 3.4rem, #0f3d2e 0.7rem, transparent 0.72rem),
+    radial-gradient(circle at 100% 3.4rem, #0f3d2e 0.7rem, transparent 0.72rem), #f8f1da;
+  color: #12211b;
+}
+
+@media (min-width: 48rem) {
+  .today-panel > section.today-card > a:last-child,
+  .today-panel > section.today-card > .tc-clock {
+    align-self: center;
+  }
+}

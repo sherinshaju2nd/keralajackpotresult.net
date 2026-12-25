@@ -22,8 +22,6 @@ export interface SiteConfig {
     tiers: "blocks" | "table";
     /** Seven-day strip above draw pages. */
     weekStrip: boolean;
-    /** Standing list of lotteries beside the page. */
-    sidebar: boolean;
     /** "Not the official site" line above the header. */
     notice: boolean;
   };
@@ -75,7 +73,7 @@ export const site: SiteConfig = {
   tagline: "First prize numbers from every Kerala lottery draw",
   slugSuffix: "-jackpot-result",
   colors: { brand: "#0F3D2E", brandDark: "#0A2A20", accent: "#E8B33A", paper: "#F3EFE2", ink: "#12211B" },
-  layout: { tiers: "blocks", weekStrip: false, sidebar: false, notice: false },
+  layout: { tiers: "blocks", weekStrip: false, notice: false },
   monogram: "KJ",
   seo: {
     homeTitle: "Kerala Jackpot Result Today – 1st Prize Number",

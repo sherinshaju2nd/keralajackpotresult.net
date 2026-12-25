@@ -47,17 +47,21 @@ const TierBlock = ({ tier }: { tier: PrizeTier }) => (
   </section>
 );
 
-/** Find-your-number box and share button shown above the prize tiers of a result. */
+/** Ticket search and share button shown above the prize tiers of a result. */
 const ResultTools = ({ draw }: { draw: Draw }) => (
   <div className="result-tools">
     <NumberFinder
       firstTicket={hasFirstPrize(draw) ? draw.first.ticket : undefined}
       labels={{
-        title: t("Find your number in this result"),
+        title: t("Search your ticket number in this result"),
         hint: t("Type the last four digits or the full ticket number."),
-        none: t("Not among the numbers on this page."),
-        one: t("{count} matching number"),
-        many: t("{count} matching numbers"),
+        search: t("Search"),
+        short: t("Type at least the last four digits of your ticket."),
+        none: t("{number} is not in this result"),
+        noneNote: t("Check the draw date on your ticket. For the top prizes, type the letters and all six digits."),
+        found: t("{number} matches a prize"),
+        foundNote: t("Your ticket must be for this lottery and this draw date. Confirm it in the official result before you claim."),
+        show: t("Show in list"),
         clear: t("Clear"),
       }}
     />
@@ -71,8 +75,9 @@ const ResultTools = ({ draw }: { draw: Draw }) => (
   </div>
 );
 
-/** Every prize tier below the first prize. `layout="table"` is the ruled result-sheet look. */
-export const PrizeTiers = ({ draw, layout = "blocks" }: { draw: Draw; layout?: "blocks" | "table" }) => {
+/** Every prize tier below the first prize. `layout="table"` is the ruled result-sheet look;
+ * `tools={false}` leaves out the find-your-number and share panel (homepage). */
+export const PrizeTiers = ({ draw, layout = "blocks", tools = true }: { draw: Draw; layout?: "blocks" | "table"; tools?: boolean }) => {
   const tiers = getPrizeTiers(draw).filter(({ key }) => key !== "1st");
   if (tiers.length === 0) {
     return (
@@ -84,7 +89,7 @@ export const PrizeTiers = ({ draw, layout = "blocks" }: { draw: Draw; layout?: "
   if (layout === "table") {
     return (
       <div className="result-scope">
-        <ResultTools draw={draw} />
+        {tools ? <ResultTools draw={draw} /> : null}
         <div className="sheet-scroll">
           <table className="sheet">
             <thead>
@@ -116,7 +121,7 @@ export const PrizeTiers = ({ draw, layout = "blocks" }: { draw: Draw; layout?: "
   }
   return (
     <div className="result-scope">
-      <ResultTools draw={draw} />
+      {tools ? <ResultTools draw={draw} /> : null}
       <div className="tiers">
         {tiers.map((tier) => (
           <TierBlock key={tier.key} tier={tier} />

@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
         source: "/ocr/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      // Pictures keep their address when they are replaced, so browsers check again after a month.
+      ...["/hero/:file*", "/art/:file*", "/blog/:file(.+\\.(?:webp|jpg))", "/:file(logo.*|icon-.*)"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=604800" }],
+      })),
       {
         source: "/:path*",
         headers: [

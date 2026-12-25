@@ -1,0 +1,11 @@
+/* One entry for every style sheet. The older sheets sit in the "base" layer, so app/premium.css
+   (the look shared with the main website) always wins without heavier selectors. */
+@import "./globals.css" layer(base);
+@import "./blog.css" layer(base);
+@import "./mobile.css" layer(base);
+@import "./app.css" layer(base);
+@import "./prize.css" layer(base);
+@import "./theme.css";
+@import "./premium.css";
+@import "./home.css";
+@import "./guides.css";

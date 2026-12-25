@@ -10,7 +10,7 @@ export interface MenuLabels {
 
 /**
  * Phone menu button. It only flips `data-menu-open` on the header; the stylesheet shows the menu
- * panel from that. The menu closes on a link press, a new page, a press outside the header and
+ * panel from that. The menu closes on its own close button, a link press, a new page, a press outside the header and
  * Escape. On wider screens the button is hidden and the links are always shown.
  */
 const MenuButton = ({ labels, controls }: { labels: MenuLabels; controls: string }) => {
@@ -37,7 +37,7 @@ const MenuButton = ({ labels, controls }: { labels: MenuLabels; controls: string
     };
     // A link to the page already open changes no address, so close on the press itself.
     const onClick = ({ target }: MouseEvent) => {
-      if (target instanceof Element && target.closest(`#${controls} a`)) setOpen(false);
+      if (target instanceof Element && target.closest(`#${controls} :is(a, [data-menu-close])`)) setOpen(false);
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);

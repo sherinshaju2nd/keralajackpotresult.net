@@ -1,4 +1,6 @@
 import NextLink from "next/link";
+import GuideCover from "./GuideCover";
+import Icon from "@/components/Icon";
 import type { BlogCategory } from "@/lib/blog/types";
 
 /** Everything a guide card shows. Plain data, so it can cross into the client-side browser. */
@@ -22,7 +24,7 @@ export const CategoryPill = ({ category }: { category: BlogCategory }) => (
   </span>
 );
 
-/** One guide in a grid. `featured` gives the larger layout used for the newest guide. */
+/** One guide in a grid. `featured` gives the larger layout used at the top of the guides list. */
 const GuideCard = ({
   guide,
   featured = false,
@@ -35,19 +37,27 @@ const GuideCard = ({
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className={`guide-card${featured ? " is-featured" : ""}`} data-cat={guide.category.toLowerCase()}>
-      <div className="guide-card-top">
-        <CategoryPill category={guide.category} />
-        {featured ? <span className="guide-new">Latest guide</span> : null}
+      <div className="guide-art">
+        <GuideCover slug={guide.slug} sizes={featured ? "(max-width: 47.99rem) 92vw, 36rem" : "(max-width: 47.99rem) 92vw, 24rem"} eager={featured} />
       </div>
-      <Heading className="guide-card-title">
-        <NextLink href={guide.href}>{guide.title}</NextLink>
-      </Heading>
-      <p className="guide-card-desc">{guide.description}</p>
-      <footer className="guide-card-meta">
-        <span className="guide-card-date">
-          <time dateTime={guide.date}>{guide.dateLabel}</time> · {guide.minutes} min read
-        </span>
-      </footer>
+      <div className="guide-body">
+        <div className="guide-card-top">
+          <CategoryPill category={guide.category} />
+          {featured ? <span className="guide-new">Start here</span> : null}
+        </div>
+        <Heading className="guide-card-title">
+          <NextLink href={guide.href}>{guide.title}</NextLink>
+        </Heading>
+        <p className="guide-card-desc">{guide.description}</p>
+        <footer className="guide-card-meta">
+          <span className="guide-card-date">
+            <time dateTime={guide.date}>{guide.dateLabel}</time> · {guide.minutes} min read
+          </span>
+          <span className="guide-read" aria-hidden="true">
+            Read guide <Icon name="arrow" />
+          </span>
+        </footer>
+      </div>
     </article>
   );
 };

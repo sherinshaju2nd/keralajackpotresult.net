@@ -93,6 +93,16 @@ export const isLiveWindow = (now: Date = new Date()): boolean => {
   return minutes >= LIVE_WINDOW_START_MINUTES && minutes < LIVE_WINDOW_END_MINUTES;
 };
 
+/**
+ * The part of the day a read belongs to: before, during or after the live window of one date.
+ * Data cached in one part must not be reused in the next (see query in lib/draws.ts).
+ */
+export const getCachePhase = (now: Date = new Date()): string => {
+  const minutes = getISTMinutes(now);
+  const part = minutes < LIVE_WINDOW_START_MINUTES ? "before" : minutes < LIVE_WINDOW_END_MINUTES ? "live" : "after";
+  return `${getISTDate(now)}-${part}`;
+};
+
 /** "2:00 PM" → 840 (minutes since midnight). Anything unreadable gives `fallback`. */
 export const parseDrawTime = (value: string | null | undefined, fallback: number): number => {
   const match = (value ?? "").trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);

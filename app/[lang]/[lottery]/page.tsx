@@ -1,28 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Breadcrumbs from "@/components/Breadcrumbs";
-import Countdown from "@/components/Countdown";
-import { FirstPrize, PrizeTiers } from "@/components/DrawResult";
 import JsonLd from "@/components/JsonLd";
-import Link from "@/components/Link";
-import ResultList from "@/components/ResultList";
-import ScreenTabs from "@/components/ScreenTabs";
 import TicketForm from "@/components/TicketForm";
-import { FullResultLink } from "@/components/home/blocks";
 import ChristmasBumperPage, { christmasBumperMeta } from "@/components/lottery/ChristmasBumperPage";
+import LotteryList from "@/components/lottery/LotteryList";
 import WeeklyLotteryPage from "@/components/lottery/WeeklyLotteryPage";
 import { WEEKLY_PAGES } from "@/lib/lotteryPages";
+import { getLotteryList } from "@/lib/lotteryList";
 import { getLotteryView, viewValues, type LotteryView } from "@/lib/lotteryView";
-import { getLatestDrawForLottery, getLotteryHistory } from "@/lib/draws";
-import { formatDate, formatWeekday } from "@/lib/i18n/format";
 import { LOCALES } from "@/lib/i18n/config";
 import { initLocale } from "@/lib/i18n/locale";
 import { t } from "@/lib/i18n/t";
 import { ALL_LOTTERIES, type Lottery } from "@/lib/lotteries";
-import { getDayDraw, getUpcomingBumpers } from "@/lib/schedule";
 import { fillTemplate, lotteryFromSegment, lotteryPath, lotterySegment, pageMetadata, site, webPageSchema } from "@/lib/site";
-import { DRAW_START_MINUTES, formatDrawTime, getISTDate } from "@/lib/time";
-import { screenTab } from "@/lib/screenTabs";
+import { getISTDate } from "@/lib/time";
 
 export const revalidate = 86400;
 
@@ -65,138 +56,49 @@ export const generateMetadata = async ({ params }: LotteryPageProps): Promise<Me
   });
 };
 
-/** Tabs of this screen on phones. The first one holds every section the others do not name. */
-const TABS = [
-  screenTab("latest", t("Latest")),
-  screenTab("check", t("Check ticket"), ["check-heading"]),
-  screenTab("earlier", t("Earlier"), ["history-heading"]),
-];
-
 const LotteryPage = async ({ params }: LotteryPageProps) => {
   await initLocale(params);
   const lottery = lotteryFromSegment((await params).lottery);
   if (!lottery) notFound();
 
   const today = getISTDate();
+  const list = await getLotteryList(lottery, today);
   const content = WEEKLY_PAGES[lottery.code];
   if (content || lottery.code === CHRISTMAS_BUMPER) {
     const view = await getLotteryView(lottery, today);
-    if (lottery.code === CHRISTMAS_BUMPER) return <ChristmasBumperPage lottery={lottery} view={view} today={today} />;
+    if (lottery.code === CHRISTMAS_BUMPER) return <ChristmasBumperPage lottery={lottery} view={view} list={list} today={today} />;
     const meta = briefMeta(lottery, view);
     return (
       <WeeklyLotteryPage
         lottery={lottery}
         content={content}
         view={view}
+        list={list}
         title={meta?.title ?? ""}
         description={meta?.description ?? ""}
         today={today}
       />
     );
   }
-  const [latest, history, todayDraw, upcomingBumpers] = await Promise.all([
-    getLatestDrawForLottery(lottery.code),
-    getLotteryHistory(lottery.code, 40),
-    getDayDraw(today),
-    getUpcomingBumpers(today),
-  ]);
-  // The next draw that already has its own page: today's (until its result is in) or an announced bumper.
-  const drawnToday = todayDraw.lottery.code === lottery.code && latest?.draw_date !== today;
-  const nextDraw = drawnToday
-    ? { date: today, ...todayDraw }
-    : upcomingBumpers.find((bumper) => bumper.lottery.code === lottery.code);
-  const earlier = history.filter(({ draw_date }) => draw_date !== latest?.draw_date);
   const name = lottery.name;
   const title = fillTemplate(site.seo.lotteryTitle, { lottery: name });
 
   return (
-    <ScreenTabs label={t("Parts of this page")} tabs={TABS}>
-    <div className="wrap stack">
-      <Breadcrumbs
-        items={[
-          { label: t(site.nav.lotteries), path: "/lotteries" },
-          { label: t(name), path: lotteryPath(lottery.code) },
-        ]}
-      />
-      <header className="page-head">
-        <h1>{title.split(" – ")[0]}</h1>
-        {/* The Malayalam name under the English one. */}
-        <p className="lead" lang="ml">
-          {lottery.nameMl}
-        </p>
-      </header>
-      <dl className="facts">
-        <div>
-          <dt>{lottery.isBumper ? t("Usual draw month") : t("Draw day")}</dt>
-          <dd>
-            {lottery.isBumper
-              ? t(lottery.day)
-              : t("Every {day}, {time}", { day: lottery.day, time: formatDrawTime(DRAW_START_MINUTES) })}
-          </dd>
-        </div>
-        <div>
-          <dt>{t("First prize")}</dt>
-          <dd>{t(lottery.jackpot)}</dd>
-        </div>
-        <div>
-          <dt>{t("Ticket price")}</dt>
-          <dd>{lottery.ticketPrice}</dd>
-        </div>
-      </dl>
-      {nextDraw ? (
-        <div className="status">
-          <div className="status-body">
-            <p className="status-text">
-              {t(drawnToday ? "Today's {lottery} draw: {weekday}, {date} at {time}." : "Next {lottery} draw: {weekday}, {date} at {time}.", {
-                lottery: name,
-                weekday: formatWeekday(nextDraw.date),
-                date: formatDate(nextDraw.date),
-                time: formatDrawTime(nextDraw.startMinutes),
-              })}
-            </p>
-            <Link className="status-link" href={lotteryPath(lottery.code, nextDraw.date)}>
-              {t("{lottery} draw details, countdown and result", { lottery: name })}
-            </Link>
-          </div>
-          <Countdown date={nextDraw.date} startMinutes={nextDraw.startMinutes} />
-        </div>
-      ) : null}
-      {latest ? (
-        <section className="panel" aria-labelledby="latest-heading">
-          <h2 id="latest-heading">
-            {t("Latest draw: {code}, {weekday} {date}", {
-              code: latest.draw_code,
-              weekday: formatWeekday(latest.draw_date),
-              date: formatDate(latest.draw_date),
-            })}
-          </h2>
-          <FirstPrize draw={latest} />
-          <PrizeTiers draw={latest} layout={site.layout.tiers} />
-          <FullResultLink draw={latest} label="Open this draw's page" />
-        </section>
-      ) : (
-        <p className="empty">
-          {t("No {lottery} result has been published here yet. It will appear after the next draw.", { lottery: name })}
-        </p>
-      )}
+    <div className="wrap stack lottery-list-page">
+      <LotteryList lottery={lottery} data={list} title={title.split(" – ")[0]} />
       <section className="panel" aria-labelledby="check-heading">
         <h2 id="check-heading">{t("Check a {lottery} ticket", { lottery: name })}</h2>
         <TicketForm />
-      </section>
-      <section aria-labelledby="history-heading">
-        <h2 id="history-heading">{t("Earlier {lottery} draws", { lottery: name })}</h2>
-        <ResultList draws={earlier} emptyText={t("No earlier draws to show yet.")} />
       </section>
       <JsonLd
         data={webPageSchema({
           path: lotteryPath(lottery.code),
           title,
           description: fillTemplate(site.seo.lotteryDescription, { lottery: name }),
-          date: latest?.draw_date,
+          date: list.latest?.draw_date,
         })}
       />
     </div>
-    </ScreenTabs>
   );
 };
 

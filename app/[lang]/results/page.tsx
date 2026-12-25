@@ -3,11 +3,11 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import Link from "@/components/Link";
 import ScreenTabs from "@/components/ScreenTabs";
 import ResultList from "@/components/ResultList";
-import { getPostponedDraw, getRecentSummaries, hasFirstPrize, type Draw } from "@/lib/draws";
+import { getPostponedDraws, getRecentSummaries, hasFirstPrize, type Draw } from "@/lib/draws";
 import { formatDate, formatMonth, formatWeekday } from "@/lib/i18n/format";
 import { initLocale } from "@/lib/i18n/locale";
 import { t } from "@/lib/i18n/t";
-import { getExpectedDrawCode, getPreDraws, type DatedDraw } from "@/lib/schedule";
+import { getExpectedDrawCode, getPreDraws, nextDrawCode, type DatedDraw } from "@/lib/schedule";
 import { fillTemplate, lotteryPath, pageMetadata, site } from "@/lib/site";
 import { FIRST_MONTH, formatDrawTime, getISTDate, listMonths } from "@/lib/time";
 import { CACHE_FLOOR, setCacheFloor } from "@/lib/cacheScope";
@@ -46,12 +46,19 @@ type UpcomingRow = DatedDraw & { code: string };
  */
 const loadUpcoming = async (today: string, draws: Draw[]): Promise<UpcomingRow[]> => {
   const days = await getPreDraws(today);
+  const postponed = await getPostponedDraws(days.map(({ date }) => date));
   const rows = await Promise.all(
     days.map(async (day): Promise<UpcomingRow | null> => {
       const published = draws.find(({ lottery_code, draw_date }) => lottery_code === day.lottery.code && draw_date === day.date);
       if (published && hasFirstPrize(published)) return null;
-      if (await getPostponedDraw(day.date, day.lottery.code)) return null;
-      return { ...day, code: published?.draw_code ?? (await getExpectedDrawCode(day.lottery)) };
+      const isOff = postponed.some(
+        ({ draw_date, lottery_code }) => draw_date === day.date && [day.lottery.code, "ALL"].includes(lottery_code?.toUpperCase()),
+      );
+      if (isOff) return null;
+      if (published) return { ...day, code: published.draw_code };
+      // The recent draws already hold each weekly lottery's last number; only a bumper needs a query.
+      const last = day.lottery.isBumper ? undefined : draws.find(({ lottery_code }) => lottery_code === day.lottery.code);
+      return { ...day, code: last ? nextDrawCode(last.draw_code) : await getExpectedDrawCode(day.lottery) };
     }),
   );
   return rows.filter((row): row is UpcomingRow => row !== null);

@@ -84,11 +84,6 @@
   color: transparent;
 }
 
-/* On the dark green ticket of inner pages the ink is pale gold. */
-.panel .pn-c {
-  background-image: linear-gradient(100deg, #f3efe2 30%, #ffe9a8 44%, #ffffff 50%, #ffe9a8 56%, #f3efe2 70%);
-}
-
 @keyframes ticket-in {
   from {
     transform: perspective(56rem) rotateX(58deg) translateY(2.2rem) scale(0.9);

@@ -1,6 +1,7 @@
 /** Everything the homepage needs, loaded once and handed to the homepage layout. */
 import {
   getDrawStatus,
+  getLateDraws,
   getLatestDrawForLottery,
   getLatestDraws,
   getPostponedDraw,
@@ -12,8 +13,8 @@ import {
 } from "./draws";
 import type { Lottery } from "./lotteries";
 import { getPrizeTiers } from "./prizes";
-import { getDayDraw, getExpectedDrawCode, getNextBumper, type DatedDraw } from "./schedule";
-import { addDays, getDrawPhase, getISTDate, isValidDate, type DrawPhase } from "./time";
+import { getDayDraw, getExpectedDrawCode, getNextBumper, nextDrawCode, type DatedDraw } from "./schedule";
+import { LIVE_WINDOW_END_MINUTES, addDays, getDrawPhase, getISTDate, getISTMinutes, isLiveWindow, isValidDate, type DrawPhase } from "./time";
 
 export interface HomeData {
   today: string;
@@ -31,8 +32,6 @@ export interface HomeData {
   featured: Draw | null;
   /** True from the draw's start time until today's first number is published. */
   awaiting: boolean;
-  /** The most recent earlier result, shown lower on the page while today's draw is awaited. */
-  previous: Draw | null;
   recent: Draw[];
   phase: DrawPhase;
   /** Status set by the admin for today's draw ("live" / "completed"), if any. */
@@ -56,6 +55,17 @@ export const HOME_BUMPER_NOTICE_DAYS = 2;
 export const looksComplete = (draw: Draw | null): boolean => (draw ? getPrizeTiers(draw).length >= 8 : false);
 
 /**
+ * Whether a result is finished. "live" set by the admin counts only during the live window: a full
+ * result is not "in progress" for the rest of the day because nobody switched it off.
+ */
+export const isResultComplete = (status: DrawStatus | null, draw: Draw | null): boolean =>
+  status === "completed" || ((status !== "live" || !isLiveWindow()) && looksComplete(draw));
+
+/** True when the live window has closed on a result that is still missing or unfinished. */
+export const isResultLate = (status: DrawStatus | null, draw: Draw | null): boolean =>
+  getISTMinutes() >= LIVE_WINDOW_END_MINUTES && !looksComplete(draw) && !(status === "completed" && hasFirstPrize(draw));
+
+/**
  * Development only: PREVIEW_DATE=2026-10-02 renders the homepage as if that day were today,
  * to check holiday, postponed, bumper and finished-draw states. Ignored in production.
  */
@@ -64,21 +74,31 @@ const previewDate = (): string | null => {
   return process.env.NODE_ENV !== "production" && isValidDate(value) ? value : null;
 };
 
+/** The newest result first, then the earlier ones: the draw cards on the homepage. */
+export const latestDraws = ({ featured, recent }: HomeData): Draw[] => (featured ? [featured, ...recent] : recent);
+
 export const getHomeData = async (): Promise<HomeData> => {
   const today = previewDate() ?? getISTDate();
   const { lottery: todayLottery, isBumper: isBumperDay, startMinutes } = await getDayDraw(today);
-  const [latest, recent, status, postponed, nextBumper, expectedToday, lastOfTodayLottery] = await Promise.all([
+  const [latest, recent, status, postponed, nextBumper, bumperCode, lastOfTodayLottery] = await Promise.all([
     getLatestDraws(4),
     getRecentSummaries(15),
     getDrawStatus(today, todayLottery.code),
     getPostponedDraw(today, todayLottery.code),
     getNextBumper(today),
-    getExpectedDrawCode(todayLottery),
+    isBumperDay ? getExpectedDrawCode(todayLottery) : "",
     getLatestDrawForLottery(todayLottery.code),
   ]);
+  // A weekly lottery counts on from its own last draw, which is loaded anyway.
+  const expectedToday = isBumperDay ? bumperCode : nextDrawCode(lastOfTodayLottery?.draw_code);
   const visible = previewDate() ? latest.filter(({ draw_date }) => draw_date <= today) : latest;
-  const todayDraws = visible.filter((draw) => draw.draw_date === today && hasFirstPrize(draw));
-  const todayDraw = todayDraws.find(({ lottery_code }) => lottery_code === todayLottery.code) ?? todayDraws[0] ?? null;
+  const pickToday = (draws: Draw[]): Draw | null => {
+    const found = draws.filter((draw) => draw.draw_date === today && hasFirstPrize(draw));
+    return found.find(({ lottery_code }) => lottery_code === todayLottery.code) ?? found[0] ?? null;
+  };
+  const cachedToday = pickToday(latest);
+  const isLate = !previewDate() && !postponed && isResultLate(status, cachedToday);
+  const todayDraw = (isLate ? pickToday(await getLateDraws(today)) : null) ?? cachedToday;
   const phase = getDrawPhase(new Date(), startMinutes);
   const latestResult = visible.find(hasFirstPrize) ?? visible[0] ?? null;
   // After the start time the page is about today's draw: yesterday's result moves down.
@@ -92,7 +112,6 @@ export const getHomeData = async (): Promise<HomeData> => {
     todayDraw,
     featured,
     awaiting,
-    previous: awaiting ? latestResult : null,
     recent: recent.filter(
       (draw) =>
         draw.draw_date <= today &&
@@ -102,7 +121,7 @@ export const getHomeData = async (): Promise<HomeData> => {
     status,
     postponed: todayDraw ? null : postponed,
     nextBumper: nextBumper && nextBumper.date <= addDays(today, HOME_BUMPER_NOTICE_DAYS) ? nextBumper : null,
-    complete: status === "completed" || (status !== "live" && looksComplete(todayDraw)) || Boolean(postponed && !todayDraw),
+    complete: isResultComplete(status, todayDraw) || Boolean(postponed && !todayDraw),
     // A row for today without its first prize yet already carries the real draw number.
     todayCode:
       todayDraw?.draw_code ??

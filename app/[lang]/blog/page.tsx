@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import Link from "@/components/Link";
-import GuideIndex, { type IndexGuide, type IndexStage } from "@/components/blog/GuideIndex";
+import type { GuideCardData } from "@/components/blog/GuideCard";
+import GuideIndex, { type IndexStage } from "@/components/blog/GuideIndex";
 import { BLOG_PATH, BLOG_POSTS, blogPath, getPost } from "@/lib/blog";
 import { JOURNEY, START_QUESTIONS } from "@/lib/blog/journey";
 import { readingMinutes } from "@/lib/blog/markdown";
@@ -31,11 +32,12 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
   return pageMetadata({ ...titles(), path: BLOG_PATH });
 };
 
-const toIndexGuide = (post: BlogPost): IndexGuide => ({
+const toCard = (post: BlogPost): GuideCardData => ({
   slug: post.slug,
   href: blogPath(post.slug),
   title: post.title,
   description: post.description,
+  category: post.category,
   date: post.published,
   dateLabel: `${formatShortDate(post.published)} ${post.published.slice(0, 4)}`,
   minutes: readingMinutes(post.body),
@@ -54,7 +56,7 @@ const BlogIndexPage = async ({ params }: PageProps) => {
     guides: slugs
       .map(getPost)
       .filter((post): post is BlogPost => Boolean(post))
-      .map(toIndexGuide),
+      .map(toCard),
   }));
   const questions = START_QUESTIONS.flatMap(({ question, slug }) => {
     const post = getPost(slug);
@@ -76,6 +78,7 @@ const BlogIndexPage = async ({ params }: PageProps) => {
         )}
         stages={stages}
         questions={questions}
+        featured={toCard(BLOG_POSTS[0])}
       />
 
       <div className="wrap gi-foot">
@@ -111,6 +114,7 @@ const BlogIndexPage = async ({ params }: PageProps) => {
             "@type": "BlogPosting",
             headline: post.title,
             url: absoluteUrl(blogPath(post.slug)),
+            image: absoluteUrl(`${blogPath(post.slug)}.jpg`),
             datePublished: post.published,
             dateModified: post.updated,
           })),

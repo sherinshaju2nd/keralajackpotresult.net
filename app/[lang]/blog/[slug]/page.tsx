@@ -5,6 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import Link from "@/components/Link";
 import ShareButton from "@/components/ShareButton";
 import GuideCard, { CategoryPill } from "@/components/blog/GuideCard";
+import GuideCover from "@/components/blog/GuideCover";
 import { BLOG_PATH, BLOG_POSTS, blogPath, getPost, relatedPosts } from "@/lib/blog";
 import { headingsOf, readingMinutes, renderMarkdown } from "@/lib/blog/markdown";
 import { LOCALES, LOCALE_META } from "@/lib/i18n/config";
@@ -24,6 +25,9 @@ export const dynamicParams = false;
 export const generateStaticParams = (): { lang: string; slug: string }[] =>
   LOCALES.flatMap((lang) => BLOG_POSTS.map(({ slug }) => ({ lang, slug })));
 
+/** Share picture of a guide (JPEG, because not every app reads WebP). */
+const coverUrl = (slug: string): string => absoluteUrl(`${blogPath(slug)}.jpg`);
+
 export const generateMetadata = async ({ params }: PostPageProps): Promise<Metadata> => {
   setCacheFloor(CACHE_FLOOR.content);
   await initLocale(params);
@@ -35,11 +39,14 @@ export const generateMetadata = async ({ params }: PostPageProps): Promise<Metad
     path: blogPath(post.slug),
     absoluteTitle: true,
   });
+  const image = { url: coverUrl(post.slug), width: 1200, height: 630, alt: post.title };
   return {
     ...base,
     keywords: post.keywords,
+    twitter: { ...base.twitter, images: [image] },
     openGraph: {
       ...base.openGraph,
+      images: [image],
       type: "article",
       publishedTime: post.published,
       modifiedTime: post.updated,
@@ -108,6 +115,7 @@ const PostPage = async ({ params }: PostPageProps) => {
         ) : null}
 
         <div className="post-main">
+          <GuideCover slug={post.slug} sizes="(max-width: 47.99rem) 92vw, 50rem" eager />
           <article className="prose blog-post">{renderMarkdown(post.body)}</article>
 
           <div className="post-share">
@@ -160,7 +168,7 @@ const PostPage = async ({ params }: PostPageProps) => {
           keywords: post.keywords.join(", "),
           wordCount: post.body.split(/\s+/).filter(Boolean).length,
           inLanguage: LOCALE_META[getLocale()].bcp47,
-          image: absoluteUrl("/opengraph-image.jpg"),
+          image: coverUrl(post.slug),
           author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: site.name, url: SITE_URL },
           publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: site.name, url: SITE_URL },
           isPartOf: { "@type": "Blog", "@id": `${absoluteUrl(BLOG_PATH)}#blog`, url: absoluteUrl(BLOG_PATH) },
