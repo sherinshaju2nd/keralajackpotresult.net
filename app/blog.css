@@ -557,7 +557,7 @@
   margin: 0 0 0.75rem;
   font-family: var(--display);
   font-size: 1.05rem;
-  font-style: italic;
+  font-style: normal;
   color: var(--gold-deep);
 }
 

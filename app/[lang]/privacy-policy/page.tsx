@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import InfoPage from "@/components/InfoPage";
 import { initLocale } from "@/lib/i18n/locale";
 import { m, t } from "@/lib/i18n/t";
-import { LEGAL_UPDATED, pageMetadata } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 import { CACHE_FLOOR, setCacheFloor } from "@/lib/cacheScope";
 
 interface PageProps {
@@ -28,7 +28,7 @@ const PrivacyPage = async ({ params }: PageProps) => {
     <InfoPage
       title={m("Privacy Policy")}
       path={PATH}
-      updated={LEGAL_UPDATED}
+      updated="2026-12-24"
       numbered
       sections={[
         {
@@ -47,6 +47,7 @@ const PrivacyPage = async ({ params }: PageProps) => {
           list: [
             m("**Information you send us.** If you write to us at {contact-email} or through our [Contact page](/contact-us), we receive your email address and the message you send. We use it only to answer you and to check a reported mistake."),
             m("**Information collected automatically.** Like most websites, our server and our partners may record technical data when you visit, such as your IP address, browser type, device type, the pages you open, the date and time of the visit and the page that referred you. We measure visits with Google Analytics, which is loaded through Google Tag Manager."),
+            m("**Camera ticket check.** If you choose to, you can check a ticket with your camera or a photo. The picture is read inside your browser and is never uploaded to us or stored. Only the number you confirm is sent to our server."),
             m("**Cookies and similar technologies.** See section 4."),
           ],
           after: [

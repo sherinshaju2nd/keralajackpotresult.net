@@ -1,0 +1,96 @@
+/* ==========================================================================
+   The first prize as a 3D object: a foil-printed ticket that catches the light
+   Arrival is CSS only. Leaning and the tap replay come from components/PrizeMotion.tsx,
+   which writes --rx / --ry (degrees) on the card.
+   ========================================================================== */
+
+.first[data-prize] {
+  container-type: inline-size;
+  transform: perspective(56rem) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc((var(--ry, 0) + var(--spin, 0)) * 1deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.first[data-prize] .first-number {
+  margin: 0.55rem 0;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.pn {
+  /* One character cell: the card's width shared by eight characters and a gap. */
+  --u: min(calc(100cqw / 8.9), 3.3rem);
+  display: flex;
+  align-items: center;
+}
+
+.pn-gap {
+  flex: none;
+  width: calc(var(--u) * 0.45);
+  overflow: hidden;
+  color: transparent;
+}
+
+.pn-c {
+  flex: none;
+}
+
+.first[data-prize] {
+  box-shadow:
+    0 1px 0 #ddd6bf,
+    0 2px 0 #d2caae,
+    0 3px 0 #c6bd9d,
+    0 22px 34px -14px rgba(4, 24, 17, 0.75);
+  animation: ticket-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+}
+
+/* A band of light that crosses the ticket as it leans. */
+.first[data-prize]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 32%, rgba(255, 233, 168, 0.5) 45%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 233, 168, 0.45) 55%, transparent 68%);
+  background-size: 260% 100%;
+  background-position: calc(50% - (var(--ry, 0) + var(--spin, 0)) * 3.5%) 0;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.first[data-prize] > p {
+  transform: translateZ(0.6rem);
+}
+
+.first[data-prize] > .first-number {
+  transform: translateZ(1.5rem);
+}
+
+.pn {
+  justify-content: center;
+}
+
+/* Foil ink: dark green with a gold glint that moves with the lean. */
+.pn-c {
+  font-size: calc(var(--u) * 1.42);
+  background: linear-gradient(100deg, #0f3d2e 30%, #1f6a50 44%, #c79a2a 50%, #1f6a50 56%, #0f3d2e 70%);
+  background-size: 320% 100%;
+  background-position: calc(50% - var(--ry, 0) * 3% - var(--i) * 3%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* On the dark green ticket of inner pages the ink is pale gold. */
+.panel .pn-c {
+  background-image: linear-gradient(100deg, #f3efe2 30%, #ffe9a8 44%, #ffffff 50%, #ffe9a8 56%, #f3efe2 70%);
+}
+
+@keyframes ticket-in {
+  from {
+    transform: perspective(56rem) rotateX(58deg) translateY(2.2rem) scale(0.9);
+  }
+}

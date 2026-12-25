@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
+import ScreenTabs from "@/components/ScreenTabs";
 import Link from "@/components/Link";
 import { formatDate, formatWeekday } from "@/lib/i18n/format";
 import { initLocale } from "@/lib/i18n/locale";
@@ -14,6 +15,7 @@ import { absoluteUrl, lotteryPath, pageMetadata, site, webPageSchema } from "@/l
 import { DRAW_START_MINUTES, formatDrawTime, formatNumericDate, getISTDate } from "@/lib/time";
 import type { FaqItem } from "@/sites/config";
 import { CACHE_FLOOR, setCacheFloor } from "@/lib/cacheScope";
+import { screenTab } from "@/lib/screenTabs";
 
 const PATH = "/lotteries";
 
@@ -125,6 +127,13 @@ const briefAmount = (code: string, prize: string): string =>
 
 const dashed = (date: string): string => formatNumericDate(date).replace(/\./g, "-");
 
+/** Tabs of this screen on phones. The first one holds every section the others do not name. */
+const TABS = [
+  screenTab("weekly", t("Weekly")),
+  screenTab("bumper", t("Bumper"), ["bumper-list-heading"]),
+  screenTab("questions", t("Questions"), ["faq-heading"]),
+];
+
 /**
  * Every Kerala lottery in one place: the seven weekly lotteries, starting with today's, then the
  * six bumpers. Each card is a summary that sends the reader to the lottery's own page, which
@@ -159,6 +168,7 @@ const LotteriesPage = async ({ params }: PageProps) => {
   const time = formatDrawTime(DRAW_START_MINUTES);
 
   return (
+    <ScreenTabs label={t("Parts of this page")} tabs={TABS}>
     <div className="wrap stack lotteries-page">
       <Breadcrumbs items={[{ label: t(site.nav.lotteries), path: PATH }]} />
       <header className="page-head">
@@ -350,6 +360,7 @@ const LotteriesPage = async ({ params }: PageProps) => {
         }}
       />
     </div>
+    </ScreenTabs>
   );
 };
 

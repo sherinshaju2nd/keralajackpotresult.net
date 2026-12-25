@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Phone tab bar in liquid glass: a dark emerald capsule with a gold droplet
+   Below it: the camera ticket check.
+   ========================================================================== */
+
+:root {
+  --bar-height: 3.7rem;
+  --bar-bottom: max(0.75rem, calc(env(safe-area-inset-bottom, 0px) - 0.5rem));
+  --bar-space: calc(var(--bar-height) + var(--bar-bottom));
+  --bar-focus: #ffe9a8;
+  --scan-accent: #f0c04f;
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  /* Blurred glass everywhere; browsers that can bend the page behind it use the liquid filter. */
+  --glass-filter: blur(9px) saturate(190%);
+}
+
+:root[data-liquid="true"] {
+  --glass-filter: url(#liquid);
+}
+
+.bottom-bar {
+  display: none;
+}
+
+.bottom-bar svg,
+.scan-link svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bottom-bar .liquid-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Same width at which the header folds into its phone layout. */
+@media (max-width: 47.99rem) {
+  .bottom-bar {
+    display: flex;
+    align-items: center;
+    position: fixed;
+    z-index: 11;
+    /* Only the glass and the button take taps; the page stays usable around them. */
+    pointer-events: none;
+  }
+
+  .bar-tabs {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    height: var(--bar-height);
+    pointer-events: auto;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .bar-lens {
+    position: absolute;
+    left: 0;
+    opacity: 0;
+    transition:
+      transform 0.42s var(--spring),
+      width 0.42s var(--spring),
+      opacity 0.2s ease;
+  }
+
+  .bar-lens[data-shown="true"] {
+    opacity: 1;
+  }
+
+  .bar-lens[data-dragging="true"] {
+    transition: none;
+  }
+
+  .bar-tabs a {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    min-width: 0;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .bar-scan {
+    display: grid;
+    flex: none;
+    place-items: center;
+    padding: 0;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.3s var(--spring);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .bar-scan svg {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+
+  .bar-tabs a:focus-visible,
+  .bar-scan:focus-visible {
+    outline: 3px solid var(--bar-focus);
+    outline-offset: -3px;
+  }
+
+  /* Room for the bar under the page, and the "back to top" button above it. */
+  .site-footer {
+    padding-bottom: calc(var(--bar-space) + 1.5rem);
+  }
+
+  .to-top {
+    bottom: calc(var(--bar-space) + 0.8rem);
+  }
+}
+
+@media (max-width: 22rem) {
+  .bar-tabs a {
+    font-size: 0.62rem;
+  }
+}
+
+/* This site's design ------------------------------------------------------- */
+
+@media (max-width: 47.99rem) {
+  .bottom-bar {
+    gap: 0.6rem;
+    bottom: var(--bar-bottom);
+    left: max(0.85rem, env(safe-area-inset-left, 0px));
+    right: max(0.85rem, env(safe-area-inset-right, 0px));
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  .bar-tabs {
+    padding: 0.3rem;
+    border: 1px solid rgba(240, 192, 79, 0.55);
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(15, 61, 46, 0.74), rgba(7, 36, 27, 0.84));
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    box-shadow:
+      0 16px 34px -12px rgba(4, 24, 17, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -9px 14px -10px rgba(240, 192, 79, 0.55);
+  }
+
+  .bar-tabs a {
+    border-radius: 999px;
+    color: #ffffff;
+  }
+
+  .bar-tabs a[data-active="true"] {
+    color: #12211b;
+  }
+
+  /* A drop of gold. */
+  .bar-lens {
+    top: 0.3rem;
+    bottom: 0.3rem;
+    border-radius: 999px;
+    background: radial-gradient(120% 90% at 50% 0%, #ffe9a8, #f0c04f 55%, #dca42d);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -4px 8px -4px rgba(122, 78, 0, 0.55),
+      0 4px 14px -4px rgba(240, 192, 79, 0.8);
+  }
+
+  .bar-scan {
+    width: var(--bar-height);
+    height: var(--bar-height);
+    border: 1px solid #ffe9a8;
+    border-radius: 50%;
+    background: radial-gradient(120% 90% at 50% 0%, #ffe9a8, #f0c04f 55%, #d79c22);
+    color: #0f3d2e;
+    box-shadow:
+      0 14px 28px -10px rgba(4, 24, 17, 0.7),
+      inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  }
+
+  .bar-scan:active {
+    transform: scale(0.88);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bar-tabs {
+    background: #0f3d2e;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* "Scan with camera" under the ticket form ---------------------------------- */
+
+.scan-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Camera screen ------------------------------------------------------------- */
+
+.scanner {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0a0f14;
+  color: #ffffff;
+}
+
+.scanner[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.scanner-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: max(0.8rem, env(safe-area-inset-top, 0px)) 1rem 0.8rem;
+}
+
+.scanner-head h2 {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.scanner-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.scanner-pill[aria-pressed="true"] {
+  background: #ffffff;
+  color: #0a0f14;
+}
+
+.scanner-pill input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.scanner :is(button, a, input):focus-visible,
+.scanner-pill:focus-within {
+  outline: 3px solid var(--scan-accent);
+  outline-offset: 2px;
+}
+
+.scanner-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #000000;
+}
+
+.scanner-view video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scanner-frame {
+  position: absolute;
+  inset: 0;
+  width: min(88%, 26rem);
+  height: 7.5rem;
+  margin: auto;
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  border-radius: 16px;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5);
+}
+
+.scanner-frame[data-active="true"] {
+  border-color: var(--scan-accent);
+}
+
+.scanner-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem max(1rem, env(safe-area-inset-bottom, 0px));
+  text-align: center;
+}
+
+.scanner-foot p {
+  flex: 1 0 100%;
+  margin: 0;
+}
+
+.scanner-note {
+  color: #c3ccd4;
+  font-size: 0.82rem;
+}
+
+.scanner-found {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+  width: min(100%, 26rem);
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+}
+
+.scanner-found p {
+  margin: 0;
+  color: #c3ccd4;
+}
+
+.scanner-found input {
+  width: 100%;
+  padding: 0.8rem;
+  border: 2px solid var(--scan-accent);
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0a0f14;
+  font: inherit;
+  font-size: 1.7rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.scanner-go {
+  min-height: 3.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--scan-accent);
+  color: #0a0f14;
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+}

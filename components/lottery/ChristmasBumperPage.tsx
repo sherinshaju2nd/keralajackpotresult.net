@@ -9,6 +9,7 @@ import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import Link from "@/components/Link";
 import LiveRefresh from "@/components/LiveRefresh";
+import ScreenTabs from "@/components/ScreenTabs";
 import TicketForm from "@/components/TicketForm";
 import { JackpotDisclaimer, OFFICIAL_RESULTS_URL, formatUpdated } from "@/components/home/JackpotGuide";
 import { renderInline } from "@/lib/blog/markdown";
@@ -20,6 +21,7 @@ import { viewValues, type LotteryView } from "@/lib/lotteryView";
 import { formatAmount } from "@/lib/prizes";
 import { lotteryPath, webPageSchema } from "@/lib/site";
 import { formatDrawTime } from "@/lib/time";
+import { screenTab } from "@/lib/screenTabs";
 
 const FIRST_PRIZE_FIGURE = "25,00,00,000";
 
@@ -75,6 +77,14 @@ export const christmasBumperMeta = (view: LotteryView): { title: string; descrip
     ),
   };
 };
+
+/** Tabs of this screen on phones. The first one holds every section the others do not name. */
+const TABS = [
+  screenTab("result", t("Result")),
+  screenTab("earlier", t("Earlier"), ["xn-earlier-heading"]),
+  screenTab("check", t("Check"), ["xn-check-heading", "xn-claim-heading"]),
+  screenTab("about", t("About"), ["xn-details-heading", "xn-structure-heading", "xn-official-heading", "xn-about-heading", "faq-heading", "disclaimer-heading"], [".lp-languages"]),
+];
 
 const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view: LotteryView; today: string }) => {
   const path = lotteryPath(lottery.code);
@@ -150,6 +160,7 @@ const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view:
   ].map(({ q, a }) => ({ q: fill(q), a: fill(a) }));
 
   return (
+    <ScreenTabs label={t("Parts of this page")} tabs={TABS}>
     <div className="wrap stack lottery-page">
       <Breadcrumbs
         items={[
@@ -397,10 +408,10 @@ const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view:
       <Faq heading={t("Frequently Asked Questions About the Christmas New Year Bumper Result")} items={faq} />
 
       <p className="lp-languages">
-        <em>
+        <span>
           {t("Other languages:")}{" "}
           <span lang="mul">ക്രിസ്മസ് ന്യൂ ഇയർ ബമ്പർ റിസൾട്ട് · கிறிஸ்துமஸ் புத்தாண்டு பம்பர் முடிவு · ಕ್ರಿಸ್ಮಸ್ ನ್ಯೂ ಇಯರ್ ಬಂಪರ್ ಫಲಿತಾಂಶ · क्रिसमस न्यू ईयर बंपर रिज़ल्ट · ক্রিসমাস নিউ ইয়ার বাম্পার রেজাল্ট</span>
-        </em>
+        </span>
       </p>
 
       <JackpotDisclaimer />
@@ -415,6 +426,7 @@ const ChristmasBumperPage = ({ lottery, view, today }: { lottery: Lottery; view:
       />
       {view.isToday ? <LiveRefresh renderedDate={today} complete={view.complete} /> : null}
     </div>
+    </ScreenTabs>
   );
 };
 

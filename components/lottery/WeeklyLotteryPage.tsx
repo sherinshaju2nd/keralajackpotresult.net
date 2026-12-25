@@ -9,6 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import Link from "@/components/Link";
 import LiveRefresh from "@/components/LiveRefresh";
 import { describePostponed } from "@/components/StatusBadge";
+import ScreenTabs from "@/components/ScreenTabs";
 import TicketForm from "@/components/TicketForm";
 import { JackpotDisclaimer, OFFICIAL_RESULTS_URL, describeJackpot, formatUpdated } from "@/components/home/JackpotGuide";
 import { renderInline } from "@/lib/blog/markdown";
@@ -20,6 +21,7 @@ import { viewValues, type LotteryView } from "@/lib/lotteryView";
 import { formatAmount } from "@/lib/prizes";
 import { site, lotteryPath, webPageSchema } from "@/lib/site";
 import { formatDrawTime, formatNumericDate } from "@/lib/time";
+import { screenTab } from "@/lib/screenTabs";
 
 type TierKey = "1st" | PrizeTierKey;
 
@@ -61,6 +63,14 @@ const Numbers = ({ tickets, awaited }: { tickets: string[]; awaited: string }) =
     </ul>
   );
 
+/** Tabs of this screen on phones. The first one holds every section the others do not name. */
+const TABS = [
+  screenTab("result", t("Result")),
+  screenTab("earlier", t("Earlier"), ["previous-heading"]),
+  screenTab("check", t("Check"), ["check-heading", "claim-heading"]),
+  screenTab("about", t("About"), ["details-heading", "structure-heading", "official-heading", "about-lottery-heading", "faq-heading", "disclaimer-heading"], [".lp-languages"]),
+];
+
 const WeeklyLotteryPage = ({
   lottery,
   content,
@@ -98,6 +108,7 @@ const WeeklyLotteryPage = ({
   const firstPrizeShort = describeJackpot(lottery.jackpot).replace(/^₹[\d,]+ \((.*)\)$/, "₹$1");
 
   return (
+    <ScreenTabs label={t("Parts of this page")} tabs={TABS}>
     <div className="wrap stack lottery-page">
       <Breadcrumbs
         items={[
@@ -383,9 +394,9 @@ const WeeklyLotteryPage = ({
       <Faq heading={t("Frequently Asked Questions About the {lottery} Lottery Result", { lottery: name })} items={faq} />
 
       <p className="lp-languages">
-        <em>
+        <span>
           {t("Other languages:")} <span lang="mul">{content.languages}</span>
-        </em>
+        </span>
       </p>
 
       <JackpotDisclaimer />
@@ -400,6 +411,7 @@ const WeeklyLotteryPage = ({
       />
       {view.isToday ? <LiveRefresh renderedDate={today} complete={view.complete} /> : null}
     </div>
+    </ScreenTabs>
   );
 };
 

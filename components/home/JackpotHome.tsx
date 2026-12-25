@@ -1,12 +1,14 @@
 import { FirstPrize, PrizeTiers } from "@/components/DrawResult";
 import NextBumper from "@/components/NextBumper";
 import ResultList from "@/components/ResultList";
+import ScreenTabs from "@/components/ScreenTabs";
 import type { HomeData } from "@/lib/home";
 import { formatWeekday } from "@/lib/i18n/format";
 import { t } from "@/lib/i18n/t";
 import { addDays, formatNumericDate } from "@/lib/time";
 import { DrawLine, FullResultLink, HomeFaq, NoResults, TodayDrawCard, TodayStatus } from "./blocks";
 import JackpotGuide, { JackpotDisclaimer, JackpotIntro } from "./JackpotGuide";
+import { screenTab } from "@/lib/screenTabs";
 
 /**
  * "Kerala Jackpot Result Today 19-12-2026 (Saturday): Karunya KR-780 Lottery Jackpot Result".
@@ -19,6 +21,14 @@ const HomeHeading = ({ data: { today, todayLottery, todayCode } }: { data: HomeD
     {t("Lottery Jackpot Result")}
   </h1>
 );
+
+/** Tabs of this screen on phones. The first one holds every section the others do not name. */
+const TABS = [
+  screenTab("result", t("Result")),
+  screenTab("draw", t("Details"), ["today-result-heading", "official-heading", "live-heading", "structure-heading", "tv-heading"], ["[aria-label=\"About this page\"]"]),
+  screenTab("recent", t("Recent"), ["recent-heading", "archive-heading"]),
+  screenTab("guide", t("Guide"), ["won-heading", "how-check-heading", "claim-heading", "online-heading", "weekly-heading", "bumper-heading", "history-heading", "draw-works-heading", "about-us-heading", "faq-heading", "disclaimer-heading"]),
+];
 
 /**
  * Jackpot site. The banner is always about today:
@@ -34,6 +44,7 @@ const JackpotHome = ({ data }: { data: HomeData }) => {
   const shown = todayDraw ?? last;
   const lastLabel = last?.draw_date === addDays(today, -1) ? "Yesterday's result" : "Last result";
   return (
+    <ScreenTabs label={t("Parts of this page")} tabs={TABS}>
     <>
       <section className="hero">
         <div className="wrap">
@@ -88,6 +99,7 @@ const JackpotHome = ({ data }: { data: HomeData }) => {
         <JackpotDisclaimer />
       </div>
     </>
+    </ScreenTabs>
   );
 };
 

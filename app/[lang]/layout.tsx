@@ -1,27 +1,30 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import BackToTop from "@/components/BackToTop";
+import BottomBar, { type BarTab } from "@/components/BottomBar";
 import Footer from "@/components/Footer";
-import GoogleTag from "@/components/GoogleTag";
+import GoogleTag, { ADSENSE_CLIENT } from "@/components/GoogleTag";
 import Header, { NAV_LINKS } from "@/components/Header";
 import NavLink from "@/components/NavLink";
+import PageMotion from "@/components/PageMotion";
+import PrizeMotion from "@/components/PrizeMotion";
 import { fontClasses } from "@/lib/fonts";
 import { LOCALES, LOCALE_META, isLocale } from "@/lib/i18n/config";
 import { getLocale, setRequestLocale } from "@/lib/i18n/locale";
 import { localizePath } from "@/lib/i18n/paths";
 import { t } from "@/lib/i18n/t";
-import { WEEKLY_LOTTERIES } from "@/lib/lotteries";
+import { ALL_LOTTERIES, WEEKLY_LOTTERIES } from "@/lib/lotteries";
 import { SITE_URL, lotteryPath, site } from "@/lib/site";
 import "../globals.css";
 import "../blog.css";
+import "../mobile.css";
+import "../app.css";
+import "../prize.css";
 
 interface LayoutProps {
   children: React.ReactNode;
   params: Promise<{ lang: string }>;
 }
-
-/** AdSense publisher id: the account meta tag, the ad script and public/ads.txt must all match it. */
-const ADSENSE_CLIENT = "ca-pub-8501431466609066";
 
 /** Pages render under the internal /en segment. */
 export const generateStaticParams = (): { lang: string }[] => LOCALES.map((lang) => ({ lang }));
@@ -34,6 +37,7 @@ export const generateMetadata = async ({ params }: LayoutProps): Promise<Metadat
     description: t(site.seo.homeDescription),
     keywords: site.seo.keywords,
     applicationName: site.name,
+    appleWebApp: { capable: true, title: site.shortName, statusBarStyle: "default" },
     creator: site.name,
     publisher: site.name,
     formatDetection: { telephone: false, address: false, email: false },
@@ -51,9 +55,12 @@ export const generateMetadata = async ({ params }: LayoutProps): Promise<Metadat
 };
 
 export const viewport: Viewport = {
-  themeColor: site.colors.brand,
+  // The colour of the app bar, so the phone's status bar continues it.
+  themeColor: site.colors.brandDark,
   width: "device-width",
   initialScale: 1,
+  // Lets the bars reach the edges of phones with a notch or a home indicator.
+  viewportFit: "cover",
 };
 
 /** Internal page path. */
@@ -84,16 +91,18 @@ const Sidebar = () => (
   </aside>
 );
 
-/** Thumb-reach navigation on phones (sites with layout.bottomNav). */
-const BottomNav = () => (
-  <nav className="bottom-nav" aria-label={t("Quick links")}>
-    <NavLink href={local("/")}>{t("Home")}</NavLink>
-    <NavLink href={local("/yesterday")}>{t("Yesterday")}</NavLink>
-    <NavLink href={local("/check-ticket")}>{t("Check")}</NavLink>
-    <NavLink href={local("/results")}>{t("Results")}</NavLink>
-    <NavLink href={local("/schedule")}>{t("Days")}</NavLink>
-  </nav>
-);
+/** Tabs of the phone bar. The camera button beside them is part of BottomBar. */
+const barTabs = (): BarTab[] => [
+  { href: local("/"), label: t("Home"), icon: "home" },
+  { href: local("/check-ticket"), label: t("Check"), icon: "check" },
+  {
+    href: local("/lotteries"),
+    label: t("Lotteries"),
+    icon: "lotteries",
+    also: [local("/bumper"), ...ALL_LOTTERIES.map(({ code }) => local(lotteryPath(code)))],
+  },
+  { href: local("/results"), label: t("Results"), icon: "results", also: [local("/yesterday")] },
+];
 
 const RootLayout = async ({ children, params }: LayoutProps) => {
   const { lang } = await params;
@@ -104,11 +113,6 @@ const RootLayout = async ({ children, params }: LayoutProps) => {
     <html lang={LOCALE_META[locale].hreflang} className={fontClasses}>
       <head>
         <GoogleTag />
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          crossOrigin="anonymous"
-        />
       </head>
       <body>
         <a className="skip-link" href="#main">
@@ -117,11 +121,14 @@ const RootLayout = async ({ children, params }: LayoutProps) => {
         <Header />
         <div className="shell">
           {site.layout.sidebar ? <Sidebar /> : null}
-          <main id="main">{children}</main>
+          <main id="main">
+            <PageMotion>{children}</PageMotion>
+          </main>
         </div>
         <Footer />
-        {site.layout.bottomNav ? <BottomNav /> : null}
+        <BottomBar tabs={barTabs()} label={t("Quick links")} />
         <BackToTop label={t("Back to top")} />
+        <PrizeMotion />
       </body>
     </html>
   );

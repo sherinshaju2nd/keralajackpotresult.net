@@ -1,7 +1,6 @@
-/** The site's two typefaces: one for headings and numbers, one for text. */
-import { Figtree, Fraunces } from "next/font/google";
+/** The site's typeface: Poppins, regular weight only, for headings, numbers and text. */
+import { Poppins } from "next/font/google";
 
-const display = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const body = Figtree({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const poppins = Poppins({ weight: "400", subsets: ["latin"], variable: "--font-body", display: "swap" });
 
-export const fontClasses = `${display.variable} ${body.variable}`;
+export const fontClasses = poppins.variable;

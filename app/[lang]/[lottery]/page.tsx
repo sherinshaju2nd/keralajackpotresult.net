@@ -6,6 +6,7 @@ import { FirstPrize, PrizeTiers } from "@/components/DrawResult";
 import JsonLd from "@/components/JsonLd";
 import Link from "@/components/Link";
 import ResultList from "@/components/ResultList";
+import ScreenTabs from "@/components/ScreenTabs";
 import TicketForm from "@/components/TicketForm";
 import { FullResultLink } from "@/components/home/blocks";
 import ChristmasBumperPage, { christmasBumperMeta } from "@/components/lottery/ChristmasBumperPage";
@@ -21,6 +22,7 @@ import { ALL_LOTTERIES, type Lottery } from "@/lib/lotteries";
 import { getDayDraw, getUpcomingBumpers } from "@/lib/schedule";
 import { fillTemplate, lotteryFromSegment, lotteryPath, lotterySegment, pageMetadata, site, webPageSchema } from "@/lib/site";
 import { DRAW_START_MINUTES, formatDrawTime, getISTDate } from "@/lib/time";
+import { screenTab } from "@/lib/screenTabs";
 
 export const revalidate = 86400;
 
@@ -63,6 +65,13 @@ export const generateMetadata = async ({ params }: LotteryPageProps): Promise<Me
   });
 };
 
+/** Tabs of this screen on phones. The first one holds every section the others do not name. */
+const TABS = [
+  screenTab("latest", t("Latest")),
+  screenTab("check", t("Check ticket"), ["check-heading"]),
+  screenTab("earlier", t("Earlier"), ["history-heading"]),
+];
+
 const LotteryPage = async ({ params }: LotteryPageProps) => {
   await initLocale(params);
   const lottery = lotteryFromSegment((await params).lottery);
@@ -101,6 +110,7 @@ const LotteryPage = async ({ params }: LotteryPageProps) => {
   const title = fillTemplate(site.seo.lotteryTitle, { lottery: name });
 
   return (
+    <ScreenTabs label={t("Parts of this page")} tabs={TABS}>
     <div className="wrap stack">
       <Breadcrumbs
         items={[
@@ -186,6 +196,7 @@ const LotteryPage = async ({ params }: LotteryPageProps) => {
         })}
       />
     </div>
+    </ScreenTabs>
   );
 };
 
